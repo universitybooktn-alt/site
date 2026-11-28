@@ -189,3 +189,48 @@
     </ng-container>
   </div>
 </section>
+
+<!-- Choix de la version : Papier ou Numérique -->
+<div class="dmw-overlay" *ngIf="choix" (click)="fermerChoix()">
+  <div class="dmw-modal" role="dialog" aria-modal="true" aria-labelledby="dmw-choix-titre" (click)="$event.stopPropagation()">
+    <button type="button" class="dmw-modal-x" (click)="fermerChoix()" [attr.aria-label]="'documentMaster.vClose' | translate">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <h2 class="dmw-modal-title font-spectral" id="dmw-choix-titre">
+      {{ (choix.etape === 'version' ? 'documentMaster.vTitle' : 'documentMaster.vAccountTitle') | translate }}
+    </h2>
+    <p class="dmw-modal-doc" dir="auto">{{ choix.fiche.titre }} — <strong>{{ formatPrix(choix.fiche.prix) }}</strong></p>
+
+    <div class="dmw-versions" *ngIf="choix.etape === 'version'">
+      <button type="button" class="dmw-version" (click)="choisirPapier()">
+        <i class="fa-solid fa-book"></i>
+        <span class="dmw-version-nom">{{ 'boutique.card.paper' | translate }}</span>
+        <span class="dmw-version-desc">{{ 'documentMaster.vPaperDesc' | translate }}</span>
+      </button>
+      <button type="button" class="dmw-version" (click)="choisirNumerique()">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <span class="dmw-version-nom">{{ 'boutique.card.digital' | translate }}</span>
+        <span class="dmw-version-desc">{{ 'documentMaster.vDigitalDesc' | translate }}</span>
+        <span class="dmw-version-attente" *ngIf="!choix.fiche.versionNumerique">
+          <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
+        </span>
+      </button>
+    </div>
+
+    <ng-container *ngIf="choix.etape === 'compte'">
+      <p class="dmw-modal-text"><i class="fa-solid fa-user-lock"></i> {{ 'documentMaster.vAccountText' | translate }}</p>
+      <p class="dmw-version-attente" *ngIf="!choix.fiche.versionNumerique">
+        <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
+      </p>
+      <div class="dmw-modal-actions">
+        <button type="button" class="dmw-btn-buy dmw-modal-btn" (click)="ouvrirCompte('register')">
+          <i class="fa-solid fa-user-plus"></i> {{ 'documentMaster.vCreate' | translate }}
+        </button>
+        <button type="button" class="dmw-btn-add dmw-modal-btn" (click)="ouvrirCompte('login')">
+          <i class="fa-solid fa-right-to-bracket"></i> {{ 'documentMaster.vLogin' | translate }}
+        </button>
+        <button type="button" class="dmw-modal-retour" (click)="choix.etape = 'version'">{{ 'documentMaster.vBack' | translate }}</button>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -502,6 +502,15 @@
     }
   },
   "documentMaster": {
+    "vTitle": "Choose a version",
+    "vPaperDesc": "Printed copy, delivered or picked up in store",
+    "vDigitalDesc": "Pay online, then read it in My documents, no download",
+    "vAccountTitle": "Create an account",
+    "vAccountText": "The digital version is read from your account. Create an account or sign in, then pay online.",
+    "vCreate": "Create an account",
+    "vLogin": "I already have an account",
+    "vBack": "Back",
+    "vClose": "Close",
     "title": "Document Master",
     "subtitle": "Presentations, dissertations and lectures available as photocopies, sorted by category.",
     "documents": "documents",

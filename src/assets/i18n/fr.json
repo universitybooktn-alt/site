@@ -502,6 +502,15 @@
     }
   },
   "documentMaster": {
+    "vTitle": "Choisissez la version",
+    "vPaperDesc": "Photocopie imprimée, livrée ou retirée en magasin",
+    "vDigitalDesc": "Paiement en ligne, puis lecture dans Mes documents sans téléchargement",
+    "vAccountTitle": "Créez un compte",
+    "vAccountText": "La version numérique se lit depuis votre compte. Créez un compte ou connectez-vous, puis payez en ligne.",
+    "vCreate": "Créer un compte",
+    "vLogin": "J'ai déjà un compte",
+    "vBack": "Retour",
+    "vClose": "Fermer",
     "title": "Document Master",
     "subtitle": "Exposés, mémoires et conférences disponibles en photocopie, classés par catégorie.",
     "documents": "documents",

@@ -200,3 +200,43 @@
   width: auto; height: 44px; padding: 0 10px; justify-content: center; font-size: 13px;
 }
 .dmw-card .dmw-btn-lbl { display: inline; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Fenêtre « Papier ou Numérique » ── */
+.dmw-overlay {
+  position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(15, 23, 42, .55);
+}
+.dmw-modal {
+  position: relative; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  padding: 24px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px -20px rgba(0,0,0,.4);
+}
+.dmw-modal-x {
+  position: absolute; top: 12px; inset-inline-end: 12px; width: 40px; height: 40px;
+  border: none; border-radius: 10px; background: #F4F6F8; color: #4B5563; cursor: pointer;
+}
+.dmw-modal-title { margin: 0 48px 6px 0; font-size: 20px; font-weight: 700; color: #1B2430; }
+.dmw-modal-doc { margin: 0 0 18px; font-size: 14px; color: #4B5563; overflow-wrap: anywhere; }
+.dmw-versions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dmw-version {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  padding: 18px 12px; border: 1.5px solid #E5E7EB; border-radius: 14px; background: #fff; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.dmw-version:hover, .dmw-version:focus-visible { border-color: var(--accent); background: #FDF2F3; }
+.dmw-version > i { font-size: 26px; color: var(--accent); }
+.dmw-version-nom { font-size: 15px; font-weight: 700; color: #1B2430; }
+.dmw-version-desc { font-size: 12.5px; line-height: 1.45; color: #6B7280; }
+.dmw-version-attente { font-size: 12px; line-height: 1.4; color: #92400E; }
+.dmw-modal-text { font-size: 14px; line-height: 1.55; color: #374151; }
+.dmw-modal-text i { color: var(--accent); margin-inline-end: 6px; }
+.dmw-modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.dmw-modal .dmw-modal-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 46px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.dmw-modal-retour { min-height: 40px; border: none; background: none; color: #6B7280; font-size: 13px; cursor: pointer; }
+
+@media (max-width: 480px) {
+  .dmw-versions { grid-template-columns: 1fr; }
+  .dmw-modal { padding: 20px 16px; }
+}

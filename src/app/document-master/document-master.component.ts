@@ -1,6 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CartService } from '../services/cart.service';
+import { AuthService } from '../services/auth.service';
 import { CategorieMaster, DocumentsMasterService, FicheMaster } from '../services/documents-master.service';
 
 export type TriDoc = 'defaut' | 'annee' | 'prixAsc' | 'prixDesc' | 'titre';
@@ -64,12 +65,17 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
   private compteSous = new Map<string, number>();
   private timerRecherche: any;
 
+  /** Fenêtre « Papier ou Numérique » ouverte par « Ajouter au panier » ou « Commander ».
+   *  `compte` : étape affichée à un visiteur qui choisit la version numérique. */
+  choix: { fiche: FicheMaster; action: 'panier' | 'commander'; etape: 'version' | 'compte' } | null = null;
+
   /** Fiche ajoutée à l'instant — animation « Ajouté ✓ » du bouton. */
   ajouteId: string | null = null;
 
   constructor(
     private service: DocumentsMasterService,
     private cartService: CartService,
+    private authService: AuthService,
     private router: Router,
     private route: ActivatedRoute
   ) {}
@@ -79,6 +85,7 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.fermerChoix();
     clearTimeout(this.timerRecherche);
   }
 
@@ -265,9 +272,68 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /** Ajoute la fiche au panier (photocopie livrée ou retirée en magasin) — le prix est revérifié
-   *  par le serveur à la commande (orderPricing.service.js#trouverFicheMaster). */
-  ajouterPanier(f: FicheMaster, ouvrirTiroir = true): void {
+  // ── Ajout au panier / commande : choix de la version ──────────────────────
+  ajouterPanier(f: FicheMaster): void {
+    this.ouvrirChoix(f, 'panier');
+  }
+
+  commander(f: FicheMaster): void {
+    this.ouvrirChoix(f, 'commander');
+  }
+
+  private ouvrirChoix(fiche: FicheMaster, action: 'panier' | 'commander'): void {
+    this.choix = { fiche, action, etape: 'version' };
+    document.body.classList.add('ub-no-scroll');
+  }
+
+  @HostListener('document:keydown.escape')
+  fermerChoix(): void {
+    if (!this.choix) return;
+    this.choix = null;
+    document.body.classList.remove('ub-no-scroll');
+  }
+
+  /** Papier : commande classique (ajout au panier, ou tunnel de commande avec « Commander »). */
+  choisirPapier(): void {
+    if (!this.choix) return;
+    const { fiche, action } = this.choix;
+    this.fermerChoix();
+    this.mettreAuPanier(fiche, false);
+    if (action === 'commander') {
+      this.cartService.fermerPanier();
+      this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
+      return;
+    }
+    this.ajouteId = fiche.id;
+    setTimeout(() => { if (this.ajouteId === fiche.id) this.ajouteId = null; }, 1600);
+  }
+
+  /** Numérique : un compte est nécessaire, puis on va directement au paiement en ligne. */
+  choisirNumerique(): void {
+    if (!this.choix) return;
+    if (!this.authService.isConnecte) {
+      this.choix.etape = 'compte';
+      return;
+    }
+    this.allerPayer(['/panier'], { checkout: 1 });
+  }
+
+  /** Après inscription / connexion, retour direct au paiement. */
+  ouvrirCompte(page: 'register' | 'login'): void {
+    this.allerPayer([`/${page}`], { returnUrl: '/panier?checkout=1' });
+  }
+
+  private allerPayer(route: string[], queryParams: Record<string, string | number>): void {
+    if (!this.choix) return;
+    const { fiche } = this.choix;
+    this.fermerChoix();
+    this.mettreAuPanier(fiche, true);
+    this.cartService.fermerPanier();
+    this.router.navigate(route, { queryParams });
+  }
+
+  /** Le prix est revérifié par le serveur à la commande (orderPricing.service.js). */
+  private mettreAuPanier(f: FicheMaster, numerique: boolean): void {
     const sousCat = this.nomCategorie(f.sousCategorie);
     this.cartService.ajouter({
       id: f.produitId,
@@ -278,17 +344,10 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
       icone: 'fa-graduation-cap',
       type: 'document master',
       auteur: f.auteur,
-      estDocument: false
+      variante: numerique ? 'Numérique' : 'Papier',
+      estDocument: numerique,
+      lectureSeule: numerique || undefined
     });
-    if (!ouvrirTiroir) this.cartService.fermerPanier();
-    this.ajouteId = f.id;
-    setTimeout(() => { if (this.ajouteId === f.id) this.ajouteId = null; }, 1600);
-  }
-
-  /** Commander directement : ajoute la fiche puis ouvre le tunnel de commande du panier. */
-  commander(f: FicheMaster): void {
-    this.ajouterPanier(f, false);
-    this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
   }
 
   formatPrix(v: number): string {

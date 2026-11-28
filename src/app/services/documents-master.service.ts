@@ -22,6 +22,8 @@ export interface FicheMaster {
   auteur: string;
   nbPages: number;
   prix: number;
+  /** Un fichier est lié à la fiche en caisse : version numérique lisible dès l'achat. */
+  versionNumerique?: boolean;
 }
 
 /** Fiches « Document Master » (exposés, mémoires, conférences…) gérées depuis la caisse —
