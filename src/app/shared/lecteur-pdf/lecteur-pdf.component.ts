@@ -1,0 +1,145 @@
+import {
+  Component, ElementRef, EventEmitter, HostListener, Input, OnDestroy, OnInit, Output, ViewChild
+} from '@angular/core';
+import { DocumentsService } from '../../services/documents.service';
+import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist/types/src/display/api';
+
+/**
+ * Lecteur en ligne d'un document en lecture seule : le PDF est dessiné page par page sur un
+ * canvas, sans bouton de téléchargement ni d'impression. Cela écarte l'enregistrement ordinaire,
+ * pas les captures d'écran ni un utilisateur déterminé à récupérer le contenu.
+ */
+@Component({
+  selector: 'app-lecteur-pdf',
+  templateUrl: './lecteur-pdf.component.html',
+  styleUrls: ['./lecteur-pdf.component.css']
+})
+export class LecteurPdfComponent implements OnInit, OnDestroy {
+  @Input() documentId = '';
+  @Input() titre = '';
+  @Output() fermer = new EventEmitter<void>();
+
+  @ViewChild('toile', { static: true }) toile!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('zone', { static: true }) zone!: ElementRef<HTMLDivElement>;
+
+  chargement = true;
+  erreur = '';
+  page = 1;
+  nbPages = 0;
+  zoom = 1;
+
+  private pdf?: PDFDocumentProxy;
+  private rendu?: RenderTask;
+  private detruit = false;
+  private delaiRedimensionnement?: ReturnType<typeof setTimeout>;
+
+  constructor(private documentsService: DocumentsService) {}
+
+  ngOnInit(): void {
+    document.body.classList.add('ub-no-scroll');
+    this.documentsService.lire(this.documentId).subscribe({
+      next: octets => this.ouvrir(octets),
+      error: err => {
+        this.chargement = false;
+        this.erreur = this.messageErreur(err);
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.detruit = true;
+    document.body.classList.remove('ub-no-scroll');
+    clearTimeout(this.delaiRedimensionnement);
+    this.rendu?.cancel();
+    this.pdf?.destroy();
+  }
+
+  private async ouvrir(octets: ArrayBuffer): Promise<void> {
+    try {
+      // Chargé à la demande : la bibliothèque n'alourdit pas le reste du site.
+      const module: any = await import('pdfjs-dist');
+      const pdfjs = module.getDocument ? module : module.default;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('assets/pdfjs/pdf.worker.min.js', document.baseURI).href;
+      // isEvalSupported: false — un PDF ne peut pas faire exécuter de code (CVE-2024-4367).
+      const pdf: PDFDocumentProxy = await pdfjs.getDocument({ data: new Uint8Array(octets), isEvalSupported: false }).promise;
+      if (this.detruit) { pdf.destroy(); return; }
+      this.pdf = pdf;
+      this.nbPages = pdf.numPages;
+      this.chargement = false;
+      await this.afficher();
+    } catch {
+      this.chargement = false;
+      this.erreur = 'Impossible d’afficher ce document.';
+    }
+  }
+
+  private async afficher(): Promise<void> {
+    if (!this.pdf) return;
+    this.rendu?.cancel();
+    const numero = this.page;
+    const page = await this.pdf.getPage(numero);
+    if (this.detruit || numero !== this.page) return;
+
+    // Échelle 1 = la page occupe la largeur disponible (plafonnée sur grand écran).
+    const largeur = Math.min(this.zone.nativeElement.clientWidth - 24, 900);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: (largeur / base.width) * this.zoom });
+    const densite = Math.min(window.devicePixelRatio || 1, 2);
+    const canvas = this.toile.nativeElement;
+    canvas.width = Math.floor(viewport.width * densite);
+    canvas.height = Math.floor(viewport.height * densite);
+    canvas.style.width = `${Math.floor(viewport.width)}px`;
+    canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+    this.rendu = page.render({
+      canvasContext: canvas.getContext('2d')!,
+      viewport,
+      transform: densite === 1 ? undefined : [densite, 0, 0, densite, 0, 0]
+    });
+    try {
+      await this.rendu.promise;
+    } catch (e: any) {
+      if (e?.name !== 'RenderingCancelledException') this.erreur = 'Impossible d’afficher cette page.';
+    }
+  }
+
+  aller(numero: number | string): void {
+    const n = Math.min(this.nbPages, Math.max(1, Math.round(Number(numero)) || 1));
+    if (n === this.page) return;
+    this.page = n;
+    this.zone.nativeElement.scrollTop = 0;
+    this.afficher();
+  }
+
+  zoomer(delta: number): void {
+    this.zoom = Math.min(3, Math.max(0.5, Math.round((this.zoom + delta) * 100) / 100));
+    this.afficher();
+  }
+
+  @HostListener('window:resize')
+  surRedimensionnement(): void {
+    clearTimeout(this.delaiRedimensionnement);
+    this.delaiRedimensionnement = setTimeout(() => this.afficher(), 200);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  surTouche(e: KeyboardEvent): void {
+    // Enregistrer / imprimer désactivés pendant la lecture.
+    if ((e.ctrlKey || e.metaKey) && ['s', 'p'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Escape') this.fermer.emit();
+    else if (e.key === 'ArrowRight') this.aller(this.page + 1);
+    else if (e.key === 'ArrowLeft') this.aller(this.page - 1);
+  }
+
+  /** La réponse est demandée en binaire : le message d'erreur du serveur est à décoder. */
+  private messageErreur(err: any): string {
+    try {
+      return JSON.parse(new TextDecoder().decode(err.error)).message || 'Impossible d’ouvrir ce document.';
+    } catch {
+      return 'Impossible d’ouvrir ce document.';
+    }
+  }
+}

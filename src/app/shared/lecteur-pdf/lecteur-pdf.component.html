@@ -1,0 +1,22 @@
+<div class="lp" (contextmenu)="$event.preventDefault()">
+  <div class="lp-barre">
+    <span class="lp-titre" dir="auto">{{ titre }}</span>
+    <div class="lp-outils" *ngIf="nbPages">
+      <button type="button" (click)="aller(page - 1)" [disabled]="page <= 1" aria-label="Page précédente"><i class="fa-solid fa-chevron-left"></i></button>
+      <span class="lp-pages">
+        <input type="number" min="1" [max]="nbPages" [value]="page" (change)="aller($any($event.target).value)" aria-label="Numéro de page">
+        / {{ nbPages }}
+      </span>
+      <button type="button" (click)="aller(page + 1)" [disabled]="page >= nbPages" aria-label="Page suivante"><i class="fa-solid fa-chevron-right"></i></button>
+      <button type="button" (click)="zoomer(-0.25)" [disabled]="zoom <= 0.5" aria-label="Réduire"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+      <button type="button" (click)="zoomer(0.25)" [disabled]="zoom >= 3" aria-label="Agrandir"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+    </div>
+    <button type="button" class="lp-fermer" (click)="fermer.emit()" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="lp-zone" #zone>
+    <div class="lp-etat" *ngIf="chargement"><i class="fa-solid fa-spinner fa-spin"></i> Ouverture du document…</div>
+    <div class="lp-etat" *ngIf="erreur">{{ erreur }}</div>
+    <canvas #toile [hidden]="chargement || !nbPages"></canvas>
+  </div>
+</div>

@@ -433,7 +433,7 @@
           <span class="produit-prix-unite" *ngIf="aPack(p)">
             /&nbsp;{{ uniteDe(p) === 'pack' ? (p.packNbPieces ? (('boutique.card.packOf' | translate) + ' ' + p.packNbPieces) : ('boutique.card.pack' | translate)) : ('boutique.card.piece' | translate) }}
           </span>
-          <span *ngIf="p.remiseCarteFidelite && !p.gratuit" class="produit-prix-carte">
+          <span *ngIf="p.remiseCarteFidelite && !p.gratuit && !estNumerique(p)" class="produit-prix-carte">
             <i class="fa-solid fa-id-card"></i> {{ formatPrix(prixCarte(p)) }} avec carte fidélité
           </span>
           <span *ngIf="economie(p) > 0 && uniteDe(p) === 'piece'" class="produit-economie">{{ 'boutique.card.savings' | translate }} {{ formatPrix(economie(p)) }}</span>
@@ -453,6 +453,23 @@
             <i class="fa-solid fa-boxes-stacked"></i> {{ 'boutique.card.pack' | translate }}<ng-container *ngIf="p.packNbPieces">&nbsp;({{ p.packNbPieces }})</ng-container>
           </button>
         </div>
+
+        <!-- Documents universitaires : version Papier (commande livrée) ou Numérique (paiement
+             en ligne puis lecture depuis le compte). -->
+        <div class="produit-unite" *ngIf="montreFormat(p)" (click)="$event.stopPropagation()">
+          <button type="button" class="produit-unite-btn" [class.active]="formatDe(p) === 'papier'"
+                  (click)="choisirFormat(p, 'papier', $event)">
+            <i class="fa-solid fa-book"></i> {{ 'boutique.card.paper' | translate }}
+          </button>
+          <button type="button" class="produit-unite-btn" [class.active]="estNumerique(p)"
+                  [title]="'boutique.card.digitalHint' | translate"
+                  (click)="choisirFormat(p, 'numerique', $event)">
+            <i class="fa-solid fa-tablet-screen-button"></i> {{ 'boutique.card.digital' | translate }}
+          </button>
+        </div>
+        <span class="produit-numerique-attente" *ngIf="estNumerique(p) && !p.versionNumerique">
+          <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
+        </span>
       </div>
 
       <!-- Actions : bouton principal pleine largeur + bouton "Voir" compact (icône) —
@@ -463,7 +480,12 @@
                 [title]="'boutique.card.viewProduct' | translate" [attr.aria-label]="'boutique.card.viewProduct' | translate">
           <i class="fa-regular fa-eye"></i>
         </button>
-        <button *ngIf="!(p.domaine === 'documents' && p.gratuit)"
+        <button *ngIf="estNumerique(p)" type="button" (click)="payerEnLigne(p); $event.stopPropagation()"
+                class="produit-btn-ajouter d-flex align-items-center justify-content-center gap-2 ub-ripple">
+          <i class="fa-solid fa-credit-card"></i>
+          {{ 'boutique.card.payOnline' | translate }}
+        </button>
+        <button *ngIf="!(p.domaine === 'documents' && p.gratuit) && !estNumerique(p)"
                 (click)="ajouterPanier(p); $event.stopPropagation()"
                 [disabled]="p.disponible === false"
                 [title]="(p.disponible === false ? 'boutique.card.unavailable' : 'boutique.card.addToCart') | translate"
@@ -654,7 +676,7 @@
                 <i class="fa-solid fa-minus"></i>
               </button>
               <span>{{ item.quantite }}</span>
-              <button class="qty-btn" (click)="cartService.incrementer(item.id, item.variante)">
+              <button class="qty-btn" (click)="cartService.incrementer(item.id, item.variante)" [disabled]="item.lectureSeule">
                 <i class="fa-solid fa-plus"></i>
               </button>
             </div>

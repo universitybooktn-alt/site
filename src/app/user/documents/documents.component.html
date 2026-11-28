@@ -82,7 +82,10 @@
             <span class="ub-badge-restant ub-doc-card-statut" *ngIf="estGratuit(doc)">
               <i class="fa-solid fa-infinity me-1"></i>Accès illimité
             </span>
-            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="!estExpire(doc) && !estGratuit(doc)">
+            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="doc.lectureSeule">
+              <i class="fa-solid fa-book-open me-1"></i>Lecture en ligne
+            </span>
+            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="!estExpire(doc) && !estGratuit(doc) && !doc.lectureSeule">
               <i class="fa-regular fa-clock me-1"></i>{{ tempsRestant(doc) }}
             </span>
           </div>
@@ -97,10 +100,13 @@
             <p class="text-secondary small mb-1" *ngIf="doc.numeroCommande">Commande {{ doc.numeroCommande }}</p>
             <div class="d-flex align-items-center justify-content-between mb-3">
               <span class="fw-semibold small" style="color:var(--accent)">{{ (doc.prix || 0) | number:'1.3-3' }} د.ت</span>
-              <span class="small text-secondary"><i class="fa-solid fa-download me-1"></i>{{ doc.telechargements || 0 }}</span>
+              <span class="small text-secondary" *ngIf="!doc.lectureSeule"><i class="fa-solid fa-download me-1"></i>{{ doc.telechargements || 0 }}</span>
             </div>
             <div class="d-flex gap-2" *ngIf="!estExpire(doc)">
-              <button class="btn btn-accent btn-sm flex-grow-1 ub-ripple" (click)="telecharger(doc)" [disabled]="telechargementEnCoursId === doc._id">
+              <button class="btn btn-accent btn-sm flex-grow-1 ub-ripple" *ngIf="doc.lectureSeule" (click)="lire(doc)">
+                <i class="fa-solid fa-book-open"></i> Lire en ligne
+              </button>
+              <button class="btn btn-accent btn-sm flex-grow-1 ub-ripple" *ngIf="!doc.lectureSeule" (click)="telecharger(doc)" [disabled]="telechargementEnCoursId === doc._id">
                 <i class="fa-solid" [class.fa-download]="telechargementEnCoursId !== doc._id" [class.fa-spinner]="telechargementEnCoursId === doc._id" [class.fa-spin]="telechargementEnCoursId === doc._id"></i>
                 {{ telechargementEnCoursId === doc._id ? ' Téléchargement…' : ' Télécharger' }}
               </button>
@@ -191,16 +197,20 @@
       <div class="ub-doc-modal-row"><span>Date d'acquisition</span><strong>{{ documentSelectionne.dateAchat | date:'dd/MM/yyyy' }}</strong></div>
       <div class="ub-doc-modal-row"><span>Heure</span><strong>{{ documentSelectionne.dateAchat | date:'HH:mm' }}</strong></div>
       <div class="ub-doc-modal-row"><span>Prix payé</span><strong>{{ (documentSelectionne.prix || 0) | number:'1.3-3' }} د.ت</strong></div>
-      <div class="ub-doc-modal-row"><span>Téléchargements</span><strong>{{ documentSelectionne.telechargements || 0 }}</strong></div>
+      <div class="ub-doc-modal-row" *ngIf="!documentSelectionne.lectureSeule"><span>Téléchargements</span><strong>{{ documentSelectionne.telechargements || 0 }}</strong></div>
       <div class="ub-doc-modal-row">
         <span>Statut</span>
         <strong [style.color]="estExpire(documentSelectionne) ? '#DC2626' : '#16A34A'">
-          {{ estExpire(documentSelectionne) ? 'Accès expiré'
+          {{ documentSelectionne.lectureSeule ? 'Lecture en ligne'
+             : estExpire(documentSelectionne) ? 'Accès expiré'
              : estGratuit(documentSelectionne) ? 'Accès illimité'
              : tempsRestant(documentSelectionne) + ' restant' }}
         </strong>
       </div>
-      <button *ngIf="!estExpire(documentSelectionne)" class="btn btn-accent w-100 mt-3"
+      <button *ngIf="documentSelectionne.lectureSeule" class="btn btn-accent w-100 mt-3" (click)="lire(documentSelectionne)">
+        <i class="fa-solid fa-book-open"></i> Lire en ligne
+      </button>
+      <button *ngIf="!estExpire(documentSelectionne) && !documentSelectionne.lectureSeule" class="btn btn-accent w-100 mt-3"
               (click)="telecharger(documentSelectionne)" [disabled]="telechargementEnCoursId === documentSelectionne._id">
         <i class="fa-solid" [class.fa-download]="telechargementEnCoursId !== documentSelectionne._id"
            [class.fa-spinner]="telechargementEnCoursId === documentSelectionne._id" [class.fa-spin]="telechargementEnCoursId === documentSelectionne._id"></i>
@@ -216,6 +226,9 @@
       </ng-container>
     </div>
   </div>
+
+  <app-lecteur-pdf *ngIf="documentEnLecture" [documentId]="documentEnLecture._id"
+                   [titre]="documentEnLecture.titre" (fermer)="documentEnLecture = null"></app-lecteur-pdf>
 
   <!-- ══ Modale : Proposer un document ══ -->
   <div *ngIf="showProposerModal" class="ub-doc-overlay" (click)="fermerProposer()">

@@ -26,6 +26,8 @@ export class PaiementRetourComponent implements OnInit, OnDestroy {
   numero = '';
   total = 0;
   erreur = '';
+  /** La commande payée contenait une version numérique, à lire depuis le compte. */
+  aLireDansLeCompte = false;
 
   private jeton = '';
   private tentative = 0;
@@ -67,6 +69,7 @@ export class PaiementRetourComponent implements OnInit, OnDestroy {
           this.etat = 'succes';
           // Le panier n'est vidé qu'ici, une fois le paiement RÉELLEMENT confirmé — jamais dès
           // la redirection vers Konnect (voir panier.component.ts#initierPaiementEnLigne).
+          this.aLireDansLeCompte = this.cartService.items.some(i => i.lectureSeule);
           this.cartService.vider();
           return;
         }
@@ -94,6 +97,10 @@ export class PaiementRetourComponent implements OnInit, OnDestroy {
 
   formatPrix(v: number): string {
     return (v || 0).toFixed(3).replace('.', ',') + ' د.ت';
+  }
+
+  allerMesDocuments(): void {
+    this.router.navigateByUrl('/user/documents');
   }
 
   allerAccueil(): void {

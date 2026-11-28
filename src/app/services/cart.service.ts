@@ -17,6 +17,8 @@ export interface PanierItem {
    * l'accès correspondant dans Mes Documents (voir OrdersService/DocumentsService).
    */
   estDocument?: boolean;
+  /** Version numérique d'un produit : lecture en ligne, un seul exemplaire par compte. */
+  lectureSeule?: boolean;
   produitId?: number;
   type?: string;
   auteur?: string;
@@ -83,23 +85,24 @@ export class CartService {
 
   ajouter(produit: {
     id: number; titre: string; categorie: string; prix: number; icone: string; image?: string;
-    variante?: string; estDocument?: boolean; produitId?: number; type?: string; auteur?: string;
+    variante?: string; estDocument?: boolean; lectureSeule?: boolean; produitId?: number; type?: string; auteur?: string;
   }, quantite: number = 1): void {
     const items = [...this.items];
     const existant = items.find(i => i.id === produit.id && (i.variante || '') === (produit.variante || ''));
     if (existant) {
-      existant.quantite += quantite;
+      existant.quantite = produit.lectureSeule ? 1 : existant.quantite + quantite;
       // Réattache les métadonnées les plus récentes : si cet article était déjà dans le
       // panier (localStorage) avant l'ajout du contexte "document numérique", un simple
       // incrément de quantité laisserait estDocument/produitId/type/auteur manquants et
       // empêcherait la création de l'accès dans Mes Documents à la commande.
       existant.estDocument = produit.estDocument;
+      existant.lectureSeule = produit.lectureSeule;
       existant.produitId = produit.produitId;
       existant.type = produit.type;
       existant.auteur = produit.auteur;
       existant.image = produit.image;
     } else {
-      items.push({ ...produit, quantite });
+      items.push({ ...produit, quantite: produit.lectureSeule ? 1 : quantite });
     }
     this.ecrire(items);
     this.ouvrirPanier();
@@ -107,7 +110,7 @@ export class CartService {
 
   incrementer(id: number, variante?: string): void {
     this.ecrire(this.items.map(i =>
-      i.id === id && (i.variante || '') === (variante || '') ? { ...i, quantite: i.quantite + 1 } : i
+      i.id === id && (i.variante || '') === (variante || '') && !i.lectureSeule ? { ...i, quantite: i.quantite + 1 } : i
     ));
   }
 

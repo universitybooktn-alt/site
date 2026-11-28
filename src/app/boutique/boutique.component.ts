@@ -592,13 +592,33 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
   /** Affiche-t-on le sélecteur Pièce / Pack ? Pour toute fourniture ayant un prix (le bouton
    *  Pack peut y être désactivé, voir packDisponible). */
   montreUnite(p: Produit): boolean {
-    return p.domaine === 'fournitures' && p.prix > 0;
+    return p.domaine === 'fournitures' && p.prix > 0 && !this.montreFormat(p);
+  }
+
+  // ── Documents universitaires : Papier ou Numérique (à la place de Pièce / Pack) ──
+  formatChoisi: Record<number, 'papier' | 'numerique'> = {};
+
+  montreFormat(p: Produit): boolean {
+    return this.catalogueService.estDocumentUniversitaire(p);
+  }
+
+  formatDe(p: Produit): 'papier' | 'numerique' {
+    return this.montreFormat(p) ? (this.formatChoisi[p.id] || 'papier') : 'papier';
+  }
+
+  choisirFormat(p: Produit, format: 'papier' | 'numerique', event: Event): void {
+    event.stopPropagation();
+    this.formatChoisi[p.id] = format;
+  }
+
+  estNumerique(p: Produit): boolean {
+    return this.formatDe(p) === 'numerique';
   }
 
   /** La vente au pack est-elle réellement possible ? Uniquement si le nombre de pièces/pack ET
    *  un prix pack viennent de la base (fiche produit caisse) — sinon le bouton Pack est désactivé. */
   packDisponible(p: Produit): boolean {
-    return !!p.packNbPieces && !!p.packPrix;
+    return !!p.packNbPieces && !!p.packPrix && !this.montreFormat(p);
   }
 
   /** Conservé pour les anciens usages internes (suffixe de prix, etc.) = pack réellement vendable. */
@@ -623,8 +643,17 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
 
   // ── Panier (drawer) ──
 
+  /** Version numérique : réglée uniquement en ligne, on va donc directement au paiement. */
+  payerEnLigne(p: Produit): void {
+    this.ajouterPanier(p);
+    this.cartService.fermerPanier();
+    this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
+  }
+
   ajouterPanier(p: Produit): void {
     const enPack = this.uniteDe(p) === 'pack';
+    const numerique = this.estNumerique(p);
+    const format = this.montreFormat(p) ? (numerique ? 'Numérique' : 'Papier') : undefined;
     // CartService.ajouter() gère l'ajout/incrémentation ET l'ouverture automatique du drawer.
     // `variante` distingue la ligne "pack" de la ligne "pièce" d'un même produit dans le panier.
     this.cartService.ajouter({
@@ -634,8 +663,9 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
       prix: enPack ? (p.packPrix as number) : p.prix,
       icone: p.icone,
       image: p.images?.length ? photoUrl(p.images[0]) : undefined,
-      variante: enPack ? (p.packNbPieces ? `Pack de ${p.packNbPieces}` : 'Pack') : undefined,
-      estDocument: p.domaine === 'documents',
+      variante: enPack ? (p.packNbPieces ? `Pack de ${p.packNbPieces}` : 'Pack') : format,
+      estDocument: p.domaine === 'documents' || numerique,
+      lectureSeule: numerique || undefined,
       produitId: p.id,
       type: p.type,
       auteur: p.auteur

@@ -249,6 +249,7 @@
       "title": "Payment confirmed!",
       "text": "Your order {{numero}} ({{montant}}) has been paid. A confirmation e-mail with your invoice has been sent to you.",
       "backHome": "Back to home",
+      "myDocuments": "Read in My documents",
       "continueShopping": "Continue shopping"
     },
     "failure": {
@@ -453,6 +454,11 @@
       "unavailable": "Product currently unavailable",
       "piece": "unit",
       "pack": "pack",
+      "paper": "Print",
+      "digital": "Digital",
+      "digitalHint": "Read online from your account",
+      "digitalPending": "File will be added to your account soon",
+      "payOnline": "Pay online",
       "packOf": "pack of",
       "savings": "Save",
       "reviews": "reviews",

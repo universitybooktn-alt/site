@@ -218,6 +218,7 @@ export class CommandesComponent implements OnInit {
           icone: item.image || 'fa-box',
           variante: item.variante,
           estDocument: item.estDocument,
+          lectureSeule: item.lectureSeule,
           produitId: item.produitId,
           type: item.type,
           auteur: item.auteur

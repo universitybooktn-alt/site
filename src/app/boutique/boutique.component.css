@@ -1367,6 +1367,9 @@
   opacity: .4;
   cursor: not-allowed;
 }
+.produit-numerique-attente {
+  display: block; margin-top: 6px; font-size: 12px; line-height: 1.35; color: #92400E;
+}
 
 /* ── Actions : Voir (secondaire) + Ajouter au panier (principal, plus affirmé) — même
    largeur (flex:1 1 0, moitié-moitié) comme demandé. ── */

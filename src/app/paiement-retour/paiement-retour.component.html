@@ -19,6 +19,9 @@
           {{ 'paiementRetour.success.text' | translate:{ numero: numero, montant: formatPrix(total) } }}
         </p>
         <div class="pr-actions">
+          <button type="button" class="btn btn-accent rounded-pill px-4 py-2 fw-semibold" *ngIf="aLireDansLeCompte" (click)="allerMesDocuments()">
+            <i class="fa-solid fa-book-open me-1"></i>{{ 'paiementRetour.success.myDocuments' | translate }}
+          </button>
           <button type="button" class="btn btn-accent rounded-pill px-4 py-2 fw-semibold" (click)="allerAccueil()">
             {{ 'paiementRetour.success.backHome' | translate }}
           </button>

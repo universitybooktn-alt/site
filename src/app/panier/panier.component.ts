@@ -230,7 +230,17 @@ export class PanierComponent implements OnInit, OnDestroy {
   /** Déblocage par avis (voir avisService.initierAvis) : réservé à un panier ne contenant qu'UN
    *  SEUL document payant — même restriction que backend/controllers/avis.controller.js#initierAvis. */
   get deblocageParAvisPossible(): boolean {
-    return this.items.length === 1 && !!this.items[0].estDocument;
+    return this.items.length === 1 && !!this.items[0].estDocument && !this.items[0].lectureSeule;
+  }
+
+  /** Une version numérique se lit depuis le compte : connexion obligatoire pour la commander. */
+  get connexionRequise(): boolean {
+    return !this.estConnecte && this.items.some(i => i.lectureSeule);
+  }
+
+  seConnecterPourCommander(page: 'login' | 'register'): void {
+    this.closeCheckout();
+    this.router.navigate([`/${page}`], { queryParams: { returnUrl: '/panier?checkout=1' } });
   }
 
   /** Une commande sans compte contenant un document numérique n'a aucun autre moyen de le
@@ -350,8 +360,10 @@ export class PanierComponent implements OnInit, OnDestroy {
           telephone: profil.telephone || this.checkoutForm.get('telephone')?.value || '',
           telephoneSecondaire: profil.telephoneSecondaire || ''
         });
+        this.avancerSiNumeriqueSeul();
       },
-      error: () => { /* profil indisponible : on garde le pré-remplissage minimal ci-dessus */ }
+      // Profil indisponible : on garde le pré-remplissage minimal ci-dessus.
+      error: () => this.avancerSiNumeriqueSeul()
     });
 
     this.userService.getAdresses().subscribe({
@@ -550,6 +562,13 @@ export class PanierComponent implements OnInit, OnDestroy {
      valider un sous-ensemble de ses champs avant de révéler l'étape suivante — les
      valeurs saisies ne sont jamais perdues, et la soumission finale (onSubmitOrder)
      revalide de toute façon l'ensemble du formulaire. */
+
+  /** Rien à livrer et coordonnées déjà connues : le client arrive directement au paiement. */
+  private avancerSiNumeriqueSeul(): void {
+    if (!this.isCheckoutOpen || this.etapeCheckout !== 'livraison' || this.orderConfirmed) return;
+    if (!this.estConnecte || !this.items.some(i => i.lectureSeule) || this.commandeContientFournitures) return;
+    if (this.champsEtapeLivraison.every(c => !this.checkoutForm.get(c)?.invalid)) this.validerEtapeLivraison();
+  }
 
   validerEtapeLivraison(): void {
     let toutValide = true;
@@ -758,6 +777,11 @@ export class PanierComponent implements OnInit, OnDestroy {
   onSubmitOrder(): void {
     this.orderSubmitted = true;
     this.erreurCommande = '';
+    if (this.connexionRequise) {
+      this.erreurCommande = 'Connectez-vous pour acheter une version numérique : elle se lit depuis votre compte.';
+      document.querySelector('.ck-body')?.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (this.checkoutForm.invalid) {
       const el = document.querySelector('.ck-input.is-invalid, select.is-invalid');
       if (el) (el as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' });

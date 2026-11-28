@@ -30,6 +30,8 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   totalPages: number = 1;
 
   documentSelectionne: PurchasedDocument | null = null;
+  /** Document ouvert dans le lecteur en ligne. */
+  documentEnLecture: PurchasedDocument | null = null;
   private minuteur?: ReturnType<typeof setInterval>;
 
   /** Documents payants commandés mais pas encore débloqués (Konnect non confirmé / avis non
@@ -129,12 +131,12 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   }
 
   estExpire(doc: PurchasedDocument): boolean {
-    if (this.estGratuit(doc)) return false;
+    if (this.estGratuit(doc) || doc.lectureSeule) return false;
     return this.msRestantes(doc) <= 0;
   }
 
   procheExpiration(doc: PurchasedDocument): boolean {
-    if (this.estGratuit(doc)) return false;
+    if (this.estGratuit(doc) || doc.lectureSeule) return false;
     const ms = this.msRestantes(doc);
     return ms > 0 && ms <= SEUIL_ALERTE_MS;
   }
@@ -259,6 +261,11 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     } else {
       this.router.navigate(['/boutique']);
     }
+  }
+
+  lire(doc: PurchasedDocument): void {
+    this.documentSelectionne = null;
+    this.documentEnLecture = doc;
   }
 
   voirDetail(doc: PurchasedDocument): void {

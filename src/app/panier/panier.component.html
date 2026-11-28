@@ -64,7 +64,7 @@
                       <i class="fa-solid fa-minus" style="font-size:10px"></i>
                     </button>
                     <span class="fw-semibold text-center" style="min-width:24px;font-size:14px;">{{ item.quantite }}</span>
-                    <button (click)="incrementer(item)" class="qty-btn">
+                    <button (click)="incrementer(item)" class="qty-btn" [disabled]="item.lectureSeule">
                       <i class="fa-solid fa-plus" style="font-size:10px"></i>
                     </button>
                   </div>
@@ -280,6 +280,15 @@
           Connecté(e) — vos informations ont été pré-remplies et cette commande sera liée à votre compte.
         </div>
 
+        <div class="alert py-2 px-3" *ngIf="connexionRequise" style="background:#FFFBEB;color:#92400E;border:none;">
+          <i class="fa-solid fa-user-lock me-2"></i>
+          Votre panier contient une version numérique, à lire depuis votre compte. Connectez-vous avant de payer.
+          <div class="d-flex gap-2 mt-2 flex-wrap">
+            <button type="button" class="btn btn-accent btn-sm" (click)="seConnecterPourCommander('login')">Se connecter</button>
+            <button type="button" class="btn btn-outline-dark-ub btn-sm" (click)="seConnecterPourCommander('register')">Créer un compte</button>
+          </div>
+        </div>
+
         <!-- ═══ Carte "Gagnez du temps" : compte / Google / Facebook / invité ═══ -->
         <div class="ck-compte-card" *ngIf="etapeCheckout==='livraison' && !estConnecte && !compteCardMasquee">
           <div class="ck-compte-header">
@@ -425,7 +434,7 @@
             <div *ngIf="fieldInvalid('email')" class="ck-error">
               <i class="fa-solid fa-circle-exclamation me-1"></i>{{ getFieldError('email') }}
             </div>
-            <div *ngIf="emailRequisPourCommande" class="ck-hint">
+            <div *ngIf="emailRequisPourCommande && !connexionRequise" class="ck-hint">
               <i class="fa-solid fa-circle-info"></i>
               Aucun compte ne sera créé — votre document et votre facture vous seront envoyés à cette adresse.
             </div>

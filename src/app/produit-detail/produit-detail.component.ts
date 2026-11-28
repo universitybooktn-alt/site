@@ -31,6 +31,8 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
   formatSelectionne: VarianteFormat | null = null;
   /** Unité de vente active — 'pack' seulement si le produit a une config pack (voir aPack). */
   unite: 'piece' | 'pack' = 'piece';
+  /** Version choisie pour un document universitaire. */
+  format: 'papier' | 'numerique' = 'papier';
   quantite = 1;
   ongletActif: Onglet = 'description';
   partageConfirme = false;
@@ -87,6 +89,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
     this.imageActive = 0;
     this.quantite = 1;
     this.unite = 'piece';
+    this.format = 'papier';
     this.ongletActif = 'description';
     this.couleurSelectionnee = this.produit?.couleurs?.[0] || null;
     this.formatSelectionne = this.produit?.formats?.[0] || null;
@@ -184,13 +187,27 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
   /** Affiche-t-on le sélecteur Pièce / Pack ? Pour toute fourniture ayant un prix (le bouton
    *  Pack peut y être désactivé, voir packDisponible). */
   get montreUnite(): boolean {
-    return this.produit?.domaine === 'fournitures' && (this.produit?.prix || 0) > 0;
+    return this.produit?.domaine === 'fournitures' && (this.produit?.prix || 0) > 0 && !this.montreFormat;
+  }
+
+  /** Documents universitaires : Papier ou Numérique à la place de Pièce / Pack. */
+  get montreFormat(): boolean {
+    return !!this.produit && this.catalogueService.estDocumentUniversitaire(this.produit);
+  }
+
+  get estNumerique(): boolean {
+    return this.montreFormat && this.format === 'numerique';
+  }
+
+  choisirFormatDocument(f: 'papier' | 'numerique'): void {
+    this.format = f;
+    this.quantite = 1;
   }
 
   /** Vente au pack réellement possible : nombre de pièces/pack ET prix pack connus en base
    *  (fiche produit caisse). Sinon le bouton Pack est désactivé. */
   get packDisponible(): boolean {
-    return !!this.produit?.packNbPieces && !!this.produit?.packPrix;
+    return !!this.produit?.packNbPieces && !!this.produit?.packPrix && !this.montreFormat;
   }
 
   /** Alias conservé pour les getters de prix/label ci-dessous. */
@@ -209,6 +226,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
     if (!this.produit) return 0;
     // Prix du pack entier (les variantes couleur/format ne s'appliquent pas à la vente par pack).
     if (this.unite === 'pack' && this.aPack) return this.produit.packPrix as number;
+    if (this.estNumerique) return this.produit.prix;
     return this.produit.prix + (this.formatSelectionne?.prixDelta || 0);
   }
 
@@ -260,8 +278,10 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
   }
 
   get varianteLabel(): string | undefined {
+    if (this.estNumerique) return 'Numérique';
     const nbPieces = this.produit?.packNbPieces ?? 0;
     const parts = [
+      this.montreFormat ? 'Papier' : null,
       this.unite === 'pack' && this.aPack ? (nbPieces > 0 ? `Pack de ${nbPieces}` : 'Pack') : null,
       this.couleurSelectionnee?.nom,
       this.formatSelectionne?.nom
@@ -284,7 +304,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
   /* ── Actions ── */
 
   ajouterAuPanier(): void {
-    if (!this.produit || !this.estDisponible) return;
+    if (!this.produit || (!this.estDisponible && !this.estNumerique)) return;
     this.cartService.ajouter({
       id: this.produit.id,
       titre: this.produit.titre,
@@ -293,7 +313,8 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
       icone: this.produit.icone,
       image: this.aDesImages ? this.imageUrl(0) : undefined,
       variante: this.varianteLabel,
-      estDocument: this.produit.domaine === 'documents',
+      estDocument: this.produit.domaine === 'documents' || this.estNumerique,
+      lectureSeule: this.estNumerique || undefined,
       produitId: this.produit.id,
       type: this.produit.type,
       auteur: this.produit.auteur
@@ -302,6 +323,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
 
   acheterMaintenant(): void {
     this.ajouterAuPanier();
+    this.cartService.fermerPanier();
     this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
   }
 

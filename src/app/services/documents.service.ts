@@ -13,6 +13,8 @@ export interface PurchasedDocument {
   // natif frontweb — voir documents.controller.js#resynchroniserFichierUrl. Résolu à la demande
   // côté backend, jamais exploitable tel quel côté client.
   fichierDropboxPath?: string;
+  /** Version numérique d'un produit : lecture en ligne, sans téléchargement ni expiration. */
+  lectureSeule?: boolean;
   dateAchat: string;
   prix?: number;
   telechargements?: number;
@@ -116,6 +118,11 @@ export class DocumentsService {
    *  encore validé) — voir DocumentEnAttente. */
   enAttente(): Observable<{ enAttente: DocumentEnAttente[] }> {
     return this.http.get<{ enAttente: DocumentEnAttente[] }>(`${this.apiUrl}/en-attente`);
+  }
+
+  /** Contenu d'un document en lecture seule, pour le lecteur intégré. */
+  lire(id: string): Observable<ArrayBuffer> {
+    return this.http.get(`${this.apiUrl}/${id}/lecture`, { responseType: 'arraybuffer' });
   }
 
   addToFavorites(id: string): Observable<{ message: string }> {

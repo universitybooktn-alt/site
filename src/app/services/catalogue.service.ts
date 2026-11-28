@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, forkJoin } from 'rxjs';
+import { BehaviorSubject, forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 
 export type Domaine = 'documents' | 'fournitures';
@@ -52,6 +53,8 @@ export interface Produit {
    *  numériques) — voir backend/controllers/syncDocumentSite.js. Sert à restreindre les vues
    *  « Documents Payants » / « Documents Gratuits » du Header à ces seuls documents. */
   origineCaisse?: boolean;
+  /** Un fichier est lié au produit en caisse : version numérique lisible en ligne disponible. */
+  versionNumerique?: boolean;
 
   /* ── Communs ── */
   marque?: string;
@@ -126,6 +129,7 @@ interface ProduitApi {
   packPrix?: number;
   categorieIcone?: string;
   categorieCouleur?: string;
+  versionNumerique?: boolean;
   /** Composition d'un pack multi-produits (badge "Pack") — `produit` peuplé côté backend
    *  (catalogue.controller.js) avec seulement { image, titre } ; null si le produit source a été
    *  supprimé depuis la création du pack. */
@@ -275,6 +279,21 @@ export class CatalogueService {
     this.charger();
   }
 
+  /** Noms (normalisés) des catégories de la taxonomie « Documents » du site. */
+  private categoriesDocuments = new Set<string>();
+
+  private cleUniforme(v: string | undefined | null): string {
+    return (v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  /** Document universitaire vendu comme produit (publié depuis la page caisse « Produits » sous
+   *  une catégorie « Documents ») : proposé en version Papier ou Numérique. Les documents du
+   *  catalogue numérique (domaine `documents`) ne sont pas concernés. */
+  estDocumentUniversitaire(p: Produit): boolean {
+    return p.domaine === 'fournitures' && p.prix > 0 && !!p.categorie
+      && this.categoriesDocuments.has(this.cleUniforme(p.categorie));
+  }
+
   /**
    * Recharge le catalogue depuis le backend — appelée à chaque visite de la Boutique
    * (voir boutique.component.ts#ngOnInit) pour refléter les changements admin sans qu'aucune
@@ -290,9 +309,12 @@ export class CatalogueService {
     forkJoin({
       produits: this.http.get<ProduitApi[]>(`${environment.apiUrl}/catalogue/produits`),
       documents: this.http.get<DocumentApi[]>(`${environment.apiUrl}/catalogue/documents`),
-      categories: this.http.get<CategorieArbre[]>(`${environment.apiUrl}/catalogue/categories`)
+      categories: this.http.get<CategorieArbre[]>(`${environment.apiUrl}/catalogue/categories`),
+      site: this.http.get<{ categories: { nom: string }[] }>(`${environment.apiUrl}/catalogue/categories-site`)
+        .pipe(catchError(() => of({ categories: [] as { nom: string }[] })))
     }).subscribe({
-      next: ({ produits, documents, categories }) => {
+      next: ({ produits, documents, categories, site }) => {
+        this.categoriesDocuments = new Set((site.categories || []).map(c => this.cleUniforme(c.nom)).filter(n => n));
         this.produits = [
           ...documents.map(d => this.mapDocument(d)),
           ...produits.map(p => this.mapProduit(p))
@@ -347,6 +369,7 @@ export class CatalogueService {
       disponible: p.disponible !== false,
       packNbPieces: packNbCaisse,
       packPrix,
+      versionNumerique: !!p.versionNumerique,
       note: p.note,
       nombreAvis: p.nombreAvis,
       marque: p.marque || undefined,

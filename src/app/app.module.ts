@@ -37,6 +37,7 @@ import { UserLayoutComponent } from './user/user-layout/user-layout.component';
 import { DashbordUserComponent } from './user/dashbord-user/dashbord-user.component';
 import { CommandesComponent } from './user/commandes/commandes.component';
 import { DocumentsComponent } from './user/documents/documents.component';
+import { LecteurPdfComponent } from './shared/lecteur-pdf/lecteur-pdf.component';
 import { FavorisComponent } from './user/favoris/favoris.component';
 import { PanierComponent as UserPanierComponent } from './user/panier/panier.component';
 import { PaiementsComponent } from './user/paiements/paiements.component';
@@ -80,6 +81,7 @@ import { AdminProfilComponent } from './admin/profil/admin-profil.component';
     DashbordUserComponent,
     CommandesComponent,
     DocumentsComponent,
+    LecteurPdfComponent,
     FavorisComponent,
     UserPanierComponent,
     PaiementsComponent,

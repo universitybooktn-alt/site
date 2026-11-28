@@ -10,6 +10,7 @@ export interface OrderItem {
   image: string;
   /** Renseigné pour un document numérique : déclenche la création automatique de l'accès dans Mes Documents. */
   estDocument?: boolean;
+  lectureSeule?: boolean;
   produitId?: number;
   categorie?: string;
   type?: string;

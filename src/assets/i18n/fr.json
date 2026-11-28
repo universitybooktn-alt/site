@@ -249,6 +249,7 @@
       "title": "Paiement confirmé !",
       "text": "Votre commande {{numero}} ({{montant}}) a bien été payée. Un e-mail de confirmation avec votre facture vous a été envoyé.",
       "backHome": "Retour à l'accueil",
+      "myDocuments": "Lire dans Mes documents",
       "continueShopping": "Continuer mes achats"
     },
     "failure": {
@@ -453,6 +454,11 @@
       "unavailable": "Produit indisponible pour le moment",
       "piece": "pièce",
       "pack": "pack",
+      "paper": "Papier",
+      "digital": "Numérique",
+      "digitalHint": "Lecture en ligne depuis votre compte",
+      "digitalPending": "Fichier bientôt ajouté à votre compte",
+      "payOnline": "Payer en ligne",
       "packOf": "pack de",
       "savings": "Économisez",
       "reviews": "avis",
