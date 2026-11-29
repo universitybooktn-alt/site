@@ -97,6 +97,8 @@ export class CartService {
       // panier (localStorage) avant l'ajout du contexte "document numérique", un simple
       // incrément de quantité laisserait estDocument/produitId/type/auteur manquants et
       // empêcherait la création de l'accès dans Mes Documents à la commande.
+      // Prix à jour (il peut avoir changé en caisse) : le serveur refuse un ancien prix.
+      existant.prix = produit.prix;
       existant.estDocument = produit.estDocument;
       existant.lectureSeule = produit.lectureSeule;
       existant.accesJusquau = produit.accesJusquau;

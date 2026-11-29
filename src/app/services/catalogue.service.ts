@@ -55,6 +55,8 @@ export interface Produit {
   origineCaisse?: boolean;
   /** Un fichier est lié au produit en caisse : version numérique lisible en ligne disponible. */
   versionNumerique?: boolean;
+  /** Prix de la version numérique saisi en caisse — absent = même prix que le papier. */
+  prixNumerique?: number;
   /** Dernier jour d'accès à la version numérique (« AAAA-MM-JJ ») — vide = illimité. */
   accesJusquau?: string;
 
@@ -132,6 +134,7 @@ interface ProduitApi {
   categorieIcone?: string;
   categorieCouleur?: string;
   versionNumerique?: boolean;
+  prixNumerique?: number;
   accesJusquau?: string;
   /** Composition d'un pack multi-produits (badge "Pack") — `produit` peuplé côté backend
    *  (catalogue.controller.js) avec seulement { image, titre } ; null si le produit source a été
@@ -373,6 +376,7 @@ export class CatalogueService {
       packNbPieces: packNbCaisse,
       packPrix,
       versionNumerique: !!p.versionNumerique,
+      prixNumerique: p.prixNumerique || undefined,
       accesJusquau: p.accesJusquau || undefined,
       note: p.note,
       nombreAvis: p.nombreAvis,

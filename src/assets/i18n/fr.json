@@ -460,7 +460,7 @@
       "accessUntil": "Accès jusqu'au {{date}}",
       "accessUnlimited": "Accès illimité",
       "digitalExpired": "Version numérique plus disponible",
-      "digitalPending": "Fichier bientôt ajouté à votre compte",
+      "digitalUnavailable": "Version numérique pas encore disponible",
       "packOf": "pack de",
       "savings": "Économisez",
       "reviews": "avis",

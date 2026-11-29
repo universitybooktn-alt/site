@@ -460,7 +460,7 @@
       "accessUntil": "الوصول إلى غاية {{date}}",
       "accessUnlimited": "وصول غير محدود",
       "digitalExpired": "النسخة الرقمية لم تعد متوفرة",
-      "digitalPending": "سيضاف الملف إلى حسابك قريبا",
+      "digitalUnavailable": "النسخة الرقمية غير متوفرة حاليا",
       "packOf": "علبة من",
       "savings": "وفّر",
       "reviews": "تقييم",

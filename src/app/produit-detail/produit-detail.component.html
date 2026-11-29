@@ -35,7 +35,7 @@
           <div class="pdd-gallery-main" [style.background]="aDesImages ? '#fff' : p.iconeBg"
                [class.pdd-clickable]="aDesImages" (click)="ouvrirModalImage()">
             <span *ngIf="p.badge" class="pdd-badge" [class.badge-bestseller]="p.badge === 'Best-seller'" [class.badge-gratuit]="p.badge === 'Gratuit'">{{ p.badge }}</span>
-            <span *ngIf="pourcentagePromo(p) > 0" class="pdd-badge badge-promo">-{{ pourcentagePromo(p) }}%</span>
+            <span *ngIf="pourcentagePromo(p) > 0 && !estNumerique" class="pdd-badge badge-promo">-{{ pourcentagePromo(p) }}%</span>
             <img *ngIf="aDesImages" [src]="imageUrl(imageActive)" [alt]="p.titre" class="pdd-gallery-img">
             <i *ngIf="!aDesImages" class="fa-solid {{ p.icone }} pdd-gallery-icon" [class]="'pdd-tint-' + imageActive"></i>
             <span *ngIf="aDesImages" class="pdd-gallery-zoom-hint"><i class="fa-solid fa-expand"></i></span>
@@ -112,7 +112,7 @@
               <button type="button" class="pdd-format-btn" [class.active]="!estNumerique" (click)="choisirFormatDocument('papier')">
                 <i class="fa-solid fa-book me-1"></i>{{ 'boutique.card.paper' | translate }}
               </button>
-              <button type="button" class="pdd-format-btn" [class.active]="estNumerique" [disabled]="numeriqueTermine"
+              <button type="button" class="pdd-format-btn" [class.active]="estNumerique" [disabled]="!numeriqueDisponible"
                       (click)="choisirFormatDocument('numerique')">
                 <i class="fa-solid fa-tablet-screen-button me-1"></i>{{ 'boutique.card.digital' | translate }}
               </button>
@@ -126,9 +126,7 @@
                   : ('boutique.card.accessUnlimited' | translate) }}
               </div>
               <div class="mt-1" *ngIf="numeriqueTermine" style="color:#92400E;">{{ 'boutique.card.digitalExpired' | translate }}</div>
-              <div class="mt-1" *ngIf="estNumerique && !p.versionNumerique" style="color:#92400E;">
-                <i class="fa-regular fa-clock me-1"></i>{{ 'boutique.card.digitalPending' | translate }}
-              </div>
+              <div class="mt-1" *ngIf="!numeriqueDisponible && !numeriqueTermine" style="color:#92400E;">{{ 'boutique.card.digitalUnavailable' | translate }}</div>
             </div>
           </div>
 

@@ -12,7 +12,7 @@ import { AuthService } from '../services/auth.service';
 import { AdminProduitsService, ProduitForm } from '../services/admin-produits.service';
 import { photoUrl } from '../shared/photo-url.util';
 import { formatCategorieLabel } from '../shared/format-label.util';
-import { accesTermine, dateAcces } from '../shared/acces-numerique.util';
+import { accesTermine, dateAcces, numeriqueDisponible, prixVersionNumerique } from '../shared/acces-numerique.util';
 
 interface HeroBannerSlide {
   /** Emplacement attendu pour une future photo (fournitures, livres, documents, étudiants, bureau, études…). */
@@ -604,7 +604,7 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
   }
 
   formatDe(p: Produit): 'papier' | 'numerique' {
-    return this.montreFormat(p) && !this.numeriqueTermine(p) ? (this.formatChoisi[p.id] || 'papier') : 'papier';
+    return this.montreFormat(p) && this.numeriqueDisponible(p) ? (this.formatChoisi[p.id] || 'papier') : 'papier';
   }
 
   choisirFormat(p: Produit, format: 'papier' | 'numerique', event: Event): void {
@@ -618,6 +618,7 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
   }
 
   readonly dateAcces = dateAcces;
+  readonly numeriqueDisponible = numeriqueDisponible;
 
   estNumerique(p: Produit): boolean {
     return this.formatDe(p) === 'numerique';
@@ -644,8 +645,9 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
     this.uniteChoisie[p.id] = unite;
   }
 
-  /** Prix affiché / facturé selon l'unité active (prix pièce ou prix du pack entier). */
+  /** Prix affiché / facturé : version numérique, sinon selon l'unité active (pièce ou pack). */
   prixUnitaire(p: Produit): number {
+    if (this.estNumerique(p)) return prixVersionNumerique(p);
     return this.uniteDe(p) === 'pack' ? (p.packPrix as number) : p.prix;
   }
 
@@ -661,7 +663,7 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
       id: p.id,
       titre: p.titre,
       categorie: p.categorie,
-      prix: enPack ? (p.packPrix as number) : p.prix,
+      prix: this.prixUnitaire(p),
       icone: p.icone,
       image: p.images?.length ? photoUrl(p.images[0]) : undefined,
       variante: enPack ? (p.packNbPieces ? `Pack de ${p.packNbPieces}` : 'Pack') : format,

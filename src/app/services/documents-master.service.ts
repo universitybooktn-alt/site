@@ -24,6 +24,8 @@ export interface FicheMaster {
   prix: number;
   /** Un fichier est lié à la fiche en caisse : version numérique lisible dès l'achat. */
   versionNumerique?: boolean;
+  /** Prix de la version numérique saisi en caisse — 0/absent = même prix que le papier. */
+  prixNumerique?: number;
   /** Dernier jour d'accès à la version numérique — vide = illimité. */
   accesJusquau?: string;
 }

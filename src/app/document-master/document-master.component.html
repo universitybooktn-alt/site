@@ -199,35 +199,32 @@
     <h2 class="dmw-modal-title font-spectral" id="dmw-choix-titre">
       {{ (choix.etape === 'version' ? 'documentMaster.vTitle' : 'documentMaster.vAccountTitle') | translate }}
     </h2>
-    <p class="dmw-modal-doc" dir="auto">{{ choix.fiche.titre }} — <strong>{{ formatPrix(choix.fiche.prix) }}</strong></p>
+    <p class="dmw-modal-doc" dir="auto">{{ choix.fiche.titre }}<ng-container *ngIf="choix.etape === 'compte'"> — <strong>{{ formatPrix(prixVersionNumerique(choix.fiche)) }}</strong></ng-container></p>
 
     <div class="dmw-versions" *ngIf="choix.etape === 'version'">
       <button type="button" class="dmw-version" (click)="choisirPapier()">
         <i class="fa-solid fa-book"></i>
         <span class="dmw-version-nom">{{ 'boutique.card.paper' | translate }}</span>
+        <strong class="dmw-version-prix">{{ formatPrix(choix.fiche.prix) }}</strong>
         <span class="dmw-version-desc">{{ 'documentMaster.vPaperDesc' | translate }}</span>
       </button>
-      <button type="button" class="dmw-version" (click)="choisirNumerique()" [disabled]="numeriqueTermine(choix.fiche)">
+      <button type="button" class="dmw-version" (click)="choisirNumerique()" [disabled]="!numeriqueDisponible(choix.fiche)">
         <i class="fa-solid fa-tablet-screen-button"></i>
         <span class="dmw-version-nom">{{ 'boutique.card.digital' | translate }}</span>
+        <strong class="dmw-version-prix" *ngIf="numeriqueDisponible(choix.fiche)">{{ formatPrix(prixVersionNumerique(choix.fiche)) }}</strong>
         <span class="dmw-version-desc">{{ 'documentMaster.vDigitalDesc' | translate }}</span>
         <span class="dmw-version-attente">
-          <i class="fa-regular fa-calendar"></i>
+          <i class="fa-regular" [class.fa-calendar]="choix.fiche.versionNumerique" [class.fa-circle-xmark]="!choix.fiche.versionNumerique"></i>
           {{ numeriqueTermine(choix.fiche) ? ('boutique.card.digitalExpired' | translate)
+             : !choix.fiche.versionNumerique ? ('boutique.card.digitalUnavailable' | translate)
              : choix.fiche.accesJusquau ? ('boutique.card.accessUntil' | translate: { date: dateAcces(choix.fiche.accesJusquau) })
              : ('boutique.card.accessUnlimited' | translate) }}
-        </span>
-        <span class="dmw-version-attente" *ngIf="!choix.fiche.versionNumerique && !numeriqueTermine(choix.fiche)">
-          <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
         </span>
       </button>
     </div>
 
     <ng-container *ngIf="choix.etape === 'compte'">
       <p class="dmw-modal-text"><i class="fa-solid fa-user-lock"></i> {{ 'documentMaster.vAccountText' | translate }}</p>
-      <p class="dmw-version-attente" *ngIf="!choix.fiche.versionNumerique">
-        <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
-      </p>
       <div class="dmw-modal-actions">
         <button type="button" class="dmw-btn-buy dmw-modal-btn" (click)="ouvrirCompte('register')">
           <i class="fa-solid fa-user-plus"></i> {{ 'documentMaster.vCreate' | translate }}

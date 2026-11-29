@@ -226,6 +226,7 @@
 .dmw-version:disabled { opacity: .55; cursor: not-allowed; }
 .dmw-version > i { font-size: 26px; color: var(--accent); }
 .dmw-version-nom { font-size: 15px; font-weight: 700; color: #1B2430; }
+.dmw-version-prix { font-size: 15px; font-weight: 800; color: var(--accent); }
 .dmw-version-desc { font-size: 12.5px; line-height: 1.45; color: #6B7280; }
 .dmw-version-attente { font-size: 12px; line-height: 1.4; color: #92400E; }
 .dmw-modal-text { font-size: 14px; line-height: 1.55; color: #374151; }

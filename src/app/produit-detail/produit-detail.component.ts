@@ -9,7 +9,7 @@ import { DocumentsService } from '../services/documents.service';
 import { AuthService } from '../services/auth.service';
 import { AvisService, AvisPublic } from '../services/avis.service';
 import { photoUrl } from '../shared/photo-url.util';
-import { accesTermine, dateAcces } from '../shared/acces-numerique.util';
+import { accesTermine, dateAcces, numeriqueDisponible, prixVersionNumerique } from '../shared/acces-numerique.util';
 
 type Onglet = 'description' | 'caracteristiques' | 'complementaires' | 'avis' | 'similaires';
 
@@ -202,8 +202,12 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
 
   readonly dateAcces = dateAcces;
 
+  get numeriqueDisponible(): boolean {
+    return numeriqueDisponible(this.produit);
+  }
+
   get estNumerique(): boolean {
-    return this.montreFormat && this.format === 'numerique' && !this.numeriqueTermine;
+    return this.montreFormat && this.format === 'numerique' && this.numeriqueDisponible;
   }
 
   choisirFormatDocument(f: 'papier' | 'numerique'): void {
@@ -233,7 +237,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
     if (!this.produit) return 0;
     // Prix du pack entier (les variantes couleur/format ne s'appliquent pas à la vente par pack).
     if (this.unite === 'pack' && this.aPack) return this.produit.packPrix as number;
-    if (this.estNumerique) return this.produit.prix;
+    if (this.estNumerique) return prixVersionNumerique(this.produit);
     return this.produit.prix + (this.formatSelectionne?.prixDelta || 0);
   }
 
@@ -244,7 +248,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
   }
 
   get ancienPrixAffiche(): number | undefined {
-    if (this.unite === 'pack' && this.aPack) return undefined;
+    if (this.estNumerique || (this.unite === 'pack' && this.aPack)) return undefined;
     if (!this.produit?.ancienPrix) return undefined;
     return this.produit.ancienPrix + (this.formatSelectionne?.prixDelta || 0);
   }

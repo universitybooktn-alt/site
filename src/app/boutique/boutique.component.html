@@ -428,7 +428,7 @@
            s'alignent quel que soit le nombre de lignes de contenu au-dessus. -->
       <div class="produit-bas mt-auto">
         <div class="produit-prix-wrap">
-          <span *ngIf="p.ancienPrix && uniteDe(p) === 'piece'" class="produit-ancien-prix">{{ formatPrix(p.ancienPrix) }}</span>
+          <span *ngIf="p.ancienPrix && uniteDe(p) === 'piece' && !estNumerique(p)" class="produit-ancien-prix">{{ formatPrix(p.ancienPrix) }}</span>
           <div class="produit-prix" [class.gratuit]="p.gratuit">{{ formatPrix(prixUnitaire(p)) }}</div>
           <span class="produit-prix-unite" *ngIf="aPack(p)">
             /&nbsp;{{ uniteDe(p) === 'pack' ? (p.packNbPieces ? (('boutique.card.packOf' | translate) + ' ' + p.packNbPieces) : ('boutique.card.pack' | translate)) : ('boutique.card.piece' | translate) }}
@@ -436,7 +436,7 @@
           <span *ngIf="p.remiseCarteFidelite && !p.gratuit && !estNumerique(p)" class="produit-prix-carte">
             <i class="fa-solid fa-id-card"></i> {{ formatPrix(prixCarte(p)) }} avec carte fidélité
           </span>
-          <span *ngIf="economie(p) > 0 && uniteDe(p) === 'piece'" class="produit-economie">{{ 'boutique.card.savings' | translate }} {{ formatPrix(economie(p)) }}</span>
+          <span *ngIf="economie(p) > 0 && uniteDe(p) === 'piece' && !estNumerique(p)" class="produit-economie">{{ 'boutique.card.savings' | translate }} {{ formatPrix(economie(p)) }}</span>
         </div>
 
         <!-- Choix Pièce / Pack — sur toute fourniture ayant un prix ; le bouton Pack n'est actif
@@ -462,17 +462,14 @@
             <i class="fa-solid fa-book"></i> {{ 'boutique.card.paper' | translate }}
           </button>
           <button type="button" class="produit-unite-btn" [class.active]="estNumerique(p)"
-                  [disabled]="numeriqueTermine(p)"
-                  [title]="(numeriqueTermine(p) ? 'boutique.card.digitalExpired' : 'boutique.card.digitalHint') | translate"
+                  [disabled]="!numeriqueDisponible(p)"
+                  [title]="(numeriqueDisponible(p) ? 'boutique.card.digitalHint' : numeriqueTermine(p) ? 'boutique.card.digitalExpired' : 'boutique.card.digitalUnavailable') | translate"
                   (click)="choisirFormat(p, 'numerique', $event)">
             <i class="fa-solid fa-tablet-screen-button"></i> {{ 'boutique.card.digital' | translate }}
           </button>
         </div>
         <span class="produit-numerique-attente" *ngIf="estNumerique(p) && p.accesJusquau">
           <i class="fa-regular fa-calendar"></i> {{ 'boutique.card.accessUntil' | translate: { date: dateAcces(p.accesJusquau) } }}
-        </span>
-        <span class="produit-numerique-attente" *ngIf="estNumerique(p) && !p.versionNumerique">
-          <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
         </span>
       </div>
 
