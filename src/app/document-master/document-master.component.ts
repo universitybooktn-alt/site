@@ -304,13 +304,25 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
       this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
       return;
     }
+    this.animerAjout(fiche);
+  }
+
+  private animerAjout(fiche: FicheMaster): void {
     this.ajouteId = fiche.id;
     setTimeout(() => { if (this.ajouteId === fiche.id) this.ajouteId = null; }, 1600);
   }
 
-  /** Numérique : un compte est nécessaire, puis on va directement au paiement en ligne. */
+  /** Numérique. « Ajouter au panier » : la fiche rejoint le panier et on continue ses achats (le
+   *  compte est demandé à la commande). « Commander » : compte puis paiement en ligne. */
   choisirNumerique(): void {
     if (!this.choix) return;
+    const { fiche, action } = this.choix;
+    if (action === 'panier') {
+      this.fermerChoix();
+      this.mettreAuPanier(fiche, true);
+      this.animerAjout(fiche);
+      return;
+    }
     if (!this.authService.isConnecte) {
       this.choix.etape = 'compte';
       return;

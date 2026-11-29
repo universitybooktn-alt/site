@@ -165,15 +165,11 @@
 
           <!-- ── Actions ── -->
           <div class="pdd-actions" *ngIf="!estDocumentGratuit">
-            <button (click)="ajouterAuPanier()" *ngIf="!estNumerique" [disabled]="!estDisponible"
+            <button (click)="ajouterAuPanier()" [disabled]="!estDisponible && !estNumerique"
                     class="btn btn-accent d-flex align-items-center justify-content-center gap-2 rounded-pill py-3 ub-ripple pdd-btn-principal">
               <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
             </button>
-            <button (click)="acheterMaintenant()" *ngIf="estNumerique"
-                    class="btn btn-accent d-flex align-items-center justify-content-center gap-2 rounded-pill py-3 ub-ripple pdd-btn-principal">
-              <i class="fa-solid fa-credit-card"></i> {{ 'boutique.card.payOnline' | translate }}
-            </button>
-            <button (click)="acheterMaintenant()" *ngIf="!estNumerique" [disabled]="!estDisponible"
+            <button (click)="acheterMaintenant()" [disabled]="!estDisponible && !estNumerique"
                     class="btn btn-outline-dark-ub d-flex align-items-center justify-content-center gap-2 rounded-pill py-3 pdd-btn-principal">
               <i class="fa-solid fa-bolt"></i> Acheter maintenant
             </button>

@@ -51,6 +51,7 @@ export class PanierComponent implements OnInit, OnDestroy {
   pointsGagnes       = 0;
   /** Capturé avant le vidage du panier : affiche un raccourci « Mes documents » si pertinent. */
   derniereCommandeContientDocuments = false;
+  derniereCommandeNumerique = false;
   /** Capturé avant le vidage du panier : affiché sur l'écran de confirmation pour un achat sans compte. */
   derniereCommandeEmail = '';
 
@@ -777,11 +778,6 @@ export class PanierComponent implements OnInit, OnDestroy {
   onSubmitOrder(): void {
     this.orderSubmitted = true;
     this.erreurCommande = '';
-    if (this.connexionRequise) {
-      this.erreurCommande = 'Connectez-vous pour acheter une version numérique : elle se lit depuis votre compte.';
-      document.querySelector('.ck-body')?.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
     if (this.checkoutForm.invalid) {
       const el = document.querySelector('.ck-input.is-invalid, select.is-invalid');
       if (el) (el as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -789,6 +785,7 @@ export class PanierComponent implements OnInit, OnDestroy {
     }
 
     this.derniereCommandeContientDocuments = this.items.some(i => i.estDocument);
+    this.derniereCommandeNumerique = this.items.some(i => i.lectureSeule);
     if (this.moyenPaiement === 'points') {
       if (!this.paiementPointsPossible) {
         this.erreurCommande = !this.estConnecte

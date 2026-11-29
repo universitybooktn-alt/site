@@ -480,15 +480,10 @@
                 [title]="'boutique.card.viewProduct' | translate" [attr.aria-label]="'boutique.card.viewProduct' | translate">
           <i class="fa-regular fa-eye"></i>
         </button>
-        <button *ngIf="estNumerique(p)" type="button" (click)="payerEnLigne(p); $event.stopPropagation()"
-                class="produit-btn-ajouter d-flex align-items-center justify-content-center gap-2 ub-ripple">
-          <i class="fa-solid fa-credit-card"></i>
-          {{ 'boutique.card.payOnline' | translate }}
-        </button>
-        <button *ngIf="!(p.domaine === 'documents' && p.gratuit) && !estNumerique(p)"
+        <button *ngIf="!(p.domaine === 'documents' && p.gratuit)"
                 (click)="ajouterPanier(p); $event.stopPropagation()"
-                [disabled]="p.disponible === false"
-                [title]="(p.disponible === false ? 'boutique.card.unavailable' : 'boutique.card.addToCart') | translate"
+                [disabled]="p.disponible === false && !estNumerique(p)"
+                [title]="(p.disponible === false && !estNumerique(p) ? 'boutique.card.unavailable' : 'boutique.card.addToCart') | translate"
                 class="produit-btn-ajouter d-flex align-items-center justify-content-center gap-2 ub-ripple">
           <i class="fa-solid fa-cart-plus"></i>
           {{ 'boutique.card.addToCart' | translate }}

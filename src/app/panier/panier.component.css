@@ -944,3 +944,18 @@
 .ck-points-partiel-reste { border-top: 1px dashed #F1DDE0; margin-top: 4px; padding-top: 8px; }
 .ck-points-partiel-reste strong { color: var(--accent); font-size: 15px; }
 .ck-points-partiel-note { font-size: 12px; color: #6B7480; margin: 6px 0 0; }
+
+/* ── Compte obligatoire (documents numériques) ── */
+.ck-connexion { text-align: center; }
+.ck-connexion-icone {
+  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; background: #FDF5F6; color: var(--accent); font-size: 24px;
+}
+.ck-connexion-texte { max-width: 420px; margin: 0 auto 16px; color: #374151; font-size: 15px; line-height: 1.55; }
+.ck-connexion-etapes {
+  max-width: 360px; margin: 0 auto 22px; padding-inline-start: 20px; text-align: start;
+  color: #6B7280; font-size: 13.5px; line-height: 1.9;
+}
+.ck-connexion-actions { display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin: 0 auto; }
+.ck-connexion-retour { min-height: 40px; border: none; background: none; color: #6B7280; font-size: 13px; cursor: pointer; }
+

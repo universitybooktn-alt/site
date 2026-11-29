@@ -184,8 +184,8 @@
     <!-- ── En-tête modal ── -->
     <div class="ck-header">
       <div>
-        <h2 class="ck-title font-spectral">{{ etapeCheckout === 'livraison' ? 'Informations de livraison' : 'Finaliser la commande' }}</h2>
-        <p class="ck-subtitle">Veuillez compléter vos informations pour finaliser la commande</p>
+        <h2 class="ck-title font-spectral">{{ connexionRequise && !orderConfirmed ? 'Connexion obligatoire' : etapeCheckout === 'livraison' ? 'Informations de livraison' : 'Finaliser la commande' }}</h2>
+        <p class="ck-subtitle">{{ connexionRequise && !orderConfirmed ? 'Votre panier contient des documents numériques' : 'Veuillez compléter vos informations pour finaliser la commande' }}</p>
       </div>
       <button *ngIf="!orderConfirmed" class="ck-close-btn" (click)="closeCheckout()" aria-label="Fermer">
         <i class="fa-solid fa-xmark"></i>
@@ -193,7 +193,7 @@
     </div>
 
     <!-- ── Stepper : Livraison → Paiement → Confirmation ── -->
-    <div class="ck-stepper">
+    <div class="ck-stepper" *ngIf="!connexionRequise || orderConfirmed">
       <div class="ck-step" [class.active]="etapeCheckout==='livraison' && !orderConfirmed" [class.done]="etapeCheckout==='paiement' || orderConfirmed">
         <span class="ck-step-num"><i class="fa-solid fa-check" *ngIf="etapeCheckout==='paiement' || orderConfirmed"></i><ng-container *ngIf="etapeCheckout==='livraison' && !orderConfirmed">1</ng-container></span>
         <span class="ck-step-label">Livraison</span>
@@ -221,9 +221,12 @@
       <p *ngIf="!avisEnAttenteValidation" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
         Votre commande a été enregistrée avec succès.
         <ng-container *ngIf="derniereCommandeEmail">
-          Un e-mail de confirmation avec votre facture{{ derniereCommandeContientDocuments ? ' et le lien de téléchargement de votre document' : '' }}
+          Un e-mail de confirmation avec votre facture{{ derniereCommandeContientDocuments && !derniereCommandeNumerique ? ' et le lien de téléchargement de votre document' : '' }}
           a été envoyé à <strong>{{ derniereCommandeEmail }}</strong>.
         </ng-container>
+      </p>
+      <p *ngIf="derniereCommandeNumerique" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
+        Vos documents numériques sont dans <strong>Mes documents</strong>, en lecture en ligne.
       </p>
       <p *ngIf="avisEnAttenteValidation" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
         Merci ! Votre document sera accessible dans <strong>Mes Documents</strong> dès qu'un administrateur aura validé votre avis.
@@ -263,8 +266,31 @@
       </button>
     </div>
 
+    <!-- ── COMPTE OBLIGATOIRE (documents numériques) : rien d'autre tant qu'on n'est pas connecté ── -->
+    <div class="ck-body ck-connexion" *ngIf="!orderConfirmed && connexionRequise">
+      <div class="ck-connexion-icone"><i class="fa-solid fa-user-lock"></i></div>
+      <p class="ck-connexion-texte">
+        Connectez-vous pour commander : vos documents numériques seront rangés dans
+        <strong>Mes documents</strong>, dans votre espace.
+      </p>
+      <ol class="ck-connexion-etapes">
+        <li>Connexion à votre compte</li>
+        <li>Paiement en ligne ou avec vos points fidélité</li>
+        <li>Lecture de vos documents dans votre espace</li>
+      </ol>
+      <div class="ck-connexion-actions">
+        <button type="button" class="btn btn-accent rounded-pill py-3 fw-semibold ub-ripple" (click)="seConnecterPourCommander('login')">
+          <i class="fa-solid fa-right-to-bracket me-2"></i>Se connecter
+        </button>
+        <button type="button" class="btn btn-outline-dark-ub rounded-pill py-3 fw-semibold" (click)="seConnecterPourCommander('register')">
+          <i class="fa-solid fa-user-plus me-2"></i>Créer un compte
+        </button>
+        <button type="button" class="ck-connexion-retour" (click)="closeCheckout()">Retour au panier</button>
+      </div>
+    </div>
+
     <!-- ── FORMULAIRE ── -->
-    <form *ngIf="!orderConfirmed"
+    <form *ngIf="!orderConfirmed && !connexionRequise"
           [formGroup]="checkoutForm"
           (ngSubmit)="onSubmitOrder()"
           novalidate>
@@ -278,15 +304,6 @@
         <div class="alert py-2 px-3" *ngIf="estConnecte" style="background:#F0FDF4;color:#16A34A;border:none;">
           <i class="fa-solid fa-circle-check me-2"></i>
           Connecté(e) — vos informations ont été pré-remplies et cette commande sera liée à votre compte.
-        </div>
-
-        <div class="alert py-2 px-3" *ngIf="connexionRequise" style="background:#FFFBEB;color:#92400E;border:none;">
-          <i class="fa-solid fa-user-lock me-2"></i>
-          Votre panier contient une version numérique, à lire depuis votre compte. Connectez-vous avant de payer.
-          <div class="d-flex gap-2 mt-2 flex-wrap">
-            <button type="button" class="btn btn-accent btn-sm" (click)="seConnecterPourCommander('login')">Se connecter</button>
-            <button type="button" class="btn btn-outline-dark-ub btn-sm" (click)="seConnecterPourCommander('register')">Créer un compte</button>
-          </div>
         </div>
 
         <!-- ═══ Carte "Gagnez du temps" : compte / Google / Facebook / invité ═══ -->
@@ -434,7 +451,7 @@
             <div *ngIf="fieldInvalid('email')" class="ck-error">
               <i class="fa-solid fa-circle-exclamation me-1"></i>{{ getFieldError('email') }}
             </div>
-            <div *ngIf="emailRequisPourCommande && !connexionRequise" class="ck-hint">
+            <div *ngIf="emailRequisPourCommande" class="ck-hint">
               <i class="fa-solid fa-circle-info"></i>
               Aucun compte ne sera créé — votre document et votre facture vous seront envoyés à cette adresse.
             </div>
@@ -572,6 +589,15 @@
           <i class="fa-solid fa-circle-info me-2"></i>
           Un document numérique payant se règle uniquement en ligne{{ deblocageParAvisPossible ? ' ou se débloque gratuitement en laissant un avis, validé par un administrateur' : '' }}
           — le paiement à la livraison n'est pas disponible pour ce panier.
+        </div>
+
+        <!-- Panier avec livraison payé en ligne : la passerelle encaisse les articles, le livreur
+             les frais de livraison (voir adminOrders.controller.js#envoyerBestDelivery). -->
+        <div class="alert py-2 px-3" *ngIf="(moyenPaiement === 'carte' || moyenPaiement === 'flouci') && fraisLivraison > 0"
+             style="background:#FFFBEB;color:#92400E;border:none;">
+          <i class="fa-solid fa-truck me-2"></i>
+          À payer en ligne : <strong>{{ formatPrix(total - fraisLivraison) }}</strong>.
+          Les frais de livraison ({{ formatPrix(fraisLivraison) }}) se règlent au livreur.
         </div>
 
         <div class="row g-3">

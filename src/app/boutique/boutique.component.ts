@@ -643,13 +643,6 @@ export class BoutiqueComponent implements OnInit, OnDestroy {
 
   // ── Panier (drawer) ──
 
-  /** Version numérique : réglée uniquement en ligne, on va donc directement au paiement. */
-  payerEnLigne(p: Produit): void {
-    this.ajouterPanier(p);
-    this.cartService.fermerPanier();
-    this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
-  }
-
   ajouterPanier(p: Produit): void {
     const enPack = this.uniteDe(p) === 'pack';
     const numerique = this.estNumerique(p);
