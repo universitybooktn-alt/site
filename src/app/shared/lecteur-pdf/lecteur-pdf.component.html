@@ -1,4 +1,4 @@
-<div class="lp" (contextmenu)="$event.preventDefault()">
+<div class="lp" [class.lp-masque]="masque" (contextmenu)="$event.preventDefault()">
   <div class="lp-barre">
     <span class="lp-titre" dir="auto">{{ titre }}</span>
     <div class="lp-outils" *ngIf="nbPages">
@@ -18,5 +18,17 @@
     <div class="lp-etat" *ngIf="chargement"><i class="fa-solid fa-spinner fa-spin"></i> Ouverture du document…</div>
     <div class="lp-etat" *ngIf="erreur">{{ erreur }}</div>
     <canvas #toile [hidden]="chargement || !nbPages"></canvas>
+  </div>
+
+  <button type="button" class="lp-voile" *ngIf="masque" (click)="reprendre()">
+    <i class="fa-solid fa-eye-slash"></i>
+    <strong>Lecture masquée</strong>
+    <span>Pour protéger ce document, il est caché quand vous quittez la page.</span>
+    <span class="lp-voile-bouton">Reprendre la lecture</span>
+  </button>
+
+  <div class="lp-pied">
+    <i class="fa-solid fa-shield-halved"></i>
+    Document personnel, marqué à votre nom — copie et partage interdits.
   </div>
 </div>
