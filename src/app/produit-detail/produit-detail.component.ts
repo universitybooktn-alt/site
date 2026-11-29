@@ -314,9 +314,9 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
 
   /* ── Actions ── */
 
-  ajouterAuPanier(): void {
-    if (!this.produit || (!this.estDisponible && !this.estNumerique)) return;
-    this.cartService.ajouter({
+  ajouterAuPanier(): Promise<boolean> {
+    if (!this.produit || (!this.estDisponible && !this.estNumerique)) return Promise.resolve(false);
+    return this.cartService.ajouter({
       id: this.produit.id,
       titre: this.produit.titre,
       categorie: this.produit.categorie,
@@ -333,8 +333,8 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
     }, this.quantite);
   }
 
-  acheterMaintenant(): void {
-    this.ajouterAuPanier();
+  async acheterMaintenant(): Promise<void> {
+    if (!await this.ajouterAuPanier()) return;
     this.cartService.fermerPanier();
     this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
   }

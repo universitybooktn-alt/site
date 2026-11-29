@@ -295,11 +295,11 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
   }
 
   /** Papier : commande classique (ajout au panier, ou tunnel de commande avec « Commander »). */
-  choisirPapier(): void {
+  async choisirPapier(): Promise<void> {
     if (!this.choix) return;
     const { fiche, action } = this.choix;
     this.fermerChoix();
-    this.mettreAuPanier(fiche, false);
+    if (!await this.mettreAuPanier(fiche, false)) return;
     if (action === 'commander') {
       this.cartService.fermerPanier();
       this.router.navigate(['/panier'], { queryParams: { checkout: 1 } });
@@ -315,13 +315,12 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
 
   /** Numérique. « Ajouter au panier » : la fiche rejoint le panier et on continue ses achats (le
    *  compte est demandé à la commande). « Commander » : compte puis paiement en ligne. */
-  choisirNumerique(): void {
+  async choisirNumerique(): Promise<void> {
     if (!this.choix || !this.numeriqueDisponible(this.choix.fiche)) return;
     const { fiche, action } = this.choix;
     if (action === 'panier') {
       this.fermerChoix();
-      this.mettreAuPanier(fiche, true);
-      this.animerAjout(fiche);
+      if (await this.mettreAuPanier(fiche, true)) this.animerAjout(fiche);
       return;
     }
     if (!this.authService.isConnecte) {
@@ -336,11 +335,11 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
     this.allerPayer([`/${page}`], { returnUrl: '/panier?checkout=1' });
   }
 
-  private allerPayer(route: string[], queryParams: Record<string, string | number>): void {
+  private async allerPayer(route: string[], queryParams: Record<string, string | number>): Promise<void> {
     if (!this.choix) return;
     const { fiche } = this.choix;
     this.fermerChoix();
-    this.mettreAuPanier(fiche, true);
+    if (!await this.mettreAuPanier(fiche, true)) return;
     this.cartService.fermerPanier();
     this.router.navigate(route, { queryParams });
   }
@@ -354,9 +353,9 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
   readonly prixVersionNumerique = prixVersionNumerique;
 
   /** Le prix est revérifié par le serveur à la commande (orderPricing.service.js). */
-  private mettreAuPanier(f: FicheMaster, numerique: boolean): void {
+  private mettreAuPanier(f: FicheMaster, numerique: boolean): Promise<boolean> {
     const sousCat = this.nomCategorie(f.sousCategorie);
-    this.cartService.ajouter({
+    return this.cartService.ajouter({
       id: f.produitId,
       produitId: f.produitId,
       titre: f.titre,

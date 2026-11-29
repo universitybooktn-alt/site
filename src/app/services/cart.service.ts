@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmDialogService } from './confirm-dialog.service';
 
 export interface PanierItem {
   id: number;
@@ -26,6 +28,16 @@ export interface PanierItem {
   auteur?: string;
 }
 
+/** Un panier est soit « papier » (articles à livrer ou retirer), soit « numérique » (documents
+ *  reçus dans le compte) — jamais les deux. */
+export type TypePanier = 'papier' | 'numerique';
+
+export function typeArticle(article: { estDocument?: boolean }): TypePanier {
+  return article.estDocument ? 'numerique' : 'papier';
+}
+
+type ArticleAjoute = Omit<PanierItem, 'quantite'>;
+
 const STORAGE_KEY = 'ub_panier';
 
 @Injectable({ providedIn: 'root' })
@@ -37,6 +49,8 @@ export class CartService {
   /** État d'ouverture du panneau panier (drawer), piloté depuis n'importe quel composant (header, boutique…). */
   private ouvertSubject = new BehaviorSubject<boolean>(false);
   ouvert$ = this.ouvertSubject.asObservable();
+
+  constructor(private dialogue: ConfirmDialogService, private translate: TranslateService) {}
 
   get estOuvert(): boolean {
     return this.ouvertSubject.value;
@@ -85,10 +99,51 @@ export class CartService {
     return this.total;
   }
 
-  ajouter(produit: {
-    id: number; titre: string; categorie: string; prix: number; icone: string; image?: string;
-    variante?: string; estDocument?: boolean; lectureSeule?: boolean; accesJusquau?: string; produitId?: number; type?: string; auteur?: string;
-  }, quantite: number = 1): void {
+  /** Panier constitué avant la règle (ou repris d'une ancienne commande) : le client doit choisir. */
+  get estMelange(): boolean {
+    return new Set(this.items.map(typeArticle)).size > 1;
+  }
+
+  nombreDeType(type: TypePanier): number {
+    return this.items.filter(i => typeArticle(i) === type).length;
+  }
+
+  /** Ne garde que les articles d'un type. */
+  garder(type: TypePanier): void {
+    this.ecrire(this.items.filter(i => typeArticle(i) === type));
+  }
+
+  /**
+   * Ajoute un article. S'il n'est pas du même type que le panier (papier / numérique), le client
+   * choisit : remplacer le panier, ou le garder tel quel (rien n'est alors ajouté → `false`).
+   * Sans conflit, l'ajout est immédiat.
+   */
+  async ajouter(produit: ArticleAjoute, quantite: number = 1): Promise<boolean> {
+    const type = typeArticle(produit);
+    if (this.items.some(i => typeArticle(i) !== type)) {
+      const cle = type === 'numerique' ? 'cartType.addDigital' : 'cartType.addPaper';
+      const remplacer = await this.dialogue.confirmer({
+        titre: this.translate.instant('cartType.title'),
+        message: this.translate.instant(cle),
+        icone: type === 'numerique' ? 'fa-tablet-screen-button' : 'fa-book',
+        labelConfirmer: this.translate.instant('cartType.replace'),
+        labelAnnuler: this.translate.instant('cartType.keep')
+      });
+      if (!remplacer) return false;
+      this.garder(type);
+    }
+    this.inserer(produit, quantite);
+    this.ouvrirPanier();
+    return true;
+  }
+
+  /** Remet au panier les articles d'une commande passée ; un mélange éventuel est signalé sur la
+   *  page panier, où le client choisit. */
+  reprendre(articles: { article: ArticleAjoute; quantite: number }[]): void {
+    articles.forEach(a => this.inserer(a.article, a.quantite));
+  }
+
+  private inserer(produit: ArticleAjoute, quantite: number): void {
     const items = [...this.items];
     const existant = items.find(i => i.id === produit.id && (i.variante || '') === (produit.variante || ''));
     if (existant) {
@@ -110,7 +165,6 @@ export class CartService {
       items.push({ ...produit, quantite: produit.lectureSeule ? 1 : quantite });
     }
     this.ecrire(items);
-    this.ouvrirPanier();
   }
 
   incrementer(id: number, variante?: string): void {

@@ -409,6 +409,16 @@
       }
     }
   },
+  "cartType": {
+    "title": "Print or digital",
+    "addDigital": "Your cart contains printed items. An order is either print or digital: remove them to add this digital document?",
+    "addPaper": "Your cart contains digital documents. An order is either print or digital: remove them to add this printed item?",
+    "replace": "Replace",
+    "keep": "Keep my cart",
+    "mixed": "Your cart mixes printed and digital items. An order is either print or digital: choose what to keep, then order the rest separately.",
+    "keepPaper": "Keep print",
+    "keepDigital": "Keep digital"
+  },
   "boutique": {
     "hero": {
       "title": "Everything you need for your studies and your digital documents"

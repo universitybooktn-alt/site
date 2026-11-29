@@ -29,6 +29,20 @@
           <span class="small fw-normal" style="color:#8A929C;">({{ nombreArticles }} article{{ nombreArticles > 1 ? 's' : '' }})</span>
         </h1>
 
+        <!-- Papier et numérique ne se commandent pas ensemble : le client choisit. -->
+        <div class="pn-melange" *ngIf="panierMelange" role="alert">
+          <strong><i class="fa-solid fa-triangle-exclamation me-2"></i>{{ 'cartType.title' | translate }}</strong>
+          <p>{{ 'cartType.mixed' | translate }}</p>
+          <div class="pn-melange-actions">
+            <button type="button" class="btn btn-accent rounded-pill px-4 fw-semibold" (click)="garder('papier')">
+              <i class="fa-solid fa-book me-2"></i>{{ 'cartType.keepPaper' | translate }} ({{ nombreDeType('papier') }})
+            </button>
+            <button type="button" class="btn btn-outline-dark-ub rounded-pill px-4 fw-semibold" (click)="garder('numerique')">
+              <i class="fa-solid fa-tablet-screen-button me-2"></i>{{ 'cartType.keepDigital' | translate }} ({{ nombreDeType('numerique') }})
+            </button>
+          </div>
+        </div>
+
         <div class="pn-items-list">
           <div *ngFor="let item of items; trackBy: trackById" class="pn-item-card">
 
@@ -145,7 +159,7 @@
               </span>
             </div>
 
-            <button (click)="openCheckout()"
+            <button (click)="openCheckout()" [disabled]="panierMelange"
                     class="btn btn-accent w-100 py-3 rounded-pill fw-semibold ub-ripple"
                     style="font-size:15px;">
               <i class="fa-solid fa-lock me-2"></i>

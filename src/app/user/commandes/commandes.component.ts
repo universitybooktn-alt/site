@@ -208,24 +208,22 @@ export class CommandesComponent implements OnInit {
 
   /** Réinjecte les articles d'une commande passée dans le panier courant, puis ouvre le paiement. */
   commanderDeNouveau(commande: Order): void {
-    commande.items.forEach(item => {
-      this.cartService.ajouter(
-        {
-          id: item.produitId ?? this.idDepuisTitre(item.titre),
-          titre: item.titre,
-          categorie: item.categorie || '',
-          prix: item.prix,
-          icone: item.image || 'fa-box',
-          variante: item.variante,
-          estDocument: item.estDocument,
-          lectureSeule: item.lectureSeule,
-          produitId: item.produitId,
-          type: item.type,
-          auteur: item.auteur
-        },
-        item.quantite
-      );
-    });
+    this.cartService.reprendre(commande.items.map(item => ({
+      article: {
+        id: item.produitId ?? this.idDepuisTitre(item.titre),
+        titre: item.titre,
+        categorie: item.categorie || '',
+        prix: item.prix,
+        icone: item.image || 'fa-box',
+        variante: item.variante,
+        estDocument: item.estDocument,
+        lectureSeule: item.lectureSeule,
+        produitId: item.produitId,
+        type: item.type,
+        auteur: item.auteur
+      },
+      quantite: item.quantite
+    })));
     this.router.navigate(['/panier']);
   }
 

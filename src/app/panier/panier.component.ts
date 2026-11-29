@@ -3,7 +3,7 @@ import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn,
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription } from 'rxjs';
-import { CartService, PanierItem } from '../services/cart.service';
+import { CartService, PanierItem, TypePanier } from '../services/cart.service';
 import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
 import { OrdersService } from '../services/orders.service';
@@ -282,7 +282,21 @@ export class PanierComponent implements OnInit, OnDestroy {
 
   /* ── Modal checkout ────────────────────────────────────────── */
 
+  /** Papier et numérique à la fois (ancien panier, commande reprise) : à départager d'abord. */
+  get panierMelange(): boolean {
+    return this.cartService.estMelange;
+  }
+
+  nombreDeType(type: TypePanier): number {
+    return this.cartService.nombreDeType(type);
+  }
+
+  garder(type: TypePanier): void {
+    this.cartService.garder(type);
+  }
+
   openCheckout(): void {
+    if (this.panierMelange) return;
     this.isCheckoutOpen     = true;
     this.orderSubmitted     = false;
     this.orderConfirmed     = false;

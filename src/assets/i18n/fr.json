@@ -409,6 +409,16 @@
       }
     }
   },
+  "cartType": {
+    "title": "Papier ou numérique",
+    "addDigital": "Votre panier contient des articles papier. Une commande est soit papier, soit numérique : voulez-vous les retirer pour ajouter ce document numérique ?",
+    "addPaper": "Votre panier contient des documents numériques. Une commande est soit papier, soit numérique : voulez-vous les retirer pour ajouter cet article papier ?",
+    "replace": "Remplacer",
+    "keep": "Garder mon panier",
+    "mixed": "Votre panier mélange du papier et du numérique. Une commande est soit papier, soit numérique : choisissez ce que vous gardez, puis commandez le reste séparément.",
+    "keepPaper": "Garder le papier",
+    "keepDigital": "Garder le numérique"
+  },
   "boutique": {
     "hero": {
       "title": "Tout ce dont vous avez besoin pour vos études et vos documents numériques"

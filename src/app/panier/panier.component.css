@@ -969,3 +969,10 @@
 .ck-connexion-actions { display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin: 0 auto; }
 .ck-connexion-retour { min-height: 40px; border: none; background: none; color: #6B7280; font-size: 13px; cursor: pointer; }
 
+/* Panier mêlant papier et numérique */
+.pn-melange {
+  margin-bottom: 16px; padding: 16px 18px; border-radius: 14px;
+  background: #FFFBEB; border: 1.5px solid #FDE68A; color: #92400E; font-size: 14px;
+}
+.pn-melange p { margin: 6px 0 12px; line-height: 1.5; }
+.pn-melange-actions { display: flex; flex-wrap: wrap; gap: 10px; }

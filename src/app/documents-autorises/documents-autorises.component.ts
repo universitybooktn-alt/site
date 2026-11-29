@@ -66,8 +66,8 @@ export class DocumentsAutorisesComponent implements OnInit {
     return Math.round(d.prix * (1 - pct / 100) * 1000) / 1000;
   }
 
-  ajouterPanier(d: DocumentAutorise): void {
-    this.cartService.ajouter({
+  async ajouterPanier(d: DocumentAutorise): Promise<void> {
+    const ajoute = await this.cartService.ajouter({
       id: d.produitId,
       titre: d.titre,
       categorie: d.categorie || 'Livre',
@@ -76,6 +76,7 @@ export class DocumentsAutorisesComponent implements OnInit {
       produitId: d.produitId,
       type: d.sousCategorie || ''
     });
+    if (!ajoute) return;
     this.ajouteId = d.id;
     setTimeout(() => {
       if (this.ajouteId === d.id) this.ajouteId = null;
