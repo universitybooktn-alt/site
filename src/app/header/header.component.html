@@ -219,13 +219,13 @@
               <span class="ubm2-rail-label">{{ 'header.mega.rail.documents' | translate }}</span>
               <i class="fa-solid fa-chevron-right ubm2-rail-arrow"></i>
             </a>
-            <a class="ubm2-rail-item" [class.is-active]="megaDocs === 'payants'"
+            <!--a class="ubm2-rail-item" [class.is-active]="megaDocs === 'payants'"
                (mouseenter)="megaDocs = 'payants'" (focus)="megaDocs = 'payants'"
                routerLink="/boutique" [queryParams]="{domaine:'documents', payant:'1'}">
               <i class="fa-solid fa-file-invoice"></i>
               <span class="ubm2-rail-label">{{ 'header.mega.rail.paidDocs' | translate }}</span>
               <i class="fa-solid fa-chevron-right ubm2-rail-arrow"></i>
-            </a>
+            </a-->
             <a class="ubm2-rail-item" [class.is-active]="megaDocs === 'gratuits'"
                (mouseenter)="megaDocs = 'gratuits'" (focus)="megaDocs = 'gratuits'"
                routerLink="/boutique" [queryParams]="{domaine:'documents', gratuit:'1'}">
