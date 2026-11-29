@@ -192,7 +192,8 @@ export class PanierComponent implements OnInit, OnDestroy {
 
   /* ── Panier ────────────────────────────────────────────────── */
 
-  private readonly FRAIS_LIVRAISON = 8;
+  /** Même tarif que le serveur (backend facture.service.js#FRAIS_LIVRAISON_DOMICILE_DT). */
+  readonly FRAIS_LIVRAISON = 9;
 
   get sousTotal(): number {
     return this.items.reduce((acc, i) => acc + i.prix * i.quantite, 0);
