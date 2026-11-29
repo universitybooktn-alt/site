@@ -207,11 +207,17 @@
         <span class="dmw-version-nom">{{ 'boutique.card.paper' | translate }}</span>
         <span class="dmw-version-desc">{{ 'documentMaster.vPaperDesc' | translate }}</span>
       </button>
-      <button type="button" class="dmw-version" (click)="choisirNumerique()">
+      <button type="button" class="dmw-version" (click)="choisirNumerique()" [disabled]="numeriqueTermine(choix.fiche)">
         <i class="fa-solid fa-tablet-screen-button"></i>
         <span class="dmw-version-nom">{{ 'boutique.card.digital' | translate }}</span>
         <span class="dmw-version-desc">{{ 'documentMaster.vDigitalDesc' | translate }}</span>
-        <span class="dmw-version-attente" *ngIf="!choix.fiche.versionNumerique">
+        <span class="dmw-version-attente">
+          <i class="fa-regular fa-calendar"></i>
+          {{ numeriqueTermine(choix.fiche) ? ('boutique.card.digitalExpired' | translate)
+             : choix.fiche.accesJusquau ? ('boutique.card.accessUntil' | translate: { date: dateAcces(choix.fiche.accesJusquau) })
+             : ('boutique.card.accessUnlimited' | translate) }}
+        </span>
+        <span class="dmw-version-attente" *ngIf="!choix.fiche.versionNumerique && !numeriqueTermine(choix.fiche)">
           <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
         </span>
       </button>

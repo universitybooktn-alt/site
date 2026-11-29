@@ -19,6 +19,8 @@ export interface PanierItem {
   estDocument?: boolean;
   /** Version numérique d'un produit : lecture en ligne, un seul exemplaire par compte. */
   lectureSeule?: boolean;
+  /** Dernier jour d'accès annoncé pour une version numérique — vide = illimité. */
+  accesJusquau?: string;
   produitId?: number;
   type?: string;
   auteur?: string;
@@ -85,7 +87,7 @@ export class CartService {
 
   ajouter(produit: {
     id: number; titre: string; categorie: string; prix: number; icone: string; image?: string;
-    variante?: string; estDocument?: boolean; lectureSeule?: boolean; produitId?: number; type?: string; auteur?: string;
+    variante?: string; estDocument?: boolean; lectureSeule?: boolean; accesJusquau?: string; produitId?: number; type?: string; auteur?: string;
   }, quantite: number = 1): void {
     const items = [...this.items];
     const existant = items.find(i => i.id === produit.id && (i.variante || '') === (produit.variante || ''));
@@ -97,6 +99,7 @@ export class CartService {
       // empêcherait la création de l'accès dans Mes Documents à la commande.
       existant.estDocument = produit.estDocument;
       existant.lectureSeule = produit.lectureSeule;
+      existant.accesJusquau = produit.accesJusquau;
       existant.produitId = produit.produitId;
       existant.type = produit.type;
       existant.auteur = produit.auteur;

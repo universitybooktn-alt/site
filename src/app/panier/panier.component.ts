@@ -11,6 +11,7 @@ import { PaymentsService } from '../services/payments.service';
 import { AvisService } from '../services/avis.service';
 import { MesAchatsService, CarteFidelite } from '../services/mes-achats.service';
 import { GOUVERNORATS_TUNISIE, delegationsPourGouvernorat } from '../shared/tunisie-geo.data';
+import { dateAcces } from '../shared/acces-numerique.util';
 
 type MoyenPaiement = 'livraison' | 'carte' | 'flouci' | 'avis' | 'points';
 /** Étapes du wizard de commande — la 3ᵉ étape (confirmation) réutilise l'écran existant
@@ -235,6 +236,8 @@ export class PanierComponent implements OnInit, OnDestroy {
   }
 
   /** Une version numérique se lit depuis le compte : connexion obligatoire pour la commander. */
+  readonly dateAcces = dateAcces;
+
   get connexionRequise(): boolean {
     return !this.estConnecte && this.items.some(i => i.lectureSeule);
   }

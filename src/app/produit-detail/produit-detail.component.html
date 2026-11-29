@@ -112,7 +112,7 @@
               <button type="button" class="pdd-format-btn" [class.active]="!estNumerique" (click)="choisirFormatDocument('papier')">
                 <i class="fa-solid fa-book me-1"></i>{{ 'boutique.card.paper' | translate }}
               </button>
-              <button type="button" class="pdd-format-btn" [class.active]="estNumerique"
+              <button type="button" class="pdd-format-btn" [class.active]="estNumerique" [disabled]="numeriqueTermine"
                       (click)="choisirFormatDocument('numerique')">
                 <i class="fa-solid fa-tablet-screen-button me-1"></i>{{ 'boutique.card.digital' | translate }}
               </button>
@@ -120,6 +120,12 @@
             <div class="small mt-2" style="color:#8A929C;">
               <ng-container *ngIf="estNumerique">Après paiement en ligne, le document se lit depuis « Mes Documents » (sans téléchargement). Connexion requise.</ng-container>
               <ng-container *ngIf="!estNumerique">Exemplaire imprimé, livré ou retiré en magasin.</ng-container>
+              <div class="mt-1" *ngIf="estNumerique" style="color:#92400E;">
+                <i class="fa-regular fa-calendar me-1"></i>{{ p.accesJusquau
+                  ? ('boutique.card.accessUntil' | translate: { date: dateAcces(p.accesJusquau) })
+                  : ('boutique.card.accessUnlimited' | translate) }}
+              </div>
+              <div class="mt-1" *ngIf="numeriqueTermine" style="color:#92400E;">{{ 'boutique.card.digitalExpired' | translate }}</div>
               <div class="mt-1" *ngIf="estNumerique && !p.versionNumerique" style="color:#92400E;">
                 <i class="fa-regular fa-clock me-1"></i>{{ 'boutique.card.digitalPending' | translate }}
               </div>

@@ -9,6 +9,7 @@ import { DocumentsService } from '../services/documents.service';
 import { AuthService } from '../services/auth.service';
 import { AvisService, AvisPublic } from '../services/avis.service';
 import { photoUrl } from '../shared/photo-url.util';
+import { accesTermine, dateAcces } from '../shared/acces-numerique.util';
 
 type Onglet = 'description' | 'caracteristiques' | 'complementaires' | 'avis' | 'similaires';
 
@@ -195,8 +196,14 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
     return !!this.produit && this.catalogueService.estDocumentUniversitaire(this.produit);
   }
 
+  get numeriqueTermine(): boolean {
+    return accesTermine(this.produit?.accesJusquau);
+  }
+
+  readonly dateAcces = dateAcces;
+
   get estNumerique(): boolean {
-    return this.montreFormat && this.format === 'numerique';
+    return this.montreFormat && this.format === 'numerique' && !this.numeriqueTermine;
   }
 
   choisirFormatDocument(f: 'papier' | 'numerique'): void {
@@ -315,6 +322,7 @@ export class ProduitDetailComponent implements OnInit, OnDestroy {
       variante: this.varianteLabel,
       estDocument: this.produit.domaine === 'documents' || this.estNumerique,
       lectureSeule: this.estNumerique || undefined,
+      accesJusquau: this.estNumerique ? this.produit.accesJusquau : undefined,
       produitId: this.produit.id,
       type: this.produit.type,
       auteur: this.produit.auteur

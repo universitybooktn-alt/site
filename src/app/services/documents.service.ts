@@ -15,6 +15,10 @@ export interface PurchasedDocument {
   fichierDropboxPath?: string;
   /** Version numérique d'un produit : lecture en ligne, sans téléchargement ni expiration. */
   lectureSeule?: boolean;
+  /** Dernier jour de lecture (« AAAA-MM-JJ »), vide = illimité. */
+  accesJusquau?: string;
+  /** Calculé par le serveur pour un document en lecture seule. */
+  accesExpire?: boolean;
   dateAchat: string;
   prix?: number;
   telechargements?: number;

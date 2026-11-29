@@ -462,11 +462,15 @@
             <i class="fa-solid fa-book"></i> {{ 'boutique.card.paper' | translate }}
           </button>
           <button type="button" class="produit-unite-btn" [class.active]="estNumerique(p)"
-                  [title]="'boutique.card.digitalHint' | translate"
+                  [disabled]="numeriqueTermine(p)"
+                  [title]="(numeriqueTermine(p) ? 'boutique.card.digitalExpired' : 'boutique.card.digitalHint') | translate"
                   (click)="choisirFormat(p, 'numerique', $event)">
             <i class="fa-solid fa-tablet-screen-button"></i> {{ 'boutique.card.digital' | translate }}
           </button>
         </div>
+        <span class="produit-numerique-attente" *ngIf="estNumerique(p) && p.accesJusquau">
+          <i class="fa-regular fa-calendar"></i> {{ 'boutique.card.accessUntil' | translate: { date: dateAcces(p.accesJusquau) } }}
+        </span>
         <span class="produit-numerique-attente" *ngIf="estNumerique(p) && !p.versionNumerique">
           <i class="fa-regular fa-clock"></i> {{ 'boutique.card.digitalPending' | translate }}
         </span>

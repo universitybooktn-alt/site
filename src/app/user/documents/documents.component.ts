@@ -5,6 +5,7 @@ import {
   DocumentsService, PurchasedDocument, DocumentPropose, PropositionForm, StatutProposition,
   CategorieArbreDoc, DocumentEnAttente
 } from '../../services/documents.service';
+import { dateAcces } from '../../shared/acces-numerique.util';
 
 const FENETRE_TELECHARGEMENT_MS = 24 * 60 * 60 * 1000;
 const SEUIL_ALERTE_MS = 60 * 60 * 1000;
@@ -130,8 +131,11 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     return expireLe - Date.now();
   }
 
+  readonly dateAcces = dateAcces;
+
   estExpire(doc: PurchasedDocument): boolean {
-    if (this.estGratuit(doc) || doc.lectureSeule) return false;
+    if (doc.lectureSeule) return !!doc.accesExpire;
+    if (this.estGratuit(doc)) return false;
     return this.msRestantes(doc) <= 0;
   }
 
@@ -256,7 +260,10 @@ export class DocumentsComponent implements OnInit, OnDestroy {
 
   /** Accès expiré : renvoie vers la fiche produit (ou la boutique si le lien d'origine est inconnu). */
   racheter(doc: PurchasedDocument): void {
-    if (doc.produitId) {
+    // Une fiche Document Master n'a pas de page produit.
+    if (doc.categorie === 'Document Master') {
+      this.router.navigate(['/document-master'], { queryParams: { q: doc.titre } });
+    } else if (doc.produitId) {
       this.router.navigate(['/produit', doc.produitId]);
     } else {
       this.router.navigate(['/boutique']);

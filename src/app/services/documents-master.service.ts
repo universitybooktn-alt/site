@@ -24,6 +24,8 @@ export interface FicheMaster {
   prix: number;
   /** Un fichier est lié à la fiche en caisse : version numérique lisible dès l'achat. */
   versionNumerique?: boolean;
+  /** Dernier jour d'accès à la version numérique — vide = illimité. */
+  accesJusquau?: string;
 }
 
 /** Fiches « Document Master » (exposés, mémoires, conférences…) gérées depuis la caisse —

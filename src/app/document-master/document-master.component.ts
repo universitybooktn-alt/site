@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CartService } from '../services/cart.service';
 import { AuthService } from '../services/auth.service';
 import { CategorieMaster, DocumentsMasterService, FicheMaster } from '../services/documents-master.service';
+import { accesTermine, dateAcces } from '../shared/acces-numerique.util';
 
 export type TriDoc = 'defaut' | 'annee' | 'prixAsc' | 'prixDesc' | 'titre';
 
@@ -315,7 +316,7 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
   /** Numérique. « Ajouter au panier » : la fiche rejoint le panier et on continue ses achats (le
    *  compte est demandé à la commande). « Commander » : compte puis paiement en ligne. */
   choisirNumerique(): void {
-    if (!this.choix) return;
+    if (!this.choix || this.numeriqueTermine(this.choix.fiche)) return;
     const { fiche, action } = this.choix;
     if (action === 'panier') {
       this.fermerChoix();
@@ -344,6 +345,12 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
     this.router.navigate(route, { queryParams });
   }
 
+  numeriqueTermine(f: FicheMaster): boolean {
+    return accesTermine(f.accesJusquau);
+  }
+
+  readonly dateAcces = dateAcces;
+
   /** Le prix est revérifié par le serveur à la commande (orderPricing.service.js). */
   private mettreAuPanier(f: FicheMaster, numerique: boolean): void {
     const sousCat = this.nomCategorie(f.sousCategorie);
@@ -358,7 +365,8 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
       auteur: f.auteur,
       variante: numerique ? 'Numérique' : 'Papier',
       estDocument: numerique,
-      lectureSeule: numerique || undefined
+      lectureSeule: numerique || undefined,
+      accesJusquau: numerique ? f.accesJusquau : undefined
     });
   }
 

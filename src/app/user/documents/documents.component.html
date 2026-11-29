@@ -79,10 +79,10 @@
               <i class="fa-solid fa-lock me-1"></i>Accès expiré
             </span>
             <!-- Gratuit : accès illimité, jamais de compte à rebours (voir estGratuit). -->
-            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="estGratuit(doc)">
+            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="estGratuit(doc) && !doc.lectureSeule">
               <i class="fa-solid fa-infinity me-1"></i>Accès illimité
             </span>
-            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="doc.lectureSeule">
+            <span class="ub-badge-restant ub-doc-card-statut" *ngIf="doc.lectureSeule && !estExpire(doc)">
               <i class="fa-solid fa-book-open me-1"></i>Lecture en ligne
             </span>
             <span class="ub-badge-restant ub-doc-card-statut" *ngIf="!estExpire(doc) && !estGratuit(doc) && !doc.lectureSeule">
@@ -98,6 +98,10 @@
             <p class="text-secondary small mb-1" *ngIf="doc.auteur"><i class="fa-regular fa-user me-1"></i>{{ doc.auteur }}</p>
             <p class="text-secondary small mb-1">Acquis le {{ doc.dateAchat | date:'dd/MM/yyyy' }} à {{ doc.dateAchat | date:'HH:mm' }}</p>
             <p class="text-secondary small mb-1" *ngIf="doc.numeroCommande">Commande {{ doc.numeroCommande }}</p>
+            <p class="small mb-1 fw-semibold" *ngIf="doc.lectureSeule" [style.color]="estExpire(doc) ? '#DC2626' : '#92400E'">
+              <i class="fa-regular fa-calendar me-1"></i>
+              {{ !doc.accesJusquau ? 'Accès illimité' : (estExpire(doc) ? 'Accès terminé le ' : 'Disponible jusqu’au ') + dateAcces(doc.accesJusquau) }}
+            </p>
             <div class="d-flex align-items-center justify-content-between mb-3">
               <span class="fw-semibold small" style="color:var(--accent)">{{ (doc.prix || 0) | number:'1.3-3' }} د.ت</span>
               <span class="small text-secondary" *ngIf="!doc.lectureSeule"><i class="fa-solid fa-download me-1"></i>{{ doc.telechargements || 0 }}</span>
@@ -201,13 +205,17 @@
       <div class="ub-doc-modal-row">
         <span>Statut</span>
         <strong [style.color]="estExpire(documentSelectionne) ? '#DC2626' : '#16A34A'">
-          {{ documentSelectionne.lectureSeule ? 'Lecture en ligne'
-             : estExpire(documentSelectionne) ? 'Accès expiré'
+          {{ estExpire(documentSelectionne) ? 'Accès expiré'
+             : documentSelectionne.lectureSeule ? 'Lecture en ligne'
              : estGratuit(documentSelectionne) ? 'Accès illimité'
              : tempsRestant(documentSelectionne) + ' restant' }}
         </strong>
       </div>
-      <button *ngIf="documentSelectionne.lectureSeule" class="btn btn-accent w-100 mt-3" (click)="lire(documentSelectionne)">
+      <div class="ub-doc-modal-row" *ngIf="documentSelectionne.lectureSeule">
+        <span>Disponibilité</span>
+        <strong>{{ documentSelectionne.accesJusquau ? 'Jusqu’au ' + dateAcces(documentSelectionne.accesJusquau) : 'Illimitée' }}</strong>
+      </div>
+      <button *ngIf="documentSelectionne.lectureSeule && !estExpire(documentSelectionne)" class="btn btn-accent w-100 mt-3" (click)="lire(documentSelectionne)">
         <i class="fa-solid fa-book-open"></i> Lire en ligne
       </button>
       <button *ngIf="!estExpire(documentSelectionne) && !documentSelectionne.lectureSeule" class="btn btn-accent w-100 mt-3"
@@ -218,7 +226,9 @@
       </button>
       <ng-container *ngIf="estExpire(documentSelectionne)">
         <p class="small text-secondary mt-3 mb-2">
-          Le téléchargement n'est plus disponible. Vous devez acheter de nouveau ce document pour obtenir un nouvel accès de 24 heures.
+          {{ documentSelectionne.lectureSeule
+              ? 'La période d’accès de ce document est terminée. Vous pouvez l’acheter de nouveau s’il est encore proposé.'
+              : 'Le téléchargement n’est plus disponible. Vous devez acheter de nouveau ce document pour obtenir un nouvel accès de 24 heures.' }}
         </p>
         <button class="btn btn-accent w-100 ub-ripple" (click)="racheter(documentSelectionne)">
           <i class="fa-solid fa-cart-shopping me-1"></i>Acheter de nouveau

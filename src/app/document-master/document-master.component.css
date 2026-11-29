@@ -222,7 +222,8 @@
   padding: 18px 12px; border: 1.5px solid #E5E7EB; border-radius: 14px; background: #fff; cursor: pointer;
   transition: border-color .15s, background .15s;
 }
-.dmw-version:hover, .dmw-version:focus-visible { border-color: var(--accent); background: #FDF2F3; }
+.dmw-version:hover:not(:disabled), .dmw-version:focus-visible { border-color: var(--accent); background: #FDF2F3; }
+.dmw-version:disabled { opacity: .55; cursor: not-allowed; }
 .dmw-version > i { font-size: 26px; color: var(--accent); }
 .dmw-version-nom { font-size: 15px; font-weight: 700; color: #1B2430; }
 .dmw-version-desc { font-size: 12.5px; line-height: 1.45; color: #6B7280; }
