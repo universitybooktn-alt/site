@@ -277,7 +277,7 @@
             </div>
 
             <!-- Documents payants -->
-            <div class="ubm2-domain" *ngIf="megaDocs === 'payants'">
+            <!--div class="ubm2-domain" *ngIf="megaDocs === 'payants'">
               <div class="ubm2-domain-head">
                 <h3>{{ 'header.mega.title.paidDocs' | translate }}</h3>
                 <a routerLink="/boutique" [queryParams]="{domaine:'documents', payant:'1'}" class="ubm2-see-all">
@@ -285,7 +285,7 @@
                 </a>
               </div>
               <p class="ubm2-blurb">{{ 'header.mega.blurb.paidDocs' | translate }}</p>
-            </div>
+            </div-->
 
             <!-- Documents gratuits -->
             <div class="ubm2-domain" *ngIf="megaDocs === 'gratuits'">
@@ -588,9 +588,9 @@
             </div>
           </ng-container>
         </div>
-        <a routerLink="/boutique" [queryParams]="{domaine:'documents', payant:'1'}" (click)="closeMenu()" class="ub-mobile-row-link d-block ub-mobile-row--indent1">
+        <!--a routerLink="/boutique" [queryParams]="{domaine:'documents', payant:'1'}" (click)="closeMenu()" class="ub-mobile-row-link d-block ub-mobile-row--indent1">
           <i class="fa-solid fa-file-invoice me-2"></i>{{ 'header.nav.paidDocs' | translate }}
-        </a>
+        </a-->
         <a routerLink="/boutique" [queryParams]="{domaine:'documents', gratuit:'1'}" (click)="closeMenu()" class="ub-mobile-row-link d-block ub-mobile-row--indent1">
           <i class="fa-solid fa-gift me-2"></i>{{ 'header.nav.freeDocs' | translate }}
         </a>
