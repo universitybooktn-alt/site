@@ -620,6 +620,16 @@
   flex-wrap: wrap;
 }
 .ck-bank-info-row strong { color: #1B2430; font-weight: 600; }
+.ck-bank-rib { align-items: center; }
+.ck-bank-rib strong { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ck-bank-copier {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 12px;
+  border: 1px solid #FCD34D; border-radius: 999px; background: #fff;
+  font-size: 12px; font-weight: 600; color: #B45309; cursor: pointer;
+}
+.ck-bank-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: #92400E; }
+.ck-bank-confirm { width: 100%; max-width: 440px; margin: 8px auto 12px; text-align: start; }
+.ck-bank-etapes { margin: 12px 0 0; padding-inline-start: 18px; font-size: 13px; line-height: 1.6; color: #3C444E; }
 
 /* ── La <form> doit hériter du flex du modal ── */
 .ck-modal > form {

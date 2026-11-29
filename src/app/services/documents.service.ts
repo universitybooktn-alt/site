@@ -48,7 +48,7 @@ export interface DocumentEnAttente {
   image: string;
   prix: number;
   createdAt: string;
-  mode: 'konnect' | 'avis';
+  mode: 'konnect' | 'virement' | 'avis';
   avisStatut: 'en_attente' | 'approuve' | 'refuse' | null;
 }
 

@@ -216,19 +216,19 @@
     <!-- ── CONFIRMATION ── -->
     <div *ngIf="orderConfirmed" class="ck-body ck-confirmed">
       <div class="ck-confirmed-icon">
-        <i class="fa-solid" [class.fa-circle-check]="!avisEnAttenteValidation" [class.fa-hourglass-half]="avisEnAttenteValidation"></i>
+        <i class="fa-solid" [class.fa-circle-check]="!avisEnAttenteValidation && !virementCommande" [class.fa-hourglass-half]="avisEnAttenteValidation || virementCommande"></i>
       </div>
       <h3 class="font-spectral fw-bold mb-2" style="font-size:26px;color:#1B2430;">
-        {{ avisEnAttenteValidation ? 'Avis envoyé !' : 'Commande confirmée !' }}
+        {{ avisEnAttenteValidation ? 'Avis envoyé !' : virementCommande ? 'Commande enregistrée !' : 'Commande confirmée !' }}
       </h3>
       <p *ngIf="!avisEnAttenteValidation" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
         Votre commande a été enregistrée avec succès.
-        <ng-container *ngIf="derniereCommandeEmail">
+        <ng-container *ngIf="derniereCommandeEmail && !virementCommande">
           Un e-mail de confirmation avec votre facture{{ derniereCommandeContientDocuments && !derniereCommandeNumerique ? ' et le lien de téléchargement de votre document' : '' }}
           a été envoyé à <strong>{{ derniereCommandeEmail }}</strong>.
         </ng-container>
       </p>
-      <p *ngIf="derniereCommandeNumerique" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
+      <p *ngIf="derniereCommandeNumerique && !virementCommande" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
         Vos documents numériques sont dans <strong>Mes documents</strong>, en lecture en ligne.
       </p>
       <p *ngIf="avisEnAttenteValidation" style="color:#6B7480;max-width:420px;margin:0 auto 8px;">
@@ -237,6 +237,19 @@
       <p *ngIf="!avisEnAttenteValidation" class="fw-semibold" style="color:var(--accent);font-size:15px;">
         Montant total : {{ formatPrix(montantCommande) }}
       </p>
+      <!-- Virement / versement : ce qu'il reste à faire pour que la commande soit traitée. -->
+      <div class="ck-bank-info ck-bank-confirm" *ngIf="virementCommande as v">
+        <div class="ck-bank-info-title">Il vous reste à payer {{ formatPrix(v.montant) }}</div>
+        <ng-container *ngTemplateOutlet="coordonneesBancaires"></ng-container>
+        <ol class="ck-bank-etapes">
+          <li>Faites le virement ou le versement avec le motif <strong>{{ v.numero }}</strong>.</li>
+          <li>Envoyez la photo du reçu à <strong>{{ compteBancaire.email }}</strong> ou appelez le <strong dir="ltr">{{ compteBancaire.telephone }}</strong>.</li>
+          <li>Votre commande est traitée dès que le paiement est vérifié{{ derniereCommandeNumerique ? ' ; vos documents numériques apparaissent alors dans Mes documents' : '' }}.</li>
+        </ol>
+        <p class="ck-bank-note" *ngIf="v.fraisLivraison > 0">
+          <i class="fa-solid fa-truck me-1"></i>Les frais de livraison ({{ formatPrix(v.fraisLivraison) }}) se règlent au livreur.
+        </p>
+      </div>
       <p *ngIf="pointsGagnes > 0" class="ck-points-gagnes">
         <i class="fa-solid fa-star me-2"></i>
         + {{ pointsGagnes }} point{{ pointsGagnes > 1 ? 's' : '' }} fidélité crédité{{ pointsGagnes > 1 ? 's' : '' }} sur votre carte
@@ -253,17 +266,17 @@
           Mes commandes
         </a>.
       </p>
-      <p *ngIf="!estConnecte" class="small" style="color:#6B7480;">
+      <p *ngIf="!estConnecte && !virementCommande" class="small" style="color:#6B7480;">
         Aucun compte n'a été créé — conservez l'e-mail reçu pour accéder à votre document.
       </p>
-      <a *ngIf="estConnecte && derniereCommandeContientDocuments && !avisEnAttenteValidation"
+      <a *ngIf="documentsDisponibles"
          routerLink="/user/documents" (click)="closeCheckout()"
          class="btn btn-accent px-5 py-3 rounded-pill fw-semibold mt-3 ub-ripple" style="font-size:15px;">
         <i class="fa-solid fa-book me-2"></i>Voir mes documents
       </a>
       <button (click)="closeCheckout()"
-              [class.btn-accent]="!(estConnecte && derniereCommandeContientDocuments && !avisEnAttenteValidation)"
-              [class.btn-outline-dark-ub]="estConnecte && derniereCommandeContientDocuments && !avisEnAttenteValidation"
+              [class.btn-accent]="!documentsDisponibles"
+              [class.btn-outline-dark-ub]="documentsDisponibles"
               class="btn px-5 py-3 rounded-pill fw-semibold mt-3" style="font-size:15px;">
         <i class="fa-solid fa-house me-2"></i>Retour au panier
       </button>
@@ -278,7 +291,7 @@
       </p>
       <ol class="ck-connexion-etapes">
         <li>Connexion à votre compte</li>
-        <li>Paiement en ligne ou avec vos points fidélité</li>
+        <li>Paiement en ligne, par virement ou avec vos points fidélité</li>
         <li>Lecture de vos documents dans votre espace</li>
       </ol>
       <div class="ck-connexion-actions">
@@ -590,7 +603,7 @@
         </div>
         <div class="alert py-2 px-3" *ngIf="commandeContientDocumentPayant" style="background:#EFF6FF;color:#1D4ED8;border:none;">
           <i class="fa-solid fa-circle-info me-2"></i>
-          Un document numérique payant se règle uniquement en ligne{{ deblocageParAvisPossible ? ' ou se débloque gratuitement en laissant un avis, validé par un administrateur' : '' }}
+          Un document numérique payant se règle en ligne, par virement / versement ou avec vos points{{ deblocageParAvisPossible ? ', ou se débloque gratuitement en laissant un avis validé par un administrateur' : '' }}
           — le paiement à la livraison n'est pas disponible pour ce panier.
         </div>
 
@@ -641,6 +654,19 @@
               <div>
                 <div class="ck-radio-title">Paiement en ligne — Flouci</div>
                 <div class="ck-radio-desc">Carte bancaire ou portefeuille Flouci</div>
+              </div>
+              <i class="fa-solid fa-circle-check ck-radio-check"></i>
+            </label>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="ck-radio-card" [class.selected]="moyenPaiement === 'virement'">
+              <input type="radio" formControlName="moyenPaiement" value="virement" class="ck-radio-input">
+              <div class="ck-radio-icon" style="background:#FFFBF0;">
+                <span style="font-size:18px;">🏦</span>
+              </div>
+              <div>
+                <div class="ck-radio-title">Virement ou versement</div>
+                <div class="ck-radio-desc">Sur notre compte {{ compteBancaire.banque }}</div>
               </div>
               <i class="fa-solid fa-circle-check ck-radio-check"></i>
             </label>
@@ -780,6 +806,21 @@
           </div>
         </div>
 
+        <!-- ── Panneau Virement / versement : coordonnées du compte ── -->
+        <div class="ck-payment-fields" *ngIf="moyenPaiement === 'virement'">
+          <div class="ck-payment-panel ck-payment-panel--virement mt-3">
+            <div class="ck-bank-info-title">Montant à verser : {{ formatPrix(montantAVirer) }}</div>
+            <ng-container *ngTemplateOutlet="coordonneesBancaires"></ng-container>
+            <p class="ck-bank-note">
+              Après avoir confirmé, vous recevez votre numéro de commande à indiquer comme motif. La commande
+              est traitée dès que le paiement est vérifié.
+            </p>
+            <p class="ck-bank-note" *ngIf="fraisLivraison > 0">
+              <i class="fa-solid fa-truck me-1"></i>Les frais de livraison ({{ formatPrix(fraisLivraison) }}) se règlent au livreur.
+            </p>
+          </div>
+        </div>
+
         <!-- ── Panneau Avis : rédaction + note, obligatoire pour ce mode (voir majValidateursAvis) ── -->
         <div class="ck-payment-fields" *ngIf="moyenPaiement === 'avis'">
           <div class="ck-payment-panel mt-3 py-3 px-3" style="background:#FFFBEB;border-radius:14px;">
@@ -913,7 +954,7 @@
             <i class="fa-solid"
                [class.fa-lock]="moyenPaiement === 'carte' || moyenPaiement === 'flouci'"
                [class.fa-paper-plane]="moyenPaiement === 'avis'"
-               [class.fa-check]="moyenPaiement === 'livraison'"
+               [class.fa-check]="moyenPaiement === 'livraison' || moyenPaiement === 'virement'"
                [class.fa-star]="moyenPaiement === 'points'"
                style="margin-right:8px;"></i>
             {{ moyenPaiement === 'carte' ? 'Payer en ligne'
@@ -932,3 +973,14 @@
     </form>
   </div>
 </div>
+
+<ng-template #coordonneesBancaires>
+  <div class="ck-bank-info-row"><span>Banque</span><strong>{{ compteBancaire.banque }}</strong></div>
+  <div class="ck-bank-info-row"><span>Titulaire</span><strong>{{ compteBancaire.titulaire }}</strong></div>
+  <div class="ck-bank-info-row ck-bank-rib">
+    <span>RIB</span><strong dir="ltr">{{ compteBancaire.ribAffiche }}</strong>
+    <button type="button" class="ck-bank-copier" (click)="copierRib()">
+      <i class="fa-solid" [class.fa-copy]="!ribCopie" [class.fa-check]="ribCopie"></i> {{ ribCopie ? 'Copié' : 'Copier' }}
+    </button>
+  </div>
+</ng-template>

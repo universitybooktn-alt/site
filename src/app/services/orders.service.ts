@@ -82,8 +82,9 @@ export class OrdersService {
     commentaire?: string;
     /** Achat sans compte : coordonnées + e-mail obligatoires (voir orders.controller.js#create). */
     invite?: InviteCommande;
-    /** 'points' = commande réglée avec les points fidélité (compte connecté requis). */
-    modePaiement?: 'points';
+    /** 'points' = commande réglée avec les points fidélité (compte connecté requis) ;
+     *  'virement' = virement / versement bancaire, vérifié en caisse avant traitement. */
+    modePaiement?: 'points' | 'virement';
   }): Observable<{ message: string; commande: Order; pointsFidelite: number; pointsUtilises?: number; pointsRestants?: number; montantPoints?: number; resteALivraison?: number }> {
     return this.http.post<{ message: string; commande: Order; pointsFidelite: number; pointsUtilises?: number; pointsRestants?: number; montantPoints?: number; resteALivraison?: number }>(this.apiUrl, payload);
   }

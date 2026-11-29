@@ -76,6 +76,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
 
   libelleAttente(d: DocumentEnAttente): string {
     if (d.mode === 'avis') return 'En attente de validation de votre avis par un administrateur';
+    if (d.mode === 'virement') return 'En attente de vérification de votre virement / versement';
     return 'En attente de confirmation du paiement en ligne';
   }
 

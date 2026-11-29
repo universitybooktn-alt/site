@@ -12,8 +12,9 @@ import { AvisService } from '../services/avis.service';
 import { MesAchatsService, CarteFidelite } from '../services/mes-achats.service';
 import { GOUVERNORATS_TUNISIE, delegationsPourGouvernorat } from '../shared/tunisie-geo.data';
 import { dateAcces } from '../shared/acces-numerique.util';
+import { COMPTE_BANCAIRE } from '../shared/compte-bancaire';
 
-type MoyenPaiement = 'livraison' | 'carte' | 'flouci' | 'avis' | 'points';
+type MoyenPaiement = 'livraison' | 'carte' | 'flouci' | 'virement' | 'avis' | 'points';
 /** Étapes du wizard de commande — la 3ᵉ étape (confirmation) réutilise l'écran existant
  *  piloté par `orderConfirmed`, elle n'a pas besoin d'une valeur dédiée ici. */
 type EtapeCheckout = 'livraison' | 'paiement';
@@ -293,6 +294,8 @@ export class PanierComponent implements OnInit, OnDestroy {
     this.pointsUtilisesCommande = 0;
     this.montantPointsCommande = 0;
     this.resteLivraisonCommande = 0;
+    this.virementCommande = null;
+    this.ribCopie = false;
     this.carteFidelite      = null;
     this.carteFideliteChargee = false;
     this.chargerEstimationPoints();
@@ -635,6 +638,7 @@ export class PanierComponent implements OnInit, OnDestroy {
       livraison: 'Paiement à la livraison',
       carte: 'Paiement en ligne (Konnect)',
       flouci: 'Paiement en ligne (Flouci)',
+      virement: 'Virement / versement bancaire',
       avis: 'Déblocage par avis (en attente de validation)',
       points: this.carteFidelite && !this.pointsCouvrentTout ? 'Points fidélité + Paiement à la livraison' : 'Points fidélité',
     };
@@ -652,6 +656,28 @@ export class PanierComponent implements OnInit, OnDestroy {
         : [Validators.minLength(LONGUEUR_MIN_AVIS), Validators.maxLength(1000)]
     );
     ctrl.updateValueAndValidity({ emitEvent: false });
+  }
+
+  /* ── Virement / versement bancaire ────────────────────────────────── */
+
+  readonly compteBancaire = COMPTE_BANCAIRE;
+  ribCopie = false;
+  /** Commande enregistrée par virement : de quoi payer, affiché sur l'écran de confirmation. */
+  virementCommande: { numero: string; montant: number; fraisLivraison: number } | null = null;
+
+  /** Les articles sont versés sur le compte ; les frais de livraison se règlent au livreur. */
+  get montantAVirer(): number {
+    return Math.max(0, Math.round((this.total - this.fraisLivraison) * 1000) / 1000);
+  }
+
+  copierRib(): void {
+    navigator.clipboard?.writeText(this.compteBancaire.rib).then(() => (this.ribCopie = true), () => {});
+  }
+
+  /** Raccourci « Mes documents » après commande : seulement si le client peut déjà les y lire. */
+  get documentsDisponibles(): boolean {
+    return this.estConnecte && this.derniereCommandeContientDocuments
+      && !this.avisEnAttenteValidation && !this.virementCommande;
   }
 
   /* ── Paiement en points fidélité ──────────────────────────────────── */
@@ -799,7 +825,9 @@ export class PanierComponent implements OnInit, OnDestroy {
             : "Vous n'avez aucun point fidélité à utiliser.";
         return;
       }
-      this.enregistrerCommande(true);
+      this.enregistrerCommande('points');
+    } else if (this.moyenPaiement === 'virement') {
+      this.enregistrerCommande('virement');
     } else if (this.moyenPaiement === 'carte') {
       this.initierPaiementEnLigne('konnect');
     } else if (this.moyenPaiement === 'flouci') {
@@ -844,14 +872,15 @@ export class PanierComponent implements OnInit, OnDestroy {
    * existant par e-mail avant de créer un accès invité.
    *
    * « Paiement en ligne » (Konnect) suit un chemin différent (initierPaiementEnLigne ci-dessous) :
-   * ici, uniquement le paiement à la livraison, où la commande est finalisée tout de suite.
+   * ici, le paiement à la livraison ou en points (commande finalisée tout de suite) et le
+   * virement / versement (commande en attente jusqu'à vérification en caisse).
    */
-  private enregistrerCommande(enPoints = false): void {
+  private enregistrerCommande(modePaiement?: 'points' | 'virement'): void {
     const valeurs = this.checkoutForm.value;
     this.derniereCommandeEmail = valeurs.email || this.authService.currentUser?.email || '';
 
     this.chargementCommande = true;
-    const payload = enPoints ? { ...this.payloadCommande(), modePaiement: 'points' as const } : this.payloadCommande();
+    const payload = modePaiement ? { ...this.payloadCommande(), modePaiement } : this.payloadCommande();
     this.ordersService.create(payload).subscribe({
       next: res => {
         this.chargementCommande = false;
@@ -859,6 +888,9 @@ export class PanierComponent implements OnInit, OnDestroy {
         this.montantPointsCommande = res.montantPoints || 0;
         this.resteLivraisonCommande = res.resteALivraison || 0;
         this.montantCommande = this.total;
+        this.virementCommande = modePaiement === 'virement'
+          ? { numero: res.commande.numero, montant: res.commande.total, fraisLivraison: this.fraisLivraison }
+          : null;
         this.pointsGagnes = res.pointsFidelite || 0;
         this.orderConfirmed = true;
         this.cartService.vider();
