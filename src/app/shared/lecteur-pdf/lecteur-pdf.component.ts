@@ -2,18 +2,14 @@ import {
   Component, ElementRef, EventEmitter, HostListener, Input, OnDestroy, OnInit, Output, ViewChild
 } from '@angular/core';
 import { DocumentsService } from '../../services/documents.service';
-import { AuthService } from '../../services/auth.service';
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist/types/src/display/api';
 
 /**
  * Lecteur en ligne d'un document en lecture seule : le PDF est dessiné page par page sur un
  * canvas, sans bouton de téléchargement ni d'impression.
  *
- * Contre la copie :
- *  - chaque page porte le nom et l'e-mail du lecteur en filigrane, fondu dans l'image : une
- *    capture ou une photo désigne son auteur ;
- *  - la page est masquée dès que la fenêtre perd le focus (la plupart des outils de capture) ou
- *    qu'une touche de capture est utilisée.
+ * Contre la copie, la page est masquée dès que la fenêtre perd le focus (la plupart des outils de
+ * capture) ou qu'une touche de capture est utilisée ; copie, glisser et impression sont bloqués.
  * Un navigateur ne peut pas interdire les captures d'écran (téléphone, touche système, appareil
  * photo), ni empêcher un utilisateur averti de récupérer le fichier reçu.
  */
@@ -25,7 +21,6 @@ import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist/types/src/display/
 export class LecteurPdfComponent implements OnInit, OnDestroy {
   @Input() documentId = '';
   @Input() titre = '';
-  @Input() numeroCommande = '';
   @Output() fermer = new EventEmitter<void>();
 
   @ViewChild('toile', { static: true }) toile!: ElementRef<HTMLCanvasElement>;
@@ -44,7 +39,7 @@ export class LecteurPdfComponent implements OnInit, OnDestroy {
   private detruit = false;
   private delaiRedimensionnement?: ReturnType<typeof setTimeout>;
 
-  constructor(private documentsService: DocumentsService, private authService: AuthService) {}
+  constructor(private documentsService: DocumentsService) {}
 
   ngOnInit(): void {
     document.body.classList.add('ub-no-scroll');
@@ -96,7 +91,7 @@ export class LecteurPdfComponent implements OnInit, OnDestroy {
     const base = page.getViewport({ scale: 1 });
     const viewport = page.getViewport({ scale: (largeur / base.width) * this.zoom });
     const densite = Math.min(window.devicePixelRatio || 1, 2);
-    // Page dessinée à part puis affichée avec son filigrane : elle n'apparaît jamais sans lui.
+    // Page dessinée à part puis copiée d'un coup : pas de page à moitié affichée.
     const brouillon = document.createElement('canvas');
     brouillon.width = Math.floor(viewport.width * densite);
     brouillon.height = Math.floor(viewport.height * densite);
@@ -113,40 +108,12 @@ export class LecteurPdfComponent implements OnInit, OnDestroy {
       return;
     }
     if (this.detruit || numero !== this.page) return;
-    this.filigraner(brouillon);
     const canvas = this.toile.nativeElement;
     canvas.width = brouillon.width;
     canvas.height = brouillon.height;
     canvas.style.width = `${Math.floor(viewport.width)}px`;
     canvas.style.height = `${Math.floor(viewport.height)}px`;
     canvas.getContext('2d')!.drawImage(brouillon, 0, 0);
-  }
-
-  /** Identité du lecteur répétée en diagonale sur toute la page. */
-  private filigraner(canvas: HTMLCanvasElement): void {
-    const u = this.authService.currentUser;
-    const nom = [u?.prenom, u?.nom].filter(Boolean).join(' ');
-    const lignes = [
-      [nom, u?.email].filter(Boolean).join(' · '),
-      ['Copie personnelle', this.numeroCommande, new Date().toLocaleDateString('fr-FR')].filter(Boolean).join(' · ')
-    ];
-    const ctx = canvas.getContext('2d')!;
-    const taille = Math.max(12, Math.round(canvas.width / 42));
-    ctx.save();
-    ctx.font = `600 ${taille}px sans-serif`;
-    ctx.fillStyle = 'rgba(140, 36, 51, 0.17)';
-    ctx.textAlign = 'center';
-    const pasX = Math.max(...lignes.map(l => ctx.measureText(l).width)) + taille * 4;
-    const pasY = taille * 9;
-    const portee = Math.hypot(canvas.width, canvas.height);
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(-Math.PI / 6);
-    for (let y = -portee / 2, rang = 0; y <= portee / 2; y += pasY, rang++) {
-      for (let x = -portee / 2 - (rang % 2) * pasX / 2; x <= portee / 2 + pasX; x += pasX) {
-        lignes.forEach((ligne, i) => ctx.fillText(ligne, x, y + i * taille * 1.4));
-      }
-    }
-    ctx.restore();
   }
 
   aller(numero: number | string): void {

@@ -33,10 +33,6 @@
 .lp-voile .lp-voile-bouton {
   margin-top: 6px; padding: 10px 22px; border-radius: 999px; background: #fff; color: #1B2430; font-weight: 700;
 }
-.lp-pied {
-  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px;
-  background: #1B2430; color: #C9CED6; font-size: 12px; text-align: center;
-}
 
 @media (min-width: 768px) {
   .lp-outils { order: 0; width: auto; }

@@ -238,7 +238,7 @@
   </div>
 
   <app-lecteur-pdf *ngIf="documentEnLecture" [documentId]="documentEnLecture._id"
-                   [titre]="documentEnLecture.titre" [numeroCommande]="documentEnLecture.numeroCommande || ''"
+                   [titre]="documentEnLecture.titre"
                    (fermer)="documentEnLecture = null"></app-lecteur-pdf>
 
   <!-- ══ Modale : Proposer un document ══ -->
