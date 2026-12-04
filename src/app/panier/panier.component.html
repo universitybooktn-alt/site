@@ -172,7 +172,7 @@
               </span>
               <span class="vr" style="height:14px;"></span>
               <span class="small" style="color:#9AA0A8;">
-                <i class="fa-solid fa-truck-fast me-1" style="color:var(--accent)"></i>Livraison 24h
+                <i class="fa-solid fa-truck-fast me-1" style="color:var(--accent)"></i>Livraison {{ delaiLivraison }}
               </span>
             </div>
 
@@ -534,7 +534,7 @@
               </div>
               <div>
                 <div class="ck-radio-title">Livraison à domicile</div>
-                <div class="ck-radio-desc">Livré chez vous en 24–48h · +{{ formatPrix(FRAIS_LIVRAISON) }}</div>
+                <div class="ck-radio-desc">Livré chez vous sous {{ delaiLivraison }} · +{{ formatPrix(FRAIS_LIVRAISON) }}</div>
               </div>
               <i class="fa-solid fa-circle-check ck-radio-check"></i>
             </label>

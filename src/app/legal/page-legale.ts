@@ -2,7 +2,10 @@ import { Directive, OnDestroy, OnInit, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
-import { CGV_DATE, CGV_VERSION, CONFIDENTIALITE_DATE, ENTREPRISE, FRAIS_LIVRAISON_DOMICILE } from '../config/entreprise.config';
+import {
+  CGV_DATE, CGV_VERSION, CONFIDENTIALITE_DATE, DELAI_LIVRAISON, DUREES_CONSERVATION, ENTREPRISE,
+  FRAIS_LIVRAISON_DOMICILE, POLITIQUE
+} from '../config/entreprise.config';
 
 /** Base des pages légales : informations de l'entreprise, titre et description pour le
  *  référencement, arrivée en haut de page (ou sur la section demandée). */
@@ -10,6 +13,9 @@ import { CGV_DATE, CGV_VERSION, CONFIDENTIALITE_DATE, ENTREPRISE, FRAIS_LIVRAISO
 export abstract class PageLegale implements OnInit, OnDestroy {
   readonly e = ENTREPRISE;
   readonly fraisLivraison = FRAIS_LIVRAISON_DOMICILE;
+  readonly politique = POLITIQUE;
+  readonly delaiLivraison = DELAI_LIVRAISON;
+  readonly conservation = DUREES_CONSERVATION;
   readonly cgvVersion = CGV_VERSION;
   readonly cgvDate = CGV_DATE;
   readonly confidentialiteDate = CONFIDENTIALITE_DATE;

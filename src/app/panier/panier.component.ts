@@ -14,7 +14,7 @@ import { GOUVERNORATS_TUNISIE, delegationsPourGouvernorat } from '../shared/tuni
 import { dateAcces } from '../shared/acces-numerique.util';
 import { COMPTE_BANCAIRE } from '../shared/compte-bancaire';
 import { formaterPrix } from '../shared/prix.util';
-import { CGV_VERSION, FRAIS_LIVRAISON_DOMICILE } from '../config/entreprise.config';
+import { CGV_VERSION, DELAI_LIVRAISON, FRAIS_LIVRAISON_DOMICILE } from '../config/entreprise.config';
 
 type MoyenPaiement = 'livraison' | 'carte' | 'flouci' | 'virement' | 'avis' | 'points';
 /** Étapes du wizard de commande — la 3ᵉ étape (confirmation) réutilise l'écran existant
@@ -198,6 +198,7 @@ export class PanierComponent implements OnInit, OnDestroy {
   /* ── Panier ────────────────────────────────────────────────── */
 
   readonly FRAIS_LIVRAISON = FRAIS_LIVRAISON_DOMICILE;
+  readonly delaiLivraison = DELAI_LIVRAISON;
 
   get sousTotal(): number {
     return this.items.reduce((acc, i) => acc + i.prix * i.quantite, 0);

@@ -24,6 +24,8 @@ describe('Pages légales', () => {
     expect(texte).toContain(ENTREPRISE.email);
     expect(texte).toContain(ENTREPRISE.telephone);
     expect(texte).toContain('[À COMPLÉTER : forme juridique]');
+    expect(texte).toContain('[À COMPLÉTER : dénomination légale exacte]');
+    expect(texte).toContain('Kamel Ben Chida');
     expect(TestBed.inject(Title).getTitle()).toBe('Mentions légales — University Book');
   });
 
@@ -33,6 +35,12 @@ describe('Pages légales', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelectorAll('h2[id^="cgv-"]').length).toBe(18);
     expect(page.textContent).toContain('9.000 TND');
+    expect(page.textContent).toContain('2 à 5 jours ouvrables');
+    // Le délai proposé de remboursement ne doit jamais effacer le plafond légal.
+    expect(page.textContent).toContain('7 jours ouvrables après la validation du retour');
+    expect(page.textContent).toContain('10 jours ouvrables à compter de la date de retour');
+    // Conditions validées par le propriétaire : plus de bandeau.
+    expect(page.textContent).not.toContain('en attente de validation');
   });
 
   it('politique de confidentialité : contact et date de mise à jour', () => {
@@ -41,6 +49,7 @@ describe('Pages légales', () => {
     const texte = (fixture.nativeElement as HTMLElement).textContent!;
     expect(texte).toContain(ENTREPRISE.email);
     expect(texte).toContain('Dernière mise à jour');
+    for (const duree of ['3 ans après la dernière activité', '1 an après leur clôture', '6 mois']) expect(texte).toContain(duree);
   });
 
   it('pied de page : trois liens légaux et année en cours', () => {

@@ -9,12 +9,15 @@
   <h2>1. Identification de l’entreprise</h2>
   <dl class="lg-fiche">
     <div><dt>Nom du site</dt><dd>{{ e.nomSite }}</dd></div>
-    <div><dt>Nom commercial légal</dt><dd><app-info-legale [valeur]="e.nomCommercial" libelle="dénomination légale exacte"></app-info-legale></dd></div>
+    <div><dt>Nom commercial</dt><dd>{{ e.nomCommercial }}</dd></div>
+    <div><dt>Dénomination légale</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale></dd></div>
     <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique"></app-info-legale></dd></div>
     <div><dt>Siège social</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>
     <div><dt>Registre National des Entreprises</dt><dd><app-info-legale [valeur]="e.numeroRne" libelle="identifiant RNE, si nécessaire"></app-info-legale></dd></div>
     <div><dt>Pays</dt><dd>{{ e.pays }}</dd></div>
+    <div><dt>Devise</dt><dd>{{ e.devise }}</dd></div>
+    <div><dt>Prestataire de paiement en ligne</dt><dd>{{ e.prestatairePaiement }}</dd></div>
   </dl>
 
   <h2>2. Coordonnées de contact</h2>
@@ -25,7 +28,7 @@
 
   <h2>3. Éditeur du site</h2>
   <p>Le site {{ e.nomSite }} est édité par l’entreprise identifiée ci-dessus.</p>
-  <p>Responsable de la publication : <app-info-legale [valeur]="e.responsablePublication" libelle="nom du responsable de la publication"></app-info-legale>.</p>
+  <p>Responsable de la publication : <strong>{{ e.responsablePublication }}</strong>.</p>
 
   <h2>4. Hébergement</h2>
   <p>Le site et son interface de programmation sont hébergés par <strong>{{ e.hebergeur.nom }}</strong> (<a [href]="e.hebergeur.site" target="_blank" rel="noopener">{{ e.hebergeur.site }}</a>).</p>

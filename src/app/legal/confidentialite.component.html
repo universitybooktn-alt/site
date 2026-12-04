@@ -8,9 +8,11 @@
 <article class="lg-conteneur lg-corps">
   <p>Cette politique décrit les données personnelles traitées par le site {{ e.siteWeb }}. Elle s’appuie sur la loi organique n° 2004-63 du 27 juillet 2004 portant sur la protection des données à caractère personnel.</p>
 
+  <p *ngIf="!politique.validees"><app-info-legale aValider="durées de conservation proposées, en attente de validation par le propriétaire"></app-info-legale></p>
+
   <h2>1. Responsable du traitement</h2>
   <dl class="lg-fiche">
-    <div><dt>Responsable</dt><dd><app-info-legale [valeur]="e.nomCommercial" libelle="dénomination légale exacte"></app-info-legale> ({{ e.nomSite }})</dd></div>
+    <div><dt>Responsable</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale> ({{ e.nomCommercial }})</dd></div>
     <div><dt>Adresse</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>
     <div><dt>Contact</dt><dd><a href="mailto:{{ e.email }}">{{ e.email }}</a> — {{ e.telephone }}</dd></div>
@@ -29,7 +31,7 @@
       <tr><td>Données techniques</td><td>Journal d’activité du compte (connexions, commandes), codes de vérification temporaires, notifications. L’adresse IP est utilisée pour limiter les abus ; l’hébergeur peut la consigner dans ses journaux.</td></tr>
     </table>
   </div>
-  <p>Le champ de paiement par carte se trouve sur la page de {{ e.prestatairePaiement }} : le site ne collecte ni ne conserve votre numéro de carte.</p>
+  <p>Le champ de paiement par carte se trouve sur la page de {{ e.prestatairePaiement }} : le site ne collecte ni ne conserve votre numéro de carte. Il enregistre la référence et l’état du paiement. Un reçu de virement que vous envoyez par e-mail peut contenir des informations bancaires.</p>
 
   <h2 id="cookies">3. Cookies et stockage dans votre navigateur</h2>
   <p>Le site n’intègre pas d’outil publicitaire ni de mesure d’audience. Il enregistre dans votre navigateur (stockage local) : la session de connexion, les informations du compte connecté, le panier, la langue, le comparateur et les favoris de la boutique. Vous pouvez les effacer depuis les réglages du navigateur ; la déconnexion supprime la session.</p>
@@ -76,14 +78,20 @@
   <p>Aucun système n’est exempt de risque. Signalez tout incident ou usage suspect à <a href="mailto:{{ e.email }}">{{ e.email }}</a>.</p>
 
   <h2>7. Durée de conservation</h2>
-  <p>Durées appliquées automatiquement par le site :</p>
+  <div class="lg-defilable">
+    <table class="lg-tableau">
+      <tr><th>Données</th><th>Durée</th></tr>
+      <tr *ngFor="let c of conservation"><td>{{ c.donnees }}</td><td>{{ c.duree }}</td></tr>
+    </table>
+  </div>
+  <p>Le site n’efface pas encore automatiquement les données à ces échéances, et un compte supprimé par un administrateur est désactivé. <app-info-legale aValider="procédure d’effacement ou d’anonymisation à l’échéance, y compris dans les sauvegardes et chez l’hébergeur ; durée pour les avis et les reçus de virement"></app-info-legale></p>
+  <p>Durées techniques appliquées automatiquement :</p>
   <ul>
     <li>codes de vérification : de 5 à 10 minutes de validité ;</li>
     <li>session de connexion : 7 jours par défaut ;</li>
     <li>lien de téléchargement d’un document gratuit : 24 heures ;</li>
     <li>commande en ligne non payée : annulée au plus tôt après 30 minutes (la commande annulée reste enregistrée).</li>
   </ul>
-  <p>Les comptes, commandes, factures et autres données ne sont pas effacés automatiquement ; un compte supprimé par un administrateur est désactivé et son historique conservé. <app-info-legale aValider="durées de conservation des comptes, commandes, factures, avis, demandes d’assistance, journaux et sauvegardes"></app-info-legale></p>
 
   <h2>8. Vos droits</h2>
   <ul>
