@@ -86,8 +86,7 @@
       "account": "My account",
       "cart": "Cart",
       "faq": "Help & FAQ",
-      "support": "Support",
-      "legal": "Legal notice"
+      "support": "Support"
     },
     "newsletter": {
       "title": "Stay informed",
@@ -98,10 +97,16 @@
       "title": "Payment methods:",
       "cod": "Cash on delivery"
     },
+    "legal": {
+      "title": "Legal information",
+      "mentions": "Legal notice",
+      "cgv": "Terms of sale (CGV)",
+      "privacy": "Privacy policy"
+    },
     "bottom": {
-      "rights": "© 2026 University Book. All rights reserved.",
+      "rights": "© {{annee}} University Book — All rights reserved.",
       "privacy": "Privacy",
-      "terms": "Terms of use",
+      "terms": "Terms of sale",
       "cookies": "Cookies"
     }
   },
@@ -112,7 +117,6 @@
       "email": "E-mail",
       "phone": "Phone",
       "address": "Address",
-      "addressValue": "University Avenue, Tunis 1002, Tunisia",
       "hours": "Opening hours",
       "hoursValue": "Monday – Saturday · 8:00 am – 6:00 pm",
       "closedSunday": "Closed on Sunday",
@@ -388,7 +392,7 @@
         },
         "fastDelivery": {
           "title": "Fast delivery",
-          "description": "Free delivery from 100 DT."
+          "description": "Free delivery from 100.000 TND."
         },
         "support247": {
           "title": "24/7 support",

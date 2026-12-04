@@ -23,9 +23,9 @@
           </div>
           <div>
             <div class="info-label mb-1">{{ 'contact.info.email' | translate }}</div>
-            <a href="mailto:contact@universitybook.tn"
-               style="font-size:16px; font-weight:600; color:#1B2430; text-decoration:none;">
-              contact@universitybook.tn
+            <a href="mailto:{{ e.email }}"
+               style="font-size:16px; font-weight:600; color:#1B2430; text-decoration:none; overflow-wrap:anywhere;">
+              {{ e.email }}
             </a>
           </div>
         </div>
@@ -38,15 +38,15 @@
           </div>
           <div>
             <div class="info-label mb-1">{{ 'contact.info.phone' | translate }}</div>
-            <a href="tel:+21621717222"
+            <a [href]="e.telephoneLien" dir="ltr"
                style="font-size:16px; font-weight:600; color:#1B2430; text-decoration:none;">
-              +216 21 717 222
+              {{ e.telephone }}
             </a>
           </div>
         </div>
 
         <!-- Adresse -->
-        <div class="d-flex align-items-start gap-3 bg-white p-4"
+        <div *ngIf="e.adresseSiege"  class="d-flex align-items-start gap-3 bg-white p-4"
              style="border:1px solid #ECEDEF; border-radius:16px; box-shadow:0 1px 2px rgba(27,36,48,.04);">
           <div class="contact-info-icon flex-shrink-0">
             <i class="fa-solid fa-location-dot" style="color:#8C2433; font-size:17px;"></i>
@@ -54,7 +54,7 @@
           <div>
             <div class="info-label mb-1">{{ 'contact.info.address' | translate }}</div>
             <div style="font-size:16px; font-weight:600; color:#1B2430;">
-              {{ 'contact.info.addressValue' | translate }}
+              {{ e.adresseSiege }}
             </div>
           </div>
         </div>
@@ -211,12 +211,12 @@
       </div>
 
       <!-- Chip adresse -->
-      <div style="position:absolute; left:24px; bottom:24px; background:#fff; border:1px solid #ECEDEF; border-radius:16px; padding:16px 20px; box-shadow:0 18px 40px -18px rgba(27,36,48,.3); max-width:300px;">
+      <div *ngIf="e.adresseSiege"  style="position:absolute; left:24px; bottom:24px; background:#fff; border:1px solid #ECEDEF; border-radius:16px; padding:16px 20px; box-shadow:0 18px 40px -18px rgba(27,36,48,.3); max-width:300px;">
         <div class="font-spectral fw-semibold mb-1" style="font-size:17px; color:#1B2430;">
           University Book
         </div>
         <div class="small mb-3" style="color:#6B7480; line-height:1.5;">
-          {{ 'contact.info.addressValue' | translate }}
+          {{ e.adresseSiege }}
         </div>
         <a href="#" class="d-inline-flex align-items-center gap-2 fw-semibold"
            style="font-size:13.5px; color:#8C2433; text-decoration:none;">

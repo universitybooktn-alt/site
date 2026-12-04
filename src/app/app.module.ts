@@ -54,12 +54,23 @@ import { DocumentsProposesComponent } from './admin/documents-proposes/documents
 import { AvisComponent as AdminAvisComponent } from './admin/avis/avis.component';
 import { ProduitsComponent } from './admin/produits/produits.component';
 import { AdminProfilComponent } from './admin/profil/admin-profil.component';
+import { MentionsLegalesComponent } from './legal/mentions-legales.component';
+import { CgvComponent } from './legal/cgv.component';
+import { ConfidentialiteComponent } from './legal/confidentialite.component';
+import { InfoLegaleComponent } from './legal/info-legale.component';
+import { LibelleTndPipe, TndPipe } from './shared/prix.pipes';
 
 @NgModule({
   declarations: [
     AppComponent,
     HeaderComponent,
     FooterComponent,
+    MentionsLegalesComponent,
+    CgvComponent,
+    ConfidentialiteComponent,
+    InfoLegaleComponent,
+    TndPipe,
+    LibelleTndPipe,
     LoginComponent,
     RegisterComponent,
     PanierComponent,

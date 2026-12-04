@@ -38,7 +38,7 @@
         </button>
         <ng-container *ngIf="modeSelection">
           <span class="small fw-semibold">
-            {{ ticketsCoches.size }} ticket(s) · {{ totalSelection | number:'1.3-3' }} د.ت
+            {{ ticketsCoches.size }} ticket(s) · {{ totalSelection | tnd }}
           </span>
           <span class="flex-grow-1"></span>
           <button class="btn btn-outline-dark-ub btn-sm" (click)="basculerModeSelection()">Annuler</button>
@@ -77,7 +77,7 @@
               </div>
             </div>
             <div class="text-end">
-              <div class="fw-bold font-spectral" style="font-size:18px;color:var(--accent);">{{ t.totalTTC | number:'1.3-3' }} د.ت</div>
+              <div class="fw-bold font-spectral" style="font-size:18px;color:var(--accent);">{{ t.totalTTC | tnd }}</div>
               <span class="small text-secondary">{{ nombreArticlesTicket(t) }} article{{ nombreArticlesTicket(t) > 1 ? 's' : '' }}</span>
             </div>
           </div>
@@ -113,7 +113,7 @@
               <span class="small text-secondary"><i class="fa-regular fa-calendar me-1"></i>{{ f.date }}</span>
             </div>
             <div class="text-end">
-              <div class="fw-bold font-spectral" style="font-size:18px;color:var(--accent);">{{ f.total | number:'1.3-3' }} د.ت</div>
+              <div class="fw-bold font-spectral" style="font-size:18px;color:var(--accent);">{{ f.total | tnd }}</div>
               <span class="small text-secondary" *ngIf="f.numTicket">Ticket(s) {{ f.numTicket }}</span>
             </div>
           </div>
@@ -168,19 +168,19 @@
           <tr *ngFor="let l of ticketSelectionne.lignes">
             <td>{{ l.designation }}</td>
             <td class="text-end">{{ l.qte }}</td>
-            <td class="text-end">{{ l.prixUnitaire | number:'1.3-3' }} د.ت</td>
+            <td class="text-end">{{ l.prixUnitaire | tnd }}</td>
             <td class="text-end">{{ l.remisePct > 0 ? '-' + l.remisePct + '%' : '—' }}</td>
-            <td class="text-end fw-semibold">{{ l.totalLigne | number:'1.3-3' }} د.ت</td>
+            <td class="text-end fw-semibold">{{ l.totalLigne | tnd }}</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="d-flex flex-column align-items-end gap-1 mb-4">
-      <span class="small text-secondary">Sous-total : {{ ticketSelectionne.sousTotal | number:'1.3-3' }} د.ت</span>
-      <span class="small text-secondary" *ngIf="ticketSelectionne.remiseGlobale > 0">Remise : − {{ ticketSelectionne.remiseGlobale | number:'1.3-3' }} د.ت</span>
-      <span class="small text-secondary" *ngIf="ticketSelectionne.remiseFidelite > 0">Remise fidélité : − {{ ticketSelectionne.remiseFidelite | number:'1.3-3' }} د.ت</span>
-      <span class="fw-bold" style="font-size:18px;color:var(--accent);">Total : {{ ticketSelectionne.totalTTC | number:'1.3-3' }} د.ت</span>
+      <span class="small text-secondary">Sous-total : {{ ticketSelectionne.sousTotal | tnd }}</span>
+      <span class="small text-secondary" *ngIf="ticketSelectionne.remiseGlobale > 0">Remise : − {{ ticketSelectionne.remiseGlobale | tnd }}</span>
+      <span class="small text-secondary" *ngIf="ticketSelectionne.remiseFidelite > 0">Remise fidélité : − {{ ticketSelectionne.remiseFidelite | tnd }}</span>
+      <span class="fw-bold" style="font-size:18px;color:var(--accent);">Total : {{ ticketSelectionne.totalTTC | tnd }}</span>
     </div>
 
     <button class="btn btn-outline-dark-ub" (click)="imprimer()"><i class="fa-solid fa-print me-2"></i>Imprimer</button>
@@ -211,7 +211,7 @@
       </div>
       <div class="col-6 col-md-4" *ngIf="factureSelectionnee.timbreFiscal > 0">
         <p class="small text-secondary mb-1">Timbre fiscal</p>
-        <p class="fw-semibold mb-0">{{ factureSelectionnee.timbreFiscal | number:'1.3-3' }} د.ت</p>
+        <p class="fw-semibold mb-0">{{ factureSelectionnee.timbreFiscal | tnd }}</p>
       </div>
     </div>
 
@@ -230,20 +230,20 @@
           <tr *ngFor="let l of factureSelectionnee.produits">
             <td>{{ l.designation }}</td>
             <td class="text-end">{{ l.qty }}</td>
-            <td class="text-end">{{ l.prixHT | number:'1.3-3' }} د.ت</td>
-            <td class="text-end fw-semibold">{{ l.totalTTC | number:'1.3-3' }} د.ت</td>
+            <td class="text-end">{{ l.prixHT | tnd }}</td>
+            <td class="text-end fw-semibold">{{ l.totalTTC | tnd }}</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="d-flex flex-column align-items-end gap-1 mb-4">
-      <span class="small text-secondary">Total HT : {{ (factureSelectionnee.total - tvaFacture(factureSelectionnee)) | number:'1.3-3' }} د.ت</span>
-      <span class="small text-secondary">TVA : {{ tvaFacture(factureSelectionnee) | number:'1.3-3' }} د.ت</span>
+      <span class="small text-secondary">Total HT : {{ (factureSelectionnee.total - tvaFacture(factureSelectionnee)) | tnd }}</span>
+      <span class="small text-secondary">TVA : {{ tvaFacture(factureSelectionnee) | tnd }}</span>
       <!-- Timbre fiscal : dû et imprimé uniquement quand la facture est réglée -->
-      <span class="small text-secondary" *ngIf="timbreAffiche(factureSelectionnee) > 0">Timbre fiscal : {{ timbreAffiche(factureSelectionnee) | number:'1.3-3' }} د.ت</span>
+      <span class="small text-secondary" *ngIf="timbreAffiche(factureSelectionnee) > 0">Timbre fiscal : {{ timbreAffiche(factureSelectionnee) | tnd }}</span>
       <span class="fw-bold" style="font-size:18px;color:var(--accent);">
-        Total : {{ totalFactureAffiche(factureSelectionnee) | number:'1.3-3' }} د.ت
+        Total : {{ totalFactureAffiche(factureSelectionnee) | tnd }}
       </span>
     </div>
 
@@ -251,8 +251,8 @@
     <div class="ub-fac-pay" *ngIf="factureSelectionnee.statut === 'emise'">
       <p class="small fw-semibold mb-2">Régler cette facture</p>
       <p class="small text-secondary mb-3" *ngIf="factureSelectionnee.timbreFiscal > 0">
-        <i class="fa-solid fa-circle-info me-1"></i>Le timbre fiscal de {{ factureSelectionnee.timbreFiscal | number:'1.3-3' }} د.ت
-        sera ajouté au règlement (total : {{ (factureSelectionnee.total + factureSelectionnee.timbreFiscal) | number:'1.3-3' }} د.ت).
+        <i class="fa-solid fa-circle-info me-1"></i>Le timbre fiscal de {{ factureSelectionnee.timbreFiscal | tnd }}
+        sera ajouté au règlement (total : {{ (factureSelectionnee.total + factureSelectionnee.timbreFiscal) | tnd }}).
       </p>
       <div class="ub-fac-modes">
         <button type="button" class="ub-fac-mode" [class.active]="modePaiementChoisi === 'points'" (click)="choisirModePaiement('points')">
@@ -274,7 +274,7 @@
       <button class="btn btn-accent mt-2"
               [disabled]="!modePaiementChoisi || paiementEnCours || (modePaiementChoisi && !modePaiementActif(modePaiementChoisi))"
               (click)="payerFacture()">
-        <i class="fa-solid fa-lock me-2"></i>{{ paiementEnCours ? 'Règlement…' : ('Régler ' + ((factureSelectionnee.total + factureSelectionnee.timbreFiscal) | number:'1.3-3') + ' د.ت') }}
+        <i class="fa-solid fa-lock me-2"></i>{{ paiementEnCours ? 'Règlement…' : ('Régler ' + ((factureSelectionnee.total + factureSelectionnee.timbreFiscal) | tnd)) }}
       </button>
     </div>
 

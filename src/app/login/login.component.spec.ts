@@ -1,3 +1,4 @@
+import { moduleDeTest } from '../testing/module-de-test';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginComponent } from './login.component';
@@ -7,9 +8,9 @@ describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [LoginComponent]
-    });
+    // Bibliothèque Google (script externe de index.html), absente des tests.
+    (window as any).google = { accounts: { id: { initialize: () => {}, renderButton: () => {} } } };
+    TestBed.configureTestingModule(moduleDeTest(LoginComponent));
     fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

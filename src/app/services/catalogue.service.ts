@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+import { formaterPrix } from '../shared/prix.util';
 
 export type Domaine = 'documents' | 'fournitures';
 
@@ -465,7 +466,7 @@ export class CatalogueService {
 
   formatPrix(v: number): string {
     if (v === 0) return 'Gratuit';
-    return v.toFixed(3).replace('.', ',') + ' د.ت';
+    return formaterPrix(v);
   }
 
   reference(p: { id: number }): string {

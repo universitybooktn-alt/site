@@ -941,6 +941,25 @@
           <i class="fa-solid fa-circle-exclamation me-2"></i>{{ erreurCommande }}
         </div>
 
+        <!-- Acceptation obligatoire des CGV ; les textes s'ouvrent à côté, la commande est conservée. -->
+        <div class="ck-cgv" [class.ck-cgv--erreur]="erreurCgv && !cgvAcceptees">
+          <label class="ck-cgv-case">
+            <input type="checkbox" formControlName="cgvAcceptees" aria-describedby="ck-cgv-aide">
+            <span>J’ai lu et j’accepte les
+              <a routerLink="/conditions-generales-de-vente" target="_blank" rel="noopener">Conditions générales de vente (CGV)</a>.
+              <span class="ck-required">*</span>
+            </span>
+          </label>
+          <p class="ck-cgv-confidentialite">
+            Le traitement de vos données est décrit dans la
+            <a routerLink="/politique-de-confidentialite" target="_blank" rel="noopener">Politique de confidentialité</a>.
+          </p>
+          <p id="ck-cgv-aide" class="ck-cgv-message" [attr.role]="erreurCgv && !cgvAcceptees ? 'alert' : null" *ngIf="!cgvAcceptees">
+            <i class="fa-solid fa-circle-info me-1"></i>
+            {{ erreurCgv ? 'Vous devez accepter les Conditions générales de vente pour valider votre commande.' : 'Cochez cette case pour pouvoir valider votre commande.' }}
+          </p>
+        </div>
+
         </ng-container><!-- /Étape 2 : Paiement -->
 
       </div><!-- /ck-body -->
@@ -962,7 +981,10 @@
           <i class="fa-solid fa-arrow-left me-2" style="color:var(--accent)"></i>
           Retour
         </button>
+        <!-- Sans CGV acceptées le bouton est désactivé (aria-disabled) ; il reste cliquable pour
+             expliquer pourquoi, et onSubmitOrder() n'envoie rien. -->
         <button type="submit" class="btn btn-accent px-5 py-3 rounded-pill fw-semibold" style="font-size:15px;"
+                [class.ck-btn-inactif]="!cgvAcceptees" [attr.aria-disabled]="!cgvAcceptees"
                 [disabled]="chargementCommande || (moyenPaiement === 'points' && !paiementPointsPossible)">
           <span *ngIf="!chargementCommande">
             <i class="fa-solid"

@@ -1,29 +1,20 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
+import { moduleDeTest } from './testing/module-de-test';
 
 describe('AppComponent', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [RouterTestingModule],
-    declarations: [AppComponent]
-  }));
+  beforeEach(() => TestBed.configureTestingModule(moduleDeTest(AppComponent)));
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(TestBed.createComponent(AppComponent).componentInstance).toBeTruthy();
   });
 
-  it(`should have as title 'frontweb'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('frontweb');
-  });
-
-  it('should render title', () => {
+  it('affiche l’en-tête et le pied de page publics', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('frontweb app is running!');
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('app-header')).not.toBeNull();
+    expect(page.querySelector('app-footer')).not.toBeNull();
+    expect(page.querySelector('router-outlet')).not.toBeNull();
   });
 });

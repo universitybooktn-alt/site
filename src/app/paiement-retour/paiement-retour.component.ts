@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PaymentsService } from '../services/payments.service';
 import { CartService } from '../services/cart.service';
+import { formaterPrix } from '../shared/prix.util';
 
 type EtatRetour = 'verification' | 'succes' | 'echec' | 'attente_prolongee' | 'erreur';
 
@@ -96,7 +97,7 @@ export class PaiementRetourComponent implements OnInit, OnDestroy {
   }
 
   formatPrix(v: number): string {
-    return (v || 0).toFixed(3).replace('.', ',') + ' د.ت';
+    return formaterPrix(v);
   }
 
   allerMesDocuments(): void {

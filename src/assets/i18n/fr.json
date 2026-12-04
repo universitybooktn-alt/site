@@ -86,8 +86,7 @@
       "account": "Mon compte",
       "cart": "Panier",
       "faq": "Aide & FAQ",
-      "support": "Assistance",
-      "legal": "Mentions légales"
+      "support": "Assistance"
     },
     "newsletter": {
       "title": "Restez informé",
@@ -98,10 +97,16 @@
       "title": "Moyens de paiement :",
       "cod": "À la livraison"
     },
+    "legal": {
+      "title": "Informations légales",
+      "mentions": "Mentions légales",
+      "cgv": "Conditions générales de vente (CGV)",
+      "privacy": "Politique de confidentialité"
+    },
     "bottom": {
-      "rights": "© 2026 University Book. Tous droits réservés.",
+      "rights": "© {{annee}} University Book — Tous droits réservés.",
       "privacy": "Confidentialité",
-      "terms": "Conditions d'utilisation",
+      "terms": "Conditions de vente",
       "cookies": "Cookies"
     }
   },
@@ -112,7 +117,6 @@
       "email": "E-mail",
       "phone": "Téléphone",
       "address": "Adresse",
-      "addressValue": "Avenue de l'Université, Tunis 1002, Tunisie",
       "hours": "Horaires d'ouverture",
       "hoursValue": "Lundi – Samedi · 8h00 – 18h00",
       "closedSunday": "Dimanche fermé",
@@ -388,7 +392,7 @@
         },
         "fastDelivery": {
           "title": "Livraison rapide",
-          "description": "Livraison gratuite à partir de 100 DT."
+          "description": "Livraison gratuite à partir de 100.000 TND."
         },
         "support247": {
           "title": "Support 24/7",

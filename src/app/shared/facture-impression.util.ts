@@ -1,3 +1,5 @@
+import { formaterPrix } from './prix.util';
+
 /**
  * Impression d'une facture dans une fenêtre dédiée, au même format que la facture papier de la
  * caisse (voir caisse/pages/clients/clients.component.ts#construireCorpsFacture / styleFacture) :
@@ -76,13 +78,6 @@ function echapper(v: string | number | null | undefined): string {
   return d.innerHTML;
 }
 
-/** "1 234,567 DT" — même rendu que caisse/shared/format.util.ts#formatMontant. */
-function formaterMontant(v: number): string {
-  const n = Number.isFinite(v) ? v : 0;
-  const s = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(n);
-  return s.replace(/ /g, ' ') + ' DT';
-}
-
 function formaterDate(d: string): string {
   if (!d) return '';
   const dt = new Date(d);
@@ -153,9 +148,9 @@ function construireCorps(f: FactureImpressionData, ent: EntrepriseFacture): stri
     <tr>
       <td>${e(p.designation)}</td>
       <td class="tc">${e(p.qty)}</td>
-      <td class="tr">${e(formaterMontant(p.prixHT))}</td>
+      <td class="tr">${e(formaterPrix(p.prixHT))}</td>
       <td class="tc">${e(p.tva)}%</td>
-      <td class="tr">${e(formaterMontant(p.totalTTC))}</td>
+      <td class="tr">${e(formaterPrix(p.totalTTC))}</td>
     </tr>`).join('');
 
   return `
@@ -200,9 +195,9 @@ function construireCorps(f: FactureImpressionData, ent: EntrepriseFacture): stri
         </div>
       </div>
       <div class="fac-amt-box">
-        <div class="fac-amt-row"><span>Montant TTC :</span><span>${e(formaterMontant(f.totalTTC))}</span></div>
-        <div class="fac-amt-row"><span>Timbre :</span><span>${e(formaterMontant(f.timbreFiscal))}</span></div>
-        <div class="fac-amt-row fac-amt-final"><span>Montant Facture :</span><span>${e(formaterMontant(totalAPayer))}</span></div>
+        <div class="fac-amt-row"><span>Montant TTC :</span><span>${e(formaterPrix(f.totalTTC))}</span></div>
+        <div class="fac-amt-row"><span>Timbre :</span><span>${e(formaterPrix(f.timbreFiscal))}</span></div>
+        <div class="fac-amt-row fac-amt-final"><span>Montant Facture :</span><span>${e(formaterPrix(totalAPayer))}</span></div>
       </div>
     </div>
   `;

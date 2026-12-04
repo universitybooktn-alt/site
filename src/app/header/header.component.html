@@ -5,16 +5,16 @@
 
       <!-- Gauche : email + téléphone (icônes seules sous 576px) -->
       <div class="d-flex align-items-center gap-3 ub-top-contact">
-        <a href="mailto:universitybooktn@gmail.com" aria-label="E-mail"
+        <a href="mailto:{{ entreprise.email }}" aria-label="E-mail"
            class="ub-top-link d-flex align-items-center gap-2 text-decoration-none text-dark small">
           <i class="fa-regular fa-envelope" style="color:var(--accent)"></i>
-          <span class="ub-top-txt">universitybooktn@gmail.com</span>
+          <span class="ub-top-txt">{{ entreprise.email }}</span>
         </a>
         <span class="vr ub-top-vr"></span>
-        <a href="tel:+21621717222" aria-label="Téléphone"
+        <a [href]="entreprise.telephoneLien" aria-label="Téléphone"
            class="ub-top-link d-flex align-items-center gap-2 text-decoration-none text-dark small">
           <i class="fa-solid fa-phone" style="color:var(--accent)"></i>
-          <span class="ub-top-txt">+216 21 717 222</span>
+          <span class="ub-top-txt" dir="ltr">{{ entreprise.telephone }}</span>
         </a>
       </div>
 
@@ -343,7 +343,7 @@
             {{ cartCount }}
           </span>
         </span>
-        <span class="fw-semibold small ub-cart-total">{{ cartTotal }} د.ت</span>
+        <span class="fw-semibold small ub-cart-total">{{ cartTotal }}</span>
       </a>
 
       <div class="vr"></div>

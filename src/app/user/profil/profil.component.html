@@ -53,7 +53,7 @@
       <div class="col-6 col-lg-3">
         <div class="ub-stat-card">
           <div class="ub-stat-icon" style="background:#ECFDF5;color:#16A34A;"><i class="fa-solid fa-wallet"></i></div>
-          <div><p class="ub-stat-value">{{ stats.totalAchats | number:'1.3-3' }} DT</p><p class="ub-stat-label">Montant dépensé</p></div>
+          <div><p class="ub-stat-value">{{ stats.totalAchats | tnd }}</p><p class="ub-stat-label">Montant dépensé</p></div>
         </div>
       </div>
       <div class="col-6 col-lg-3">
@@ -195,7 +195,7 @@
               <i class="fa-solid {{ iconeActivite(activite.type) }}"></i>
             </span>
             <div class="ub-timeline-content">
-              <p class="fw-semibold mb-0">{{ activite.description }}</p>
+              <p class="fw-semibold mb-0">{{ activite.description | libelleTnd }}</p>
               <p class="small text-secondary mb-0">{{ activite.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
             </div>
           </div>

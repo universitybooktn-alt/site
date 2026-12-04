@@ -52,13 +52,13 @@
       <div class="col-6 col-lg-4 col-xl-3">
         <div class="ub-stat-card ub-anim-in" style="animation-delay:.14s">
           <span class="ub-stat-icon" style="background:#FDF2F3;color:#8C2433;"><i class="fa-solid fa-sack-dollar"></i></span>
-          <div><p class="ub-stat-value">{{ donnees.stats.revenuTotal | number:'1.3-3' }} DT</p><p class="ub-stat-label">Chiffre d'affaires</p></div>
+          <div><p class="ub-stat-value">{{ donnees.stats.revenuTotal | tnd }}</p><p class="ub-stat-label">Chiffre d'affaires</p></div>
         </div>
       </div>
       <div class="col-6 col-lg-4 col-xl-3">
         <div class="ub-stat-card ub-anim-in" style="animation-delay:.16s">
           <span class="ub-stat-icon" style="background:#FEF2F2;color:#DC2626;"><i class="fa-solid fa-calendar-days"></i></span>
-          <div><p class="ub-stat-value">{{ donnees.stats.revenuMois | number:'1.3-3' }} DT</p><p class="ub-stat-label">Revenu du mois</p></div>
+          <div><p class="ub-stat-value">{{ donnees.stats.revenuMois | tnd }}</p><p class="ub-stat-label">Revenu du mois</p></div>
         </div>
       </div>
       <div class="col-6 col-lg-4 col-xl-3">
@@ -165,7 +165,7 @@
                   <td class="fw-semibold">{{ commande.numero }}</td>
                   <td>{{ commande.user?.nom || '—' }}</td>
                   <td>{{ commande.createdAt | date:'dd/MM/yyyy' }}</td>
-                  <td>{{ commande.total | number:'1.3-3' }} DT</td>
+                  <td>{{ commande.total | tnd }}</td>
                   <td><span class="ub-badge">{{ commande.statut }}</span></td>
                 </tr>
               </tbody>

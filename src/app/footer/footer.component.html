@@ -62,12 +62,21 @@
           <a routerLink="/panier" class="ub-footer-link">{{ 'footer.resources.cart' | translate }}</a>
           <a routerLink="/contact" class="ub-footer-link">{{ 'footer.resources.faq' | translate }}</a>
           <a routerLink="/contact" class="ub-footer-link">{{ 'footer.resources.support' | translate }}</a>
-          <a href="#" class="ub-footer-link">{{ 'footer.resources.legal' | translate }}</a>
         </div>
       </div>
 
+      <!-- Colonne : Informations légales -->
+      <nav class="col-12 col-md-6 col-lg-2" [attr.aria-label]="'footer.legal.title' | translate">
+        <div class="fw-bold text-white mb-3 small" style="letter-spacing:.3px;">{{ 'footer.legal.title' | translate }}</div>
+        <div class="d-flex flex-column gap-3 small">
+          <a routerLink="/mentions-legales" class="ub-footer-link">{{ 'footer.legal.mentions' | translate }}</a>
+          <a routerLink="/conditions-generales-de-vente" class="ub-footer-link">{{ 'footer.legal.cgv' | translate }}</a>
+          <a routerLink="/politique-de-confidentialite" class="ub-footer-link">{{ 'footer.legal.privacy' | translate }}</a>
+        </div>
+      </nav>
+
       <!-- Colonne 4 : Newsletter + Contact -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6 col-lg-3">
         <div class="fw-bold text-white mb-3 small" style="letter-spacing:.3px;">{{ 'footer.newsletter.title' | translate }}</div>
         <p class="small mb-3" style="color:#8A939D;line-height:1.6;">
           {{ 'footer.newsletter.description' | translate }}
@@ -81,17 +90,14 @@
           </button>
         </div>
         <div class="d-flex flex-column gap-2 small">
-          <span style="color:#8A939D;">
-            <i class="fa-regular fa-envelope me-2" style="color:var(--accent)"></i>
-            universitybooktn@gmail.com
-          </span>
-          <span style="color:#8A939D;">
-            <i class="fa-solid fa-phone me-2" style="color:var(--accent)"></i>
-            +216 21 717 222
-          </span>
-          <span style="color:#8A939D;">
-            <i class="fa-solid fa-location-dot me-2" style="color:var(--accent)"></i>
-            Avenue de l'Université, Tunis
+          <a href="mailto:{{ e.email }}" class="ub-footer-contact">
+            <i class="fa-regular fa-envelope me-2" style="color:var(--accent)"></i>{{ e.email }}
+          </a>
+          <a [href]="e.telephoneLien" class="ub-footer-contact">
+            <i class="fa-solid fa-phone me-2" style="color:var(--accent)"></i><span dir="ltr">{{ e.telephone }}</span>
+          </a>
+          <span style="color:#8A939D;" *ngIf="e.adresseSiege">
+            <i class="fa-solid fa-location-dot me-2" style="color:var(--accent)"></i>{{ e.adresseSiege }}
           </span>
         </div>
       </div>
@@ -103,16 +109,17 @@
       <span class="small fw-semibold" style="color:#76808B;">{{ 'footer.payments.title' | translate }}</span>
       <span class="ub-payment-chip"><i class="fa-brands fa-cc-visa"></i></span>
       <span class="ub-payment-chip"><i class="fa-brands fa-cc-mastercard"></i></span>
+      <span class="ub-payment-chip"><i class="fa-solid fa-credit-card"></i> {{ e.prestatairePaiement }}</span>
       <span class="ub-payment-chip"><i class="fa-solid fa-money-bill-wave"></i> {{ 'footer.payments.cod' | translate }}</span>
     </div>
 
     <!-- Bas footer -->
     <div class="ub-footer-bottom d-flex align-items-center justify-content-between flex-wrap gap-3 py-4 mt-3">
-      <span>{{ 'footer.bottom.rights' | translate }}</span>
-      <div class="d-flex gap-4">
-        <a href="#" class="ub-footer-legal">{{ 'footer.bottom.privacy' | translate }}</a>
-        <a href="#" class="ub-footer-legal">{{ 'footer.bottom.terms' | translate }}</a>
-        <a href="#" class="ub-footer-legal">{{ 'footer.bottom.cookies' | translate }}</a>
+      <span>{{ 'footer.bottom.rights' | translate: { annee: annee } }}</span>
+      <div class="d-flex flex-wrap gap-4">
+        <a routerLink="/politique-de-confidentialite" class="ub-footer-legal">{{ 'footer.bottom.privacy' | translate }}</a>
+        <a routerLink="/conditions-generales-de-vente" class="ub-footer-legal">{{ 'footer.bottom.terms' | translate }}</a>
+        <a routerLink="/politique-de-confidentialite" fragment="cookies" class="ub-footer-legal">{{ 'footer.bottom.cookies' | translate }}</a>
       </div>
     </div>
   </div>

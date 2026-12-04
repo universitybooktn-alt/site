@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ENTREPRISE } from '../config/entreprise.config';
 
 @Component({
   selector: 'app-contact',
@@ -6,6 +7,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
+  readonly e = ENTREPRISE;
+
   form = {
     nom: '',
     email: '',

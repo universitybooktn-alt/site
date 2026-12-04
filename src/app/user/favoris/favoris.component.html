@@ -21,7 +21,7 @@
           <div class="p-3">
             <span class="ub-badge mb-2 d-inline-block">{{ favori.categorie }}</span>
             <h3 class="fw-semibold mb-1" style="font-size:15px;">{{ favori.titre }}</h3>
-            <p class="fw-semibold small mb-3" style="color:var(--accent)">{{ favori.prix | number:'1.3-3' }} د.ت</p>
+            <p class="fw-semibold small mb-3" style="color:var(--accent)">{{ favori.prix | tnd }}</p>
             <div class="d-flex gap-2">
               <button class="btn btn-accent btn-sm flex-grow-1" (click)="ajouterAuPanier(favori)">
                 <i class="fa-solid fa-cart-plus me-1"></i>Ajouter
@@ -49,7 +49,7 @@
       </div>
       <h3 class="fw-bold mt-3 mb-2" style="font-size:18px;">{{ favoriDetail.titre }}</h3>
       <span class="ub-badge mb-3 d-inline-block">{{ favoriDetail.categorie }}</span>
-      <p class="fw-bold" style="color:var(--accent);font-size:20px;">{{ favoriDetail.prix | number:'1.3-3' }} د.ت</p>
+      <p class="fw-bold" style="color:var(--accent);font-size:20px;">{{ favoriDetail.prix | tnd }}</p>
       <p class="small text-secondary">Ajouté aux favoris le {{ favoriDetail.createdAt | date:'dd/MM/yyyy' }}</p>
       <button class="btn btn-accent w-100 mt-2" (click)="ajouterAuPanier(favoriDetail)">
         <i class="fa-solid fa-cart-plus me-1"></i>Ajouter au panier

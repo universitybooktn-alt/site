@@ -22,7 +22,7 @@
               <span class="ub-item-icon"><i class="fa-solid" [ngClass]="item.icone"></i></span>
               <span class="fw-semibold">{{ item.titre }}</span>
             </td>
-            <td>{{ item.prix | number:'1.3-3' }} د.ت</td>
+            <td>{{ item.prix | tnd }}</td>
             <td>
               <div class="d-flex align-items-center gap-2">
                 <button class="btn btn-sm btn-outline-dark-ub" (click)="decrementer(item.id)">
@@ -34,7 +34,7 @@
                 </button>
               </div>
             </td>
-            <td class="fw-semibold">{{ (item.prix * item.quantite) | number:'1.3-3' }} د.ت</td>
+            <td class="fw-semibold">{{ (item.prix * item.quantite) | tnd }}</td>
             <td class="text-end">
               <button class="btn btn-sm btn-outline-dark-ub" (click)="supprimer(item.id)" title="Supprimer">
                 <i class="fa-solid fa-trash"></i>
@@ -50,7 +50,7 @@
         <i class="fa-solid fa-trash-can me-1"></i>Vider le panier
       </button>
       <div class="d-flex align-items-center gap-3">
-        <span class="fw-bold" style="font-size:18px;">Total : {{ total | number:'1.3-3' }} د.ت</span>
+        <span class="fw-bold" style="font-size:18px;">Total : {{ total | tnd }}</span>
         <button class="btn btn-accent rounded-pill px-4" (click)="payer()">
           <i class="fa-solid fa-credit-card me-2"></i>Passer au paiement
         </button>

@@ -25,11 +25,11 @@
         <tbody>
           <tr *ngFor="let paiement of paiements; trackBy: trackById">
             <td class="fw-semibold">{{ paiement.reference }}</td>
-            <td>{{ paiement.montant | number:'1.3-3' }} د.ت</td>
+            <td>{{ paiement.montant | tnd }}</td>
             <td>{{ paiement.date | date:'dd/MM/yyyy' }}</td>
             <td>
               <span class="ub-methode-badge">
-                <i class="fa-solid {{ iconeMethode(paiement.modePaiement) }} me-1"></i>{{ paiement.modePaiement }}
+                <i class="fa-solid {{ iconeMethode(paiement.modePaiement) }} me-1"></i>{{ paiement.modePaiement | libelleTnd }}
               </span>
             </td>
             <td>
@@ -75,7 +75,8 @@
         <div class="ub-facture-header">
           <div>
             <div class="font-spectral fw-bold" style="font-size:20px;color:var(--accent);">University Book</div>
-            <p class="small text-secondary mb-0">contact@universitybook.tn</p>
+            <p class="small text-secondary mb-0">{{ entreprise.email }}</p>
+            <p class="small text-secondary mb-0">{{ entreprise.telephone }} · MF {{ entreprise.matriculeFiscal }}</p>
           </div>
           <div class="text-end">
             <p class="fw-semibold mb-0">Facture {{ factureCommande.numero }}</p>
@@ -86,7 +87,7 @@
         <div class="row g-3 my-3">
           <div class="col-6">
             <p class="small text-secondary mb-1">Mode de paiement</p>
-            <p class="fw-semibold mb-0">{{ factureCommande.paiement || '—' }}</p>
+            <p class="fw-semibold mb-0">{{ (factureCommande.paiement || '—') | libelleTnd }}</p>
           </div>
           <div class="col-6">
             <p class="small text-secondary mb-1">Adresse</p>
@@ -106,16 +107,16 @@
           <tbody>
             <tr *ngFor="let item of factureCommande.items">
               <td>{{ item.titre }}</td>
-              <td>{{ item.prix | number:'1.3-3' }} د.ت</td>
+              <td>{{ item.prix | tnd }}</td>
               <td>{{ item.quantite }}</td>
-              <td class="text-end">{{ (item.prix * item.quantite) | number:'1.3-3' }} د.ت</td>
+              <td class="text-end">{{ (item.prix * item.quantite) | tnd }}</td>
             </tr>
           </tbody>
         </table>
 
         <div class="d-flex justify-content-end">
           <span class="fw-bold" style="font-size:18px;color:var(--accent);">
-            Total : {{ factureCommande.total | number:'1.3-3' }} د.ت
+            Total : {{ factureCommande.total | tnd }}
           </span>
         </div>
       </ng-container>

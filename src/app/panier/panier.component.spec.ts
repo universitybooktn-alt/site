@@ -1,3 +1,4 @@
+import { moduleDeTest } from '../testing/module-de-test';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PanierComponent } from './panier.component';
@@ -7,9 +8,7 @@ describe('PanierComponent', () => {
   let fixture: ComponentFixture<PanierComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [PanierComponent]
-    });
+    TestBed.configureTestingModule(moduleDeTest(PanierComponent));
     fixture = TestBed.createComponent(PanierComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

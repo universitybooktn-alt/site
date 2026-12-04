@@ -131,7 +131,7 @@
         <h3 class="ad-section-titre"><i class="fa-solid fa-tag me-2"></i>Prix &amp; promotion</h3>
         <div class="row g-3">
           <div class="col-12 col-md-4">
-            <label class="form-label ub-label">Prix (DT) *</label>
+            <label class="form-label ub-label">Prix (TND) *</label>
             <input type="number" step="0.001" min="0" class="form-control ub-input" [(ngModel)]="produitEnCours.prix" name="prix" required>
           </div>
           <div class="col-12 col-md-4 d-flex align-items-end">
@@ -141,7 +141,7 @@
             </div>
           </div>
           <div class="col-12 col-md-4" *ngIf="enPromotion">
-            <label class="form-label ub-label">Ancien prix (DT)</label>
+            <label class="form-label ub-label">Ancien prix (TND)</label>
             <input type="number" step="0.001" min="0" class="form-control ub-input" [(ngModel)]="produitEnCours.ancienPrix" name="ancienPrix">
           </div>
           <div class="col-12">
@@ -296,7 +296,7 @@
             </span>
             <span class="ad-pack-nom">{{ p.titre }}</span>
             <span class="ad-pack-cat" *ngIf="p.categorie">{{ p.categorie }}</span>
-            <span class="ad-pack-prix">{{ p.prix | number:'1.3-3' }} DT</span>
+            <span class="ad-pack-prix">{{ p.prix | tnd }}</span>
           </button>
           <p class="text-secondary small m-2" *ngIf="packProduitsFiltres.length === 0">Aucun produit ne correspond.</p>
         </div>
@@ -316,7 +316,7 @@
               <span>{{ s.quantite }}</span>
               <button type="button" (click)="changerQtePack(s, 1)"><i class="fa-solid fa-plus"></i></button>
             </div>
-            <span class="ad-pack-recap-prix">{{ (s.produit.prix * s.quantite) | number:'1.3-3' }} DT</span>
+            <span class="ad-pack-recap-prix">{{ (s.produit.prix * s.quantite) | tnd }}</span>
             <button type="button" class="ad-pack-recap-del" (click)="retirerDuPack(s)" title="Retirer"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
@@ -324,16 +324,16 @@
         <div class="row g-3 mt-1">
           <div class="col-12 col-md-4">
             <label class="form-label ub-label">Valeur des composants</label>
-            <input type="text" class="form-control ub-input" [value]="(packTotalComposants | number:'1.3-3') + ' DT'" disabled>
+            <input type="text" class="form-control ub-input" [value]="(packTotalComposants | tnd)" disabled>
           </div>
           <div class="col-12 col-md-4">
-            <label class="form-label ub-label">Prix du pack (DT)</label>
+            <label class="form-label ub-label">Prix du pack (TND)</label>
             <input type="number" step="0.001" min="0" class="form-control ub-input"
                    [(ngModel)]="packPrix" name="packPrix" [placeholder]="packTotalComposants | number:'1.3-3'">
           </div>
           <div class="col-12 col-md-4">
             <label class="form-label ub-label">Économie</label>
-            <input type="text" class="form-control ub-input" [value]="(packEconomie | number:'1.3-3') + ' DT'" disabled>
+            <input type="text" class="form-control ub-input" [value]="(packEconomie | tnd)" disabled>
           </div>
           <div class="col-12 col-md-4">
             <label class="form-label ub-label">Points de fidélité du pack</label>
@@ -388,9 +388,9 @@
             </div>
             <h3 class="fw-semibold mb-1" style="font-size:15px;">{{ produit.titre }}</h3>
             <p class="fw-semibold small mb-1" style="color:var(--accent)">
-              {{ produit.prix | number:'1.3-3' }} DT
+              {{ produit.prix | tnd }}
               <span class="text-secondary text-decoration-line-through ms-1" *ngIf="produit.ancienPrix" style="font-weight:400;">
-                {{ produit.ancienPrix | number:'1.3-3' }} DT
+                {{ produit.ancienPrix | tnd }}
               </span>
             </p>
             <p class="text-secondary small mb-3">Stock : {{ produit.stock }}</p>

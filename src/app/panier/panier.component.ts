@@ -13,6 +13,8 @@ import { MesAchatsService, CarteFidelite } from '../services/mes-achats.service'
 import { GOUVERNORATS_TUNISIE, delegationsPourGouvernorat } from '../shared/tunisie-geo.data';
 import { dateAcces } from '../shared/acces-numerique.util';
 import { COMPTE_BANCAIRE } from '../shared/compte-bancaire';
+import { formaterPrix } from '../shared/prix.util';
+import { CGV_VERSION, FRAIS_LIVRAISON_DOMICILE } from '../config/entreprise.config';
 
 type MoyenPaiement = 'livraison' | 'carte' | 'flouci' | 'virement' | 'avis' | 'points';
 /** Étapes du wizard de commande — la 3ᵉ étape (confirmation) réutilise l'écran existant
@@ -133,6 +135,8 @@ export class PanierComponent implements OnInit, OnDestroy {
       /* ── Options ── */
       typeLivraison: ['domicile', Validators.required],
       moyenPaiement: ['livraison', Validators.required],
+      // Acceptation des CGV : jamais cochée d'avance, sans rapport avec un consentement marketing.
+      cgvAcceptees: [false],
       commentaire:   ['', Validators.maxLength(500)],
       /* ── Déblocage par avis (voir moyenPaiement === 'avis') ── */
       avisTexte:     ['', [Validators.minLength(LONGUEUR_MIN_AVIS), Validators.maxLength(1000)]],
@@ -193,8 +197,7 @@ export class PanierComponent implements OnInit, OnDestroy {
 
   /* ── Panier ────────────────────────────────────────────────── */
 
-  /** Même tarif que le serveur (backend facture.service.js#FRAIS_LIVRAISON_DOMICILE_DT). */
-  readonly FRAIS_LIVRAISON = 9;
+  readonly FRAIS_LIVRAISON = FRAIS_LIVRAISON_DOMICILE;
 
   get sousTotal(): number {
     return this.items.reduce((acc, i) => acc + i.prix * i.quantite, 0);
@@ -257,7 +260,7 @@ export class PanierComponent implements OnInit, OnDestroy {
   }
 
   formatPrix(v: number): string {
-    return v.toFixed(3).replace('.', ',') + ' د.ت';
+    return formaterPrix(v);
   }
 
   reference(item: PanierItem): string {
@@ -320,7 +323,8 @@ export class PanierComponent implements OnInit, OnDestroy {
     const moyenPaiementDefaut: MoyenPaiement = this.commandeContientDocumentPayant
       ? (this.flouciDisponible ? 'flouci' : 'carte')
       : 'livraison';
-    this.checkoutForm.reset({ typeLivraison: 'domicile', moyenPaiement: moyenPaiementDefaut, avisNote: 5 });
+    this.checkoutForm.reset({ typeLivraison: 'domicile', moyenPaiement: moyenPaiementDefaut, avisNote: 5, cgvAcceptees: false });
+    this.erreurCgv = false;
     this.majValidateursAvis(moyenPaiementDefaut);
 
     // Wizard + carte "Gagnez du temps" : repartent toujours de l'étape Livraison à
@@ -819,9 +823,21 @@ export class PanierComponent implements OnInit, OnDestroy {
 
   /* ── Soumission ────────────────────────────────────────────── */
 
+  /** Tentative de validation sans acceptation des CGV. */
+  erreurCgv = false;
+
+  get cgvAcceptees(): boolean {
+    return this.checkoutForm?.get('cgvAcceptees')?.value === true;
+  }
+
   onSubmitOrder(): void {
     this.orderSubmitted = true;
     this.erreurCommande = '';
+    if (!this.cgvAcceptees) {
+      this.erreurCgv = true;
+      setTimeout(() => document.querySelector('.ck-cgv')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 0);
+      return;
+    }
     if (this.checkoutForm.invalid) {
       const el = document.querySelector('.ck-input.is-invalid, select.is-invalid');
       if (el) (el as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -866,6 +882,8 @@ export class PanierComponent implements OnInit, OnDestroy {
           : '';
 
     return {
+      cgvAcceptees: this.cgvAcceptees,
+      cgvVersion: CGV_VERSION,
       items: this.itemsPayload(),
       total: this.total,
       paiement: this.moyenPaiementLabel,

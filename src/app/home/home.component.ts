@@ -8,6 +8,7 @@ import { CompareService } from '../services/compare.service';
 import { CatalogueService, Domaine, Produit, estProduitDocument, estCategorieJeux, estCategorieSoutenance } from '../services/catalogue.service';
 import { CategoriesSiteService } from '../services/categories-site.service';
 import { CategoriesCaisseService } from '../services/categories-caisse.service';
+import { formaterPrix } from '../shared/prix.util';
 
 interface HeroGalleryImage {
   /** Emplacement attendu pour une future photo grand format. */
@@ -425,7 +426,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   formatPrix(v: number): string {
     if (v === 0) return 'Gratuit';
-    return v.toFixed(3).replace('.', ',') + ' د.ت';
+    return formaterPrix(v);
   }
 
   ajouterPanier(p: Produit, categorie: string): void {

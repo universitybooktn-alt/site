@@ -60,7 +60,7 @@
             <td>{{ u.telephone || '—' }}</td>
             <td>{{ u.dateInscription | date:'dd/MM/yyyy' }}</td>
             <td>{{ u.totalCommandes || 0 }}</td>
-            <td>{{ (u.totalAchats || 0) | number:'1.3-3' }} DT</td>
+            <td>{{ (u.totalAchats || 0) | tnd }}</td>
             <td>{{ u.derniereConnexion ? (u.derniereConnexion | date:'dd/MM/yyyy HH:mm') : 'Jamais connecté' }}</td>
             <td>
               <span class="ub-badge ub-badge-supprime" *ngIf="u.supprime">🔴 Supprimé</span>
@@ -129,7 +129,7 @@
           <div class="col-6"><p class="ub-view-label">Dernière connexion</p><p class="ub-view-value">{{ utilisateurDetail.derniereConnexion ? (utilisateurDetail.derniereConnexion | date:'dd/MM/yyyy HH:mm') : 'Jamais connecté' }}</p></div>
           <div class="col-6"><p class="ub-view-label">Statut</p><p class="ub-view-value">{{ utilisateurDetail.supprime ? '🔴 Supprimé' : (utilisateurDetail.actif ? '🟢 Actif' : '🟠 Bloqué') }}</p></div>
           <div class="col-6"><p class="ub-view-label">Nombre de commandes</p><p class="ub-view-value">{{ utilisateurDetail.totalCommandes }}</p></div>
-          <div class="col-6"><p class="ub-view-label">Montant dépensé</p><p class="ub-view-value">{{ utilisateurDetail.totalAchats | number:'1.3-3' }} DT</p></div>
+          <div class="col-6"><p class="ub-view-label">Montant dépensé</p><p class="ub-view-value">{{ utilisateurDetail.totalAchats | tnd }}</p></div>
         </div>
       </div>
     </div>

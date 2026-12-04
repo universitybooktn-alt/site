@@ -32,6 +32,9 @@ import { DocumentsProposesComponent } from './admin/documents-proposes/documents
 import { AvisComponent as AdminAvisComponent } from './admin/avis/avis.component';
 import { ProduitsComponent } from './admin/produits/produits.component';
 import { AdminProfilComponent } from './admin/profil/admin-profil.component';
+import { MentionsLegalesComponent } from './legal/mentions-legales.component';
+import { CgvComponent } from './legal/cgv.component';
+import { ConfidentialiteComponent } from './legal/confidentialite.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -42,6 +45,9 @@ const routes: Routes = [
   { path: 'panier', component: PanierComponent },
   { path: 'panier/paiement-retour', component: PaiementRetourComponent },
   { path: 'contact', component: ContactComponent },
+  { path: 'mentions-legales', component: MentionsLegalesComponent },
+  { path: 'conditions-generales-de-vente', component: CgvComponent },
+  { path: 'politique-de-confidentialite', component: ConfidentialiteComponent },
   { path: 'documents-autorises', component: DocumentsAutorisesComponent },
   { path: 'document-master', component: DocumentMasterComponent },
   {

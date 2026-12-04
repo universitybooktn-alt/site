@@ -3,6 +3,7 @@ import { of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { DocumentsService, DocumentAutorise } from '../services/documents.service';
 import { CartService } from '../services/cart.service';
+import { formaterPrix } from '../shared/prix.util';
 
 @Component({
   selector: 'app-documents-autorises',
@@ -57,7 +58,7 @@ export class DocumentsAutorisesComponent implements OnInit {
 
   formatPrix(v: number): string {
     if (!v) return 'Gratuit';
-    return v.toFixed(3).replace('.', ',') + ' د.ت';
+    return formaterPrix(v);
   }
 
   /** Prix après remise carte fidélité (appliquée par le serveur à la commande). */

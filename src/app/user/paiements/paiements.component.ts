@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PaymentsService, Payment } from '../../services/payments.service';
 import { OrdersService, Order } from '../../services/orders.service';
+import { ENTREPRISE } from '../../config/entreprise.config';
 
 interface StatutInfo { couleur: string; fond: string; }
 
@@ -18,6 +19,7 @@ const STATUTS_INFO: Record<string, StatutInfo> = {
   styleUrls: ['./paiements.component.css']
 })
 export class PaiementsComponent implements OnInit {
+  readonly entreprise = ENTREPRISE;
   paiements: Payment[] = [];
   chargement: boolean = true;
   erreur: string = '';

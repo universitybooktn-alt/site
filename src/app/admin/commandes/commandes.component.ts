@@ -3,6 +3,8 @@ import { forkJoin, Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { AdminOrdersService, AdminOrder } from '../../services/admin-orders.service';
 import { ConfirmDialogService } from '../../services/confirm-dialog.service';
+import { formaterPrix, libelleEnTnd } from '../../shared/prix.util';
+import { ENTREPRISE } from '../../config/entreprise.config';
 
 interface ColonneKanban {
   commandes: AdminOrder[];
@@ -273,8 +275,8 @@ export class CommandesComponent implements OnInit, OnDestroy {
           <tr>
             <td>${e(item.titre)}</td>
             <td style="text-align:center;">${e(item.quantite)}</td>
-            <td style="text-align:right;">${e(item.prix.toFixed(3))} DT</td>
-            <td style="text-align:right;">${e((item.prix * item.quantite).toFixed(3))} DT</td>
+            <td style="text-align:right;">${e(formaterPrix(item.prix))}</td>
+            <td style="text-align:right;">${e(formaterPrix(item.prix * item.quantite))}</td>
           </tr>`
       )
       .join('');
@@ -305,8 +307,9 @@ export class CommandesComponent implements OnInit, OnDestroy {
         <div class="en-tete">
           <div>
             <h1>University Book</h1>
-            <p>contact@universitybook.tn</p>
-            <p>+216 21 717 222</p>
+            <p>${e(ENTREPRISE.email)}</p>
+            <p>${e(ENTREPRISE.telephone)}</p>
+            <p>MF : ${e(ENTREPRISE.matriculeFiscal)}</p>
           </div>
           <div class="facture-titre">
             <h2>Facture</h2>
@@ -329,7 +332,7 @@ export class CommandesComponent implements OnInit, OnDestroy {
 
         <div class="bloc">
           <h3>Mode de paiement</h3>
-          <p>${e(commande.paiement) || '—'}</p>
+          <p>${e(libelleEnTnd(commande.paiement)) || '—'}</p>
         </div>
 
         <table>
@@ -346,7 +349,7 @@ export class CommandesComponent implements OnInit, OnDestroy {
           </tbody>
         </table>
 
-        <div class="total">Total : ${e(commande.total.toFixed(3))} DT</div>
+        <div class="total">Total : ${e(formaterPrix(commande.total))}</div>
 
         <div class="pied">Merci pour votre confiance — University Book</div>
       </body>

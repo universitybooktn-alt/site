@@ -32,6 +32,8 @@ export interface MethodesPaiement {
 }
 
 type PayloadPaiementEnLigne = {
+  cgvAcceptees: boolean;
+  cgvVersion: string;
   items: OrderItem[];
   total: number;
   paiement: string;
@@ -59,6 +61,8 @@ export class PaymentsService {
    * (`window.location.href`, jamais un simple lien interne Angular).
    */
   initierKonnect(payload: {
+    cgvAcceptees: boolean;
+    cgvVersion: string;
     items: OrderItem[];
     total: number;
     paiement: string;

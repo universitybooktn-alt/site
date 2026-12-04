@@ -71,6 +71,9 @@ export class OrdersService {
   }
 
   create(payload: {
+    /** Acceptation des CGV, exigée par le serveur, avec la version affichée. */
+    cgvAcceptees: boolean;
+    cgvVersion: string;
     items: OrderItem[];
     total: number;
     paiement: string;

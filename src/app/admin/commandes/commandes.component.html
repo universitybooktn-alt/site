@@ -49,7 +49,7 @@
         <div class="ub-kanban-carte" *ngFor="let commande of colonnes[s].commandes; trackBy: trackById">
           <div class="d-flex justify-content-between align-items-start mb-2">
             <span class="fw-bold small">{{ commande.numero }}</span>
-            <span class="fw-bold small" style="color:var(--accent);">{{ commande.total | number:'1.3-3' }} DT</span>
+            <span class="fw-bold small" style="color:var(--accent);">{{ commande.total | tnd }}</span>
           </div>
           <p class="mb-1 small text-truncate">
             <i class="fa-solid fa-user me-1 text-secondary"></i>{{ nomClient(commande) }}
@@ -59,7 +59,7 @@
             · {{ nombreArticles(commande) }} article{{ nombreArticles(commande) > 1 ? 's' : '' }}
           </p>
           <p class="mb-2 small text-secondary text-truncate" *ngIf="commande.paiement">
-            <i class="fa-solid fa-wallet me-1"></i>{{ commande.paiement }}
+            <i class="fa-solid fa-wallet me-1"></i>{{ commande.paiement | libelleTnd }}
           </p>
 
           <div class="d-flex flex-wrap gap-1">
@@ -131,7 +131,7 @@
           </div>
           <div class="col-6 col-md-3">
             <p class="small text-secondary mb-1">Paiement</p>
-            <p class="fw-semibold mb-0">{{ commandeSelectionnee.paiement || '—' }}</p>
+            <p class="fw-semibold mb-0">{{ (commandeSelectionnee.paiement || '—') | libelleTnd }}</p>
           </div>
           <div class="col-6 col-md-3">
             <p class="small text-secondary mb-1">Référence</p>
@@ -161,9 +161,9 @@
                   <span class="ub-item-icon"><i class="fa-solid" [ngClass]="item.image || 'fa-file'"></i></span>
                   {{ item.titre }}
                 </td>
-                <td>{{ item.prix | number:'1.3-3' }} DT</td>
+                <td>{{ item.prix | tnd }}</td>
                 <td>{{ item.quantite }}</td>
-                <td class="text-end fw-semibold">{{ (item.prix * item.quantite) | number:'1.3-3' }} DT</td>
+                <td class="text-end fw-semibold">{{ (item.prix * item.quantite) | tnd }}</td>
               </tr>
             </tbody>
           </table>
@@ -172,7 +172,7 @@
         <!-- Total -->
         <div class="d-flex justify-content-end mb-4">
           <span class="fw-bold" style="font-size:18px;color:var(--accent);">
-            Total : {{ commandeSelectionnee.total | number:'1.3-3' }} DT
+            Total : {{ commandeSelectionnee.total | tnd }}
           </span>
         </div>
 

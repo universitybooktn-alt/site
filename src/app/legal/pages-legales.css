@@ -1,0 +1,30 @@
+/* Mise en page commune des trois pages légales. */
+.lg-entete { background: linear-gradient(165deg, #FDF5F5 0%, #fff 100%); border-bottom: 1px solid var(--border); padding: clamp(32px, 6vw, 56px) 0 clamp(24px, 4vw, 36px); }
+.lg-conteneur { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.lg-titre { margin: 0 0 8px; font-size: clamp(26px, 5vw, 38px); font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+.lg-maj { margin: 0; font-size: 13.5px; color: var(--text-mid); }
+.lg-corps { padding-top: clamp(24px, 4vw, 40px); padding-bottom: clamp(48px, 7vw, 80px); font-size: 15.5px; line-height: 1.7; color: #3C444E; overflow-wrap: anywhere; }
+.lg-corps h2 { margin: 36px 0 12px; font-family: 'Spectral', serif; font-size: clamp(19px, 3vw, 22px); font-weight: 600; color: var(--text-dark); scroll-margin-top: 90px; }
+.lg-corps h3 { margin: 22px 0 8px; font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.lg-corps p { margin: 0 0 12px; }
+.lg-corps ul, .lg-corps ol { margin: 0 0 12px; padding-left: 22px; }
+.lg-corps li { margin-bottom: 6px; }
+.lg-corps a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+.lg-sommaire { padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; background: #FAFAFB; font-size: 14px; }
+.lg-sommaire strong { display: block; margin-bottom: 8px; color: var(--text-dark); }
+.lg-sommaire ol { margin: 0; columns: 2; column-gap: 28px; }
+.lg-sommaire a { font-weight: 500; text-decoration: none; }
+.lg-fiche { margin: 0 0 12px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.lg-fiche > div { display: flex; gap: 12px; padding: 10px 16px; }
+.lg-fiche > div:nth-child(odd) { background: #FAFAFB; }
+.lg-fiche dt { flex: 0 0 230px; margin: 0; font-weight: 600; color: var(--text-dark); }
+.lg-fiche dd { flex: 1; min-width: 0; margin: 0; }
+.lg-tableau { width: 100%; margin: 0 0 12px; border-collapse: collapse; font-size: 14.5px; }
+.lg-tableau th, .lg-tableau td { padding: 9px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.lg-tableau th { background: #FAFAFB; color: var(--text-dark); }
+.lg-defilable { overflow-x: auto; }
+@media (max-width: 640px) {
+  .lg-sommaire ol { columns: 1; }
+  .lg-fiche > div { flex-direction: column; gap: 2px; }
+  .lg-fiche dt { flex-basis: auto; }
+}

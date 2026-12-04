@@ -12,6 +12,8 @@ import { DocumentsService } from '../services/documents.service';
 import { LangueService, CodeLangue } from '../services/langue.service';
 import { photoUrl } from '../shared/photo-url.util';
 import { formatCategorieLabel } from '../shared/format-label.util';
+import { formaterPrix } from '../shared/prix.util';
+import { ENTREPRISE } from '../config/entreprise.config';
 
 @Component({
   selector: 'app-header',
@@ -19,6 +21,7 @@ import { formatCategorieLabel } from '../shared/format-label.util';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit, OnDestroy, AfterViewInit {
+  readonly entreprise = ENTREPRISE;
   /** Exposée au template pour l'affichage des catégories/sous-catégories (casse d'origine
    *  imprévisible côté caisse) — voir format-label.util.ts. */
   readonly formatLabel = formatCategorieLabel;
@@ -29,7 +32,7 @@ export class HeaderComponent implements OnInit, OnDestroy, AfterViewInit {
   /** Codes de langue affichés dans le sélecteur (voir template). */
   readonly langues = ['FR', 'EN', 'AR'];
   cartCount: number = 0;
-  cartTotal: string = '0,000';
+  cartTotal: string = formaterPrix(0);
   cartBump: boolean = false;
   scrolled: boolean = false;
   currentUser: AuthUser | null = null;
@@ -159,7 +162,7 @@ export class HeaderComponent implements OnInit, OnDestroy, AfterViewInit {
         this.bumpTimeout = setTimeout(() => this.cartBump = false, 500);
       }
       this.cartCount = nouveauCompte;
-      this.cartTotal = this.cartService.total.toFixed(3).replace('.', ',');
+      this.cartTotal = formaterPrix(this.cartService.total);
     });
     this.favSub = this.favoritesService.items$.subscribe(items => {
       this.favorisCount = items.length;

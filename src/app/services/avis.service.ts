@@ -41,6 +41,8 @@ export class AvisService {
   /** Même payload que OrdersService.create()/PaymentsService.initierKonnect(), plus le texte/la
    *  note de l'avis — réservé à un panier contenant UN SEUL document payant. */
   initierAvis(payload: {
+    cgvAcceptees: boolean;
+    cgvVersion: string;
     items: OrderItem[];
     total: number;
     paiement: string;

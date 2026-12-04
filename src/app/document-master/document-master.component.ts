@@ -4,6 +4,7 @@ import { CartService } from '../services/cart.service';
 import { AuthService } from '../services/auth.service';
 import { CategorieMaster, DocumentsMasterService, FicheMaster } from '../services/documents-master.service';
 import { accesTermine, dateAcces, numeriqueDisponible, prixVersionNumerique } from '../shared/acces-numerique.util';
+import { formaterPrix } from '../shared/prix.util';
 
 export type TriDoc = 'defaut' | 'annee' | 'prixAsc' | 'prixDesc' | 'titre';
 
@@ -372,7 +373,7 @@ export class DocumentMasterComponent implements OnInit, OnDestroy {
   }
 
   formatPrix(v: number): string {
-    return (Number(v) || 0).toFixed(3).replace('.', ',') + ' د.ت';
+    return formaterPrix(v);
   }
 
   trackById(_i: number, x: { id: string }): string { return x.id; }

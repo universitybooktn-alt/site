@@ -79,12 +79,14 @@
   transition: color .18s ease;
 }
 .ub-footer-legal:hover { color: #fff; }
+.ub-footer-contact { color: #8A939D; text-decoration: none; overflow-wrap: anywhere; }
+.ub-footer-contact:hover { color: #fff; }
 
 .ub-footer-tagline { font-size: 12px; }
 
 /* ── Mobile : cibles tactiles confortables (≥ 44px) sans toucher au desktop ── */
 @media (max-width: 1079.98px) {
-  .ub-footer-link, .ub-footer-legal {
+  .ub-footer-link, .ub-footer-legal, .ub-footer-contact {
     min-height: 44px; min-width: 44px; display: inline-flex; align-items: center;
   }
   .ub-footer-social { width: 44px; height: 44px; }
