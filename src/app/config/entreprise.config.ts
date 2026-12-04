@@ -11,16 +11,17 @@ export const ENTREPRISE = {
   nomCommercial: 'University Book',
   /** Dénomination légale exacte (patente, extrait RNE). */
   denominationLegale: null as string | null,
-  /** À confirmer sur les documents officiels, puis passer `formeJuridiqueConfirmee` à `true`. */
+  /** Confirmée par le propriétaire. */
   formeJuridique: 'SARL' as string | null,
-  formeJuridiqueConfirmee: false,
-  adresseSiege: null as string | null,
+  formeJuridiqueConfirmee: true,
+  adresseSiege: 'طريق سيدي منصور كلم 10 صفاقس المدينة صفاقس 3061' as string | null,
   /** Adresse du retrait en magasin et des retours. */
-  adresseRetrait: null as string | null,
+  adresseRetrait: 'طريق سيدي منصور كلم 10 صفاقس المدينة صفاقس 3061' as string | null,
   matriculeFiscal: '1488077K',
   /** Identifiant au Registre National des Entreprises, s'il diffère du matricule fiscal. */
-  numeroRne: null as string | null,
+  numeroRne: '1488077K' as string | null,
   responsablePublication: 'Kamel Ben Chida',
+  responsableTraitement: 'Kamel Ben Chida',
   email: 'universitybooktn@gmail.com',
   telephone: '+216 25 772 278',
   telephoneLien: 'tel:+21625772278',
@@ -29,16 +30,8 @@ export const ENTREPRISE = {
   prestatairePaiement: 'Flouci',
   siteWeb: 'https://www.university-book.tn',
   hebergeur: { nom: 'Vercel Inc.', site: 'https://vercel.com', regionServeur: 'région « iad1 » (Washington, États-Unis)' },
-  baseDeDonnees: {
-    fournisseur: 'MongoDB Atlas',
-    region: 'AWS « us-east-1 » (États-Unis)',
-    /** Déduite de la configuration locale : à vérifier dans le tableau de bord Atlas. */
-    regionConfirmee: false
-  },
-  transporteur: 'Best Delivery',
-  /** Référence de la déclaration (et de l'autorisation de transfert à l'étranger) auprès de
-   *  l'INPDP — loi organique n° 2004-63, articles 7 et 52. */
-  referenceInpdp: null as string | null
+  baseDeDonnees: { fournisseur: 'MongoDB Atlas' },
+  transporteur: 'Best Delivery'
 };
 
 /** Forfait de livraison à domicile (TND). Même valeur que le serveur

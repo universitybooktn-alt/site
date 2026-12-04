@@ -9,6 +9,7 @@ import { ContactService } from '../services/contact.service';
 })
 export class ContactComponent {
   readonly e = ENTREPRISE;
+  readonly lienCarte = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ENTREPRISE.adresseSiege || '')}`;
 
   form = {
     nom: '',

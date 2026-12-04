@@ -23,8 +23,10 @@ describe('Pages légales', () => {
     expect(texte).toContain('1488077K');
     expect(texte).toContain(ENTREPRISE.email);
     expect(texte).toContain(ENTREPRISE.telephone);
-    // Forme juridique annoncée mais pas encore confirmée par les documents officiels.
-    expect(texte).toContain('SARL [À CONFIRMER : sur les documents officiels]');
+    expect(texte).toContain('Forme juridiqueSARL');
+    expect(texte).not.toContain('À CONFIRMER');
+    expect(texte).toContain(`Adresse de retrait et de retour${ENTREPRISE.adresseRetrait}`);
+    expect(texte).toContain('Registre National des Entreprises1488077K');
     expect(texte).toContain('[À COMPLÉTER : dénomination légale exacte]');
     expect(texte).toContain('Kamel Ben Chida');
     expect(TestBed.inject(Title).getTitle()).toBe('Mentions légales — University Book');
@@ -54,6 +56,8 @@ describe('Pages légales', () => {
     const texte = (fixture.nativeElement as HTMLElement).textContent!;
     expect(texte).toContain(ENTREPRISE.email);
     expect(texte).toContain('Dernière mise à jour');
+    expect(texte).toContain(`ResponsableKamel Ben Chida (University Book)Adresse${ENTREPRISE.adresseSiege}`);
+    expect(texte).not.toContain('Déclaration à l’INPDP');
     for (const duree of ['3 ans après la dernière activité', '1 an après leur clôture', '6 mois']) expect(texte).toContain(duree);
   });
 

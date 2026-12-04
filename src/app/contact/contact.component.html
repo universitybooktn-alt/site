@@ -54,7 +54,7 @@
           <div>
             <div class="info-label mb-1">{{ 'contact.info.address' | translate }}</div>
             <div style="font-size:16px; font-weight:600; color:#1B2430;">
-              {{ e.adresseSiege }}
+              <bdi>{{ e.adresseSiege }}</bdi>
             </div>
           </div>
         </div>
@@ -221,9 +221,9 @@
           University Book
         </div>
         <div class="small mb-3" style="color:#6B7480; line-height:1.5;">
-          {{ e.adresseSiege }}
+          <bdi>{{ e.adresseSiege }}</bdi>
         </div>
-        <a href="#" class="d-inline-flex align-items-center gap-2 fw-semibold"
+        <a [href]="lienCarte" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-2 fw-semibold"
            style="font-size:13.5px; color:#8C2433; text-decoration:none;">
           {{ 'contact.map.viewOnMaps' | translate }}
           <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;"></i>

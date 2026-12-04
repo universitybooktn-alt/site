@@ -12,11 +12,10 @@
 
   <h2>1. Responsable du traitement</h2>
   <dl class="lg-fiche">
-    <div><dt>Responsable</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale> ({{ e.nomCommercial }}), représenté pour la publication par {{ e.responsablePublication }}</dd></div>
+    <div><dt>Responsable</dt><dd>{{ e.responsableTraitement }} ({{ e.nomCommercial }})</dd></div>
     <div><dt>Adresse</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>
     <div><dt>Contact</dt><dd><a href="mailto:{{ e.email }}">{{ e.email }}</a> — {{ e.telephone }}</dd></div>
-    <div><dt>Déclaration à l’INPDP</dt><dd><app-info-legale [valeur]="e.referenceInpdp" libelle="référence de la déclaration et de l’autorisation de transfert"></app-info-legale></dd></div>
   </dl>
 
   <h2>2. Données collectées</h2>
@@ -56,7 +55,7 @@
       <tr><td>{{ e.prestatairePaiement }}</td><td>Paiement en ligne. Le site lui transmet le montant et le numéro de commande ; vous lui fournissez directement vos informations de paiement, qu’il traite selon sa propre politique.</td></tr>
       <tr><td>{{ e.transporteur }}</td><td>Livraison : nom, téléphone(s), adresse, gouvernorat, désignation des articles, montant à encaisser.</td></tr>
       <tr><td>{{ e.hebergeur.nom }}</td><td>Hébergement : site diffusé par un réseau mondial ; fonctions serveur dans la {{ e.hebergeur.regionServeur }}.</td></tr>
-      <tr><td>{{ e.baseDeDonnees.fournisseur }}</td><td>Base de données, région <app-info-legale [valeur]="e.baseDeDonnees.region" [aConfirmer]="e.baseDeDonnees.regionConfirmee ? '' : 'dans le tableau de bord du fournisseur'"></app-info-legale></td></tr>
+      <tr><td>{{ e.baseDeDonnees.fournisseur }}</td><td>Base de données.</td></tr>
       <tr><td>Resend</td><td>Envoi des e-mails (confirmations, factures, codes).</td></tr>
       <tr><td>WinSMS</td><td>Envoi de codes de vérification par SMS : numéro de téléphone.</td></tr>
       <tr><td>Cloudflare (R2), Dropbox</td><td>Stockage d’images et de fichiers de documents.</td></tr>
@@ -65,7 +64,7 @@
   </div>
   <p>Les données peuvent aussi être communiquées aux autorités habilitées lorsque la loi l’exige.</p>
   <h3>Transferts hors de Tunisie</h3>
-  <p>Des données sont traitées hors de Tunisie, notamment aux États-Unis par l’hébergement et la base de données, et par les prestataires d’e-mails, de stockage et de connexion cités ci-dessus. La loi organique n° 2004-63 soumet le traitement à une déclaration auprès de l’Instance nationale de protection des données à caractère personnel (article 7) et les transferts vers l’étranger à son autorisation (articles 50 à 52). <app-info-legale [valeur]="e.referenceInpdp" libelle="références de la déclaration et de l’autorisation de l’INPDP"></app-info-legale></p>
+  <p>Des données sont traitées hors de Tunisie, notamment aux États-Unis par l’hébergement et la base de données, et par les prestataires d’e-mails, de stockage et de connexion cités ci-dessus. Ces traitements et transferts sont encadrés par la loi organique n° 2004-63.</p>
 
   <h2>6. Sécurité</h2>
   <ul>
