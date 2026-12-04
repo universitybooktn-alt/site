@@ -85,7 +85,7 @@
   </div>
   <p>À l’expiration de ces durées, les données sont supprimées ou anonymisées de manière sécurisée, sauf obligation légale ou litige. L’anonymisation d’un compte conserve, sur les commandes, les informations nécessaires aux pièces comptables.</p>
   <p *ngIf="politique.suppressionAutomatiqueActive">Un traitement automatique quotidien applique ces durées aux comptes inactifs, aux demandes d’assistance clôturées et aux journaux. Les paniers abandonnés sont effacés par votre navigateur. Les reçus de virement reçus par e-mail sont supprimés manuellement.</p>
-  <p *ngIf="!politique.suppressionAutomatiqueActive">Les paniers abandonnés sont effacés par votre navigateur. La suppression automatique des comptes inactifs, des demandes d’assistance et des journaux est prête mais sera activée après validation juridique ; les reçus de virement reçus par e-mail sont supprimés manuellement. <app-info-legale aValider="activation de la suppression automatique et durée légale de conservation des justificatifs"></app-info-legale></p>
+  <p *ngIf="!politique.suppressionAutomatiqueActive">Les paniers abandonnés sont effacés par votre navigateur. La suppression automatique des comptes inactifs, des demandes d’assistance et des journaux est prête mais sera activée après validation juridique ; les reçus de virement reçus par e-mail sont supprimés manuellement.</p>
   <p>Durées techniques appliquées automatiquement :</p>
   <ul>
     <li>codes de vérification : de 5 à 10 minutes de validité ;</li>

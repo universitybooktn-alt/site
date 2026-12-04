@@ -10,7 +10,7 @@
   <dl class="lg-fiche">
     <div><dt>Nom du site</dt><dd>{{ e.nomSite }}</dd></div>
     <div><dt>Nom commercial</dt><dd>{{ e.nomCommercial }}</dd></div>
-    <div><dt>Dénomination légale</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale></dd></div>
+    <div *ngIf="e.denominationLegale"><dt>Dénomination légale</dt><dd><bdi>{{ e.denominationLegale }}</bdi></dd></div>
     <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique" [aConfirmer]="e.formeJuridiqueConfirmee ? '' : 'sur les documents officiels'"></app-info-legale></dd></div>
     <div><dt>Siège social</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Adresse de retrait et de retour</dt><dd><app-info-legale [valeur]="e.adresseRetrait" libelle="adresse de retrait en magasin et de retour"></app-info-legale></dd></div>

@@ -22,7 +22,7 @@
   <h2 id="cgv-2">2. Identification du vendeur</h2>
   <dl class="lg-fiche">
     <div><dt>Nom commercial</dt><dd>{{ e.nomCommercial }}</dd></div>
-    <div><dt>Dénomination légale</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale></dd></div>
+    <div *ngIf="e.denominationLegale"><dt>Dénomination légale</dt><dd><bdi>{{ e.denominationLegale }}</bdi></dd></div>
     <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique" [aConfirmer]="e.formeJuridiqueConfirmee ? '' : 'sur les documents officiels'"></app-info-legale></dd></div>
     <div><dt>Siège social</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>

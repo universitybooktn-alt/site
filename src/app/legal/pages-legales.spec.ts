@@ -27,7 +27,8 @@ describe('Pages légales', () => {
     expect(texte).not.toContain('À CONFIRMER');
     expect(texte).toContain(`Adresse de retrait et de retour${ENTREPRISE.adresseRetrait}`);
     expect(texte).toContain('Registre National des Entreprises1488077K');
-    expect(texte).toContain('[À COMPLÉTER : dénomination légale exacte]');
+    expect(texte).not.toContain('Dénomination légale');
+    expect(texte).not.toContain('[À ');
     expect(texte).toContain('Kamel Ben Chida');
     expect(TestBed.inject(Title).getTitle()).toBe('Mentions légales — University Book');
   });
@@ -38,6 +39,7 @@ describe('Pages légales', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelectorAll('h2[id^="cgv-"]').length).toBe(18);
     expect(page.textContent).toContain('9.000 TND');
+    expect(page.textContent).not.toContain('[À ');
     expect(page.textContent).toContain('2 à 5 jours ouvrables');
     // Le délai proposé de remboursement ne doit jamais effacer le plafond légal.
     expect(page.textContent).toContain('7 jours ouvrables après la validation de l’annulation ou du retour');
@@ -56,6 +58,7 @@ describe('Pages légales', () => {
     const texte = (fixture.nativeElement as HTMLElement).textContent!;
     expect(texte).toContain(ENTREPRISE.email);
     expect(texte).toContain('Dernière mise à jour');
+    expect(texte).not.toContain('[À ');
     expect(texte).toContain(`ResponsableKamel Ben Chida (University Book)Adresse${ENTREPRISE.adresseSiege}`);
     expect(texte).not.toContain('Déclaration à l’INPDP');
     for (const duree of ['3 ans après la dernière activité', '1 an après leur clôture', '6 mois']) expect(texte).toContain(duree);
