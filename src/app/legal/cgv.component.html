@@ -23,7 +23,7 @@
   <dl class="lg-fiche">
     <div><dt>Nom commercial</dt><dd>{{ e.nomCommercial }}</dd></div>
     <div><dt>Dénomination légale</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale></dd></div>
-    <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique"></app-info-legale></dd></div>
+    <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique" [aConfirmer]="e.formeJuridiqueConfirmee ? '' : 'sur les documents officiels'"></app-info-legale></dd></div>
     <div><dt>Siège social</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>
     <div><dt>Responsable de la publication</dt><dd>{{ e.responsablePublication }}</dd></div>
@@ -42,8 +42,8 @@
   <p>La disponibilité est indiquée sur le site. Si un article commandé s’avère indisponible, le vendeur en informe le client au plus tard 24 heures avant la date de livraison prévue et lui rembourse l’intégralité des sommes payées (article 35 de la loi n° 2000-83).</p>
 
   <h2 id="cgv-4">4. Prix et devise</h2>
-  <p>Les prix sont affichés en dinars tunisiens ({{ e.devise }}), avec trois décimales, toutes taxes comprises selon le régime fiscal applicable. <app-info-legale aValider="durée de validité des offres et promotions"></app-info-legale></p>
-  <p>Les frais de livraison sont affichés séparément avant la validation du paiement. Le prix applicable est celui affiché au moment de la validation de la commande ; il est recalculé et contrôlé par le serveur. Une remise liée à la carte de fidélité s’applique, le cas échéant, aux clients connectés qui en bénéficient.</p>
+  <p>Les prix sont affichés en dinars tunisiens ({{ e.devise }}), avec trois décimales, toutes taxes comprises selon le régime fiscal applicable. Ils sont valables tant qu’ils sont affichés sur le site, sous réserve de disponibilité. Les promotions sont valables pendant la période annoncée et dans la limite des stocks disponibles.</p>
+  <p>Le prix applicable est celui confirmé lors de la validation de la commande ; il est recalculé et contrôlé par le serveur. Une modification de tarif ne s’applique pas aux commandes déjà confirmées. Les frais de livraison sont affichés avant la validation définitive de la commande. Une remise liée à la carte de fidélité s’applique, le cas échéant, aux clients connectés qui en bénéficient.</p>
 
   <h2 id="cgv-5">5. Processus de commande</h2>
   <ol>
@@ -53,6 +53,7 @@
     <li>Il accepte les présentes conditions puis confirme.</li>
     <li>La commande reçoit un numéro. Une confirmation s’affiche et, lorsqu’une adresse e-mail est fournie, la facture est envoyée par e-mail — après vérification du paiement dans le cas d’un virement.</li>
   </ol>
+  <p>La création autonome d’un compte est réservée aux personnes âgées d’au moins {{ politique.ageMinimal }} ans. Les mineurs achètent par l’intermédiaire de leur représentant légal.</p>
   <p>La commande peut être passée sans compte, sauf lorsqu’elle comporte une version numérique. Le client peut demander, dans les 10 jours suivant la conclusion du contrat, un document écrit ou électronique reprenant l’ensemble des données de la vente (article 29).</p>
 
   <h2 id="cgv-6">6. Modalités de paiement</h2>
@@ -75,14 +76,19 @@
     <table class="lg-tableau">
       <tr><th>Mode</th><th>Frais</th></tr>
       <tr><td>Livraison à domicile en Tunisie (transporteur : {{ e.transporteur }})</td><td>{{ fraisLivraison | tnd }}</td></tr>
-      <tr><td>Retrait en magasin — <app-info-legale [valeur]="e.adresseSiege" libelle="adresse du magasin de retrait"></app-info-legale></td><td>Gratuit</td></tr>
+      <tr><td>Retrait en magasin — <app-info-legale [valeur]="e.adresseRetrait" libelle="adresse du magasin de retrait"></app-info-legale></td><td>Gratuit</td></tr>
       <tr><td>Documents numériques (mise à disposition dans le compte)</td><td>Aucun</td></tr>
     </table>
   </div>
   <p>Le client veille à l’exactitude de l’adresse et du numéro de téléphone communiqués.</p>
 
   <h2 id="cgv-9">9. Délais de livraison</h2>
-  <p>Le délai indicatif de livraison à domicile est de <strong>{{ delaiLivraison }}</strong>. <app-info-legale aValider="point de départ du délai (confirmation de la commande ou réception du paiement)"></app-info-legale></p>
+  <p>Le délai indicatif de livraison à domicile est de <strong>{{ delaiLivraison }}</strong>. Il commence :</p>
+  <ul>
+    <li>pour un paiement en ligne ou par virement, après confirmation du paiement et de la commande ;</li>
+    <li>pour un paiement à la livraison, après confirmation de la commande.</li>
+  </ul>
+  <p>Le client est informé en cas de retard exceptionnel.</p>
   <p>Un document numérique est accessible dans « Mes documents » après confirmation du paiement.</p>
   <p>En cas de non-respect du délai de livraison, le client peut restituer le produit dans les 10 jours ouvrables suivant la livraison et être remboursé dans les conditions de l’article 31 de la loi n° 2000-83. Sauf force majeure, si le vendeur manque à ses engagements, le contrat est résilié et le client récupère les sommes payées, sans préjudice de dommages et intérêts (article 35).</p>
 
@@ -92,7 +98,7 @@
     <li>Un client connecté annule lui-même depuis « Mes commandes » tant que la commande est au statut « En attente ».</li>
     <li>Sinon (commande déjà confirmée mais non expédiée, ou passée sans compte), il écrit à <a href="mailto:{{ e.email }}">{{ e.email }}</a> ou appelle le {{ e.telephone }} avec son numéro de commande.</li>
   </ul>
-  <p>Toute somme déjà payée pour une commande annulée, y compris en points de fidélité, est restituée dans le respect des délais légaux. <app-info-legale aValider="délai de remboursement après annulation"></app-info-legale></p>
+  <p>Les points de fidélité utilisés pour une commande annulée sont recrédités sur la carte du client. Les autres sommes payées sont remboursées dans les conditions de la section 13.</p>
 
   <h2 id="cgv-11">11. Rétractation et retours</h2>
   <p>Conformément à l’article 30 de la loi n° 2000-83, le client consommateur peut se rétracter dans un délai de <strong>10 jours ouvrables</strong> à compter :</p>
@@ -100,29 +106,31 @@
     <li>de la date de réception, pour les marchandises ;</li>
     <li>de la date de conclusion du contrat, pour les services.</li>
   </ul>
-  <p>Le délai de retour des marchandises est ainsi de {{ politique.delaiRetourJoursOuvrables }} jours ouvrables après leur réception.</p>
-  <p>Il notifie sa décision par écrit à <a href="mailto:{{ e.email }}">{{ e.email }}</a>, avec son numéro de commande, ou par téléphone au {{ e.telephone }} (un écrit facilite la preuve de la date). Les frais de retour des marchandises sont à sa charge. Adresse de retour : <app-info-legale [valeur]="e.adresseSiege" libelle="adresse de retour des produits"></app-info-legale></p>
-  <p>Sauf vice apparent ou caché, la rétractation n’est pas possible dans les cas prévus à l’article 32 de la même loi :</p>
-  <ul>
-    <li>service dont le client a demandé la fourniture avant l’expiration du délai et qui lui a été fourni ;</li>
-    <li>produits confectionnés selon des caractéristiques personnalisées, ou qui ne peuvent être réexpédiés ou sont susceptibles de se détériorer ou de se périmer ;</li>
-    <li>enregistrements audio ou vidéo ou logiciels informatiques livrés ou téléchargés, une fois descellés par le consommateur ;</li>
-    <li>journaux et magazines.</li>
-  </ul>
-  <p><app-info-legale aValider="avec un juriste, l’application de ces exceptions aux documents numériques consultés en ligne et aux photocopies réalisées à la demande"></app-info-legale></p>
+  <p>La demande de retour est adressée dans ce délai, par écrit à <a href="mailto:{{ e.email }}">{{ e.email }}</a> avec le numéro de commande, ou par téléphone au {{ e.telephone }} (un écrit facilite la preuve de la date). Le produit est retourné dans un état compatible avec les conditions légales de retour. Les frais de retour sont à la charge du client lorsque la loi le prévoit, sauf produit défectueux, endommagé ou non conforme (section 14).</p>
+  <p>Adresse de retour : <app-info-legale [valeur]="e.adresseRetrait" libelle="adresse de retour des produits"></app-info-legale></p>
+  <p>Les exceptions au droit de rétractation prévues à l’article 32 de la même loi ne sont opposées au client que si leurs conditions sont réunies pour le produit concerné, compte tenu de sa nature et des conditions de sa fourniture. University Book n’exclut pas de manière générale le retour ou le remboursement des documents numériques, des fichiers PDF ou des photocopies. Les vices apparents ou cachés restent couverts dans tous les cas.</p>
 
   <h2 id="cgv-12">12. Échanges</h2>
-  <p>Les échanges sont possibles selon la disponibilité des produits. La demande est adressée au service client avec le numéro de commande. L’échange ne remplace pas les droits de rétractation (section 11) et de restitution d’un produit non conforme (section 14).</p>
-  <p><app-info-legale aValider="délai de demande et prise en charge des frais pour un échange de convenance"></app-info-legale></p>
+  <p>Un échange de convenance peut être demandé dans les {{ politique.delaiEchangeJoursOuvrables }} jours ouvrables suivant la réception, sous réserve des dispositions légales applicables et de la disponibilité du produit demandé. Les frais de retour et de nouvelle livraison sont alors à la charge du client, lorsque la législation le permet. Aucun frais interdit par la loi n’est mis à sa charge.</p>
+  <p>L’échange ne remplace pas les droits de rétractation (section 11) et de restitution d’un produit non conforme (section 14).</p>
 
   <h2 id="cgv-13">13. Conditions et modalités de remboursement</h2>
+  <p>Le remboursement est initié au plus tard <strong>{{ politique.delaiRemboursementJoursOuvrables }} jours ouvrables après la validation de l’annulation ou du retour</strong>, sous réserve des délais légaux, qui priment lorsqu’ils sont plus courts :</p>
   <ul>
-    <li><strong>Après un retour</strong> : le remboursement intervient au plus tard {{ politique.delaiRemboursementJoursOuvrables }} jours ouvrables après la validation du retour, et en tout état de cause dans les {{ politique.delaiLegalRemboursementJoursOuvrables }} jours ouvrables à compter de la date de retour des marchandises — le délai le plus court s’applique.</li>
-    <li><strong>Rétractation d’un service</strong> : remboursement dans les 10 jours ouvrables à compter de la renonciation (article 30).</li>
-    <li><strong>Produit non conforme ou délai de livraison non respecté</strong> : remboursement de la somme payée et des dépenses y afférentes, au plus tard 10 jours ouvrables après la restitution du produit (article 31).</li>
-    <li><strong>Produit indisponible</strong> : remboursement intégral (article 35).</li>
+    <li>après un retour ou une renonciation, le montant est remboursé dans les {{ politique.delaiLegalRemboursementJoursOuvrables }} jours ouvrables à compter de la date de retour des marchandises ou de la renonciation au service (article 30) ;</li>
+    <li>pour un produit non conforme ou un délai de livraison non respecté, la somme payée et les dépenses y afférentes sont remboursées dans les {{ politique.delaiLegalRemboursementJoursOuvrables }} jours ouvrables à compter de la restitution (article 31) ;</li>
+    <li>pour un produit indisponible, le remboursement est intégral (article 35).</li>
   </ul>
-  <p><app-info-legale aValider="moyen de remboursement selon le mode de paiement (Flouci, virement, espèces, points de fidélité)"></app-info-legale></p>
+  <div class="lg-defilable">
+    <table class="lg-tableau">
+      <tr><th>Paiement initial</th><th>Remboursement</th></tr>
+      <tr><td>{{ e.prestatairePaiement }}</td><td>Sur le moyen de paiement initial lorsque cette fonctionnalité est disponible ; à défaut, par un moyen sécurisé convenu avec le client</td></tr>
+      <tr><td>Virement ou versement bancaire</td><td>Par virement bancaire</td></tr>
+      <tr><td>Paiement à la livraison</td><td>Par un moyen sécurisé convenu avec le client</td></tr>
+      <tr><td>Points de fidélité</td><td>Points recrédités sur la carte</td></tr>
+    </table>
+  </div>
+  <p>Aucun avoir n’est imposé au client qui a droit à un remboursement.</p>
 
   <h2 id="cgv-14">14. Produits endommagés ou non conformes</h2>
   <p>Les produits endommagés ou non conformes peuvent être retournés ou remplacés (selon disponibilité) <strong>aux frais du vendeur</strong>. Le client peut restituer en l’état un produit non conforme à sa commande dans les 10 jours ouvrables suivant la livraison et en obtenir le remboursement, sans préjudice de la réparation du dommage subi (article 31). Les garanties légales contre les vices apparents ou cachés demeurent applicables.</p>
@@ -130,13 +138,15 @@
 
   <h2 id="cgv-15">15. Responsabilité des parties</h2>
   <p>Le vendeur est responsable de la bonne exécution de la commande. Il lui appartient de prouver l’information préalable, la confirmation des informations, le respect des délais et le consentement du client (article 36). Il n’est pas responsable d’une inexécution due à un cas de force majeure.</p>
+  <p>Les ouvrages et documents commercialisés sont protégés par les droits d’auteur et de reproduction ; leur vente ne transfère aucun de ces droits au client. Tout titulaire peut signaler un contenu à <a href="mailto:{{ e.email }}">{{ e.email }}</a>.</p>
   <p>Le client fournit des informations exactes, protège les identifiants de son compte et réserve les documents numériques achetés à son usage personnel : leur copie, leur diffusion ou le partage de son accès sont interdits sauf autorisation du titulaire des droits.</p>
 
   <h2 id="cgv-16">16. Service client et réclamations</h2>
-  <p>E-mail : <a href="mailto:{{ e.email }}">{{ e.email }}</a> — Téléphone : <a [href]="e.telephoneLien">{{ e.telephone }}</a>, du lundi au samedi de 8 h à 18 h. Les clients connectés peuvent aussi suivre leurs commandes depuis leur espace. <app-info-legale aValider="délai de réponse aux réclamations"></app-info-legale></p>
+  <p>E-mail : <a href="mailto:{{ e.email }}">{{ e.email }}</a> — Téléphone : <a [href]="e.telephoneLien">{{ e.telephone }}</a>, du lundi au samedi de 8 h à 18 h, ou par le <a routerLink="/contact">formulaire de contact</a>. Les clients connectés peuvent aussi suivre leurs commandes depuis leur espace.</p>
+  <p>Une première réponse est apportée sous {{ politique.delaiPremiereReponseJoursOuvrables }} jours ouvrables. L’objectif de traitement est de {{ politique.objectifTraitementJoursOuvrables }} jours ouvrables, selon la complexité de la réclamation.</p>
 
   <h2 id="cgv-17">17. Résolution amiable des litiges</h2>
-  <p>Une résolution amiable est privilégiée avant tout recours judiciaire : en cas de difficulté, le client est invité à contacter d’abord le service client. Cette démarche ne le prive d’aucun recours auprès des autorités compétentes en matière de protection du consommateur ni devant les tribunaux.</p>
+  <p>Une résolution amiable est privilégiée avant tout recours judiciaire : en cas de difficulté, le client est invité à contacter d’abord le service client. Cette démarche ne le prive d’aucun recours auprès des autorités compétentes en matière de protection du consommateur ni devant les tribunaux. En l’absence d’accord, le litige relève des juridictions compétentes conformément au droit tunisien.</p>
 
   <h2 id="cgv-18">18. Droit applicable et juridictions compétentes</h2>
   <p>Les présentes conditions sont régies par le droit tunisien, notamment la loi n° 2000-83 du 9 août 2000 relative aux échanges et au commerce électroniques et la loi n° 92-117 du 7 décembre 1992 relative à la protection du consommateur. Les litiges relèvent des juridictions tunisiennes compétentes selon les règles de la législation applicable. Aucune clause des présentes ne peut priver le consommateur d’un droit que la loi lui reconnaît.</p>

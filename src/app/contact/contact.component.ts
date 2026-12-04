@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ENTREPRISE } from '../config/entreprise.config';
+import { ContactService } from '../services/contact.service';
 
 @Component({
   selector: 'app-contact',
@@ -17,8 +18,27 @@ export class ContactComponent {
   };
 
   submitted = false;
+  envoiEnCours = false;
+  erreur = '';
+
+  constructor(private contact: ContactService) {}
 
   send(): void {
-    this.submitted = true;
+    if (this.envoiEnCours) return;
+    this.submitted = false;
+    this.erreur = '';
+    this.envoiEnCours = true;
+    this.contact.envoyer(this.form).subscribe({
+      next: () => {
+        this.envoiEnCours = false;
+        this.submitted = true;
+        this.form = { nom: '', email: '', sujet: '', message: '' };
+      },
+      error: err => {
+        this.envoiEnCours = false;
+        this.erreur = err.error?.message
+          || `Envoi impossible : écrivez-nous à ${ENTREPRISE.email} ou appelez le ${ENTREPRISE.telephone}.`;
+      }
+    });
   }
 }

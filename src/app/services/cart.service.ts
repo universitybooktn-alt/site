@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmDialogService } from './confirm-dialog.service';
+import { POLITIQUE } from '../config/entreprise.config';
 
 export interface PanierItem {
   id: number;
@@ -39,6 +40,8 @@ export function typeArticle(article: { estDocument?: boolean }): TypePanier {
 type ArticleAjoute = Omit<PanierItem, 'quantite'>;
 
 const STORAGE_KEY = 'ub_panier';
+/** Dernière modification du panier : au-delà du délai de conservation, il est effacé. */
+const DATE_KEY = 'ub_panier_maj';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
@@ -71,6 +74,14 @@ export class CartService {
   private lire(): PanierItem[] {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
+      const maj = Number(localStorage.getItem(DATE_KEY));
+      if (raw && maj && Date.now() - maj > POLITIQUE.paniersAbandonnesJours * 24 * 3600 * 1000) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(DATE_KEY);
+        return [];
+      }
+      // Panier antérieur à la règle : le délai court à partir de maintenant.
+      if (raw && !maj) localStorage.setItem(DATE_KEY, String(Date.now()));
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -80,6 +91,7 @@ export class CartService {
   private ecrire(items: PanierItem[]): void {
     this.itemsSubject.next(items);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    localStorage.setItem(DATE_KEY, String(Date.now()));
   }
 
   get items(): PanierItem[] {

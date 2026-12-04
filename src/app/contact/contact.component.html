@@ -113,6 +113,8 @@
           </div>
         </div>
 
+        <div *ngIf="erreur" class="alert alert-danger mb-4" role="alert" style="border-radius:14px;font-size:14.5px;">{{ erreur }}</div>
+
         <form (ngSubmit)="send()" class="d-flex flex-column gap-3">
 
           <!-- Nom complet -->
@@ -169,7 +171,10 @@
 
           <!-- Bouton -->
           <div class="mt-1">
-            <button type="submit"
+            <p class="small mb-3" style="color:#8A929C;">
+              <a routerLink="/politique-de-confidentialite" style="color:#8C2433; text-decoration:underline;">{{ 'footer.legal.privacy' | translate }}</a>
+            </p>
+            <button type="submit" [disabled]="envoiEnCours"
                     class="btn btn-accent d-inline-flex align-items-center gap-2 px-5 py-3 rounded-pill fw-semibold"
                     style="font-size:16px;">
               {{ 'contact.form.submit' | translate }}

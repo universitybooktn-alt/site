@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
 import { environment } from '../../environments/environment';
+import { ConfirmDialogService } from '../services/confirm-dialog.service';
 
 // Widget chargé globalement via <script> dans index.html (async/defer) — voir initGoogle().
 declare const google: {
@@ -93,7 +94,8 @@ export class LoginComponent implements AfterViewInit {
     private authService: AuthService,
     private userService: UserService,
     private router: Router,
-    route: ActivatedRoute
+    route: ActivatedRoute,
+    private dialogue: ConfirmDialogService
   ) {
     // Redirection déclenchée par l'intercepteur HTTP quand le jeton stocké a été rejeté (401) —
     // voir auth.interceptor.ts. On informe l'utilisateur plutôt que de le renvoyer ici sans
@@ -144,10 +146,10 @@ export class LoginComponent implements AfterViewInit {
 
   /** Reçoit le jeton d'identité Google (JWT signé, jamais un mot de passe) et le fait vérifier
    *  côté serveur avant toute connexion — voir auth.controller.js#loginGoogle. */
-  private onGoogleCredential(response: { credential: string }): void {
+  private onGoogleCredential(response: { credential: string }, majeur = false): void {
     this.erreur = '';
     this.chargement = true;
-    this.authService.loginWithGoogle(response.credential).subscribe({
+    this.authService.loginWithGoogle(response.credential, majeur).subscribe({
       next: () => {
         this.chargement = false;
         // Numéro obligatoire (voir register.component.ts) mais jamais fourni par Google : on le
@@ -161,9 +163,25 @@ export class LoginComponent implements AfterViewInit {
       },
       error: (err: HttpErrorResponse) => {
         this.chargement = false;
+        if (err.error?.code === 'AGE_A_CONFIRMER' && !majeur) {
+          this.confirmerAge(response);
+          return;
+        }
         this.erreur = err.error?.message || 'Une erreur est survenue lors de la connexion avec Google.';
       }
     });
+  }
+
+  /** Premier accès avec Google : le compte n'est créé qu'après certification de l'âge. */
+  private async confirmerAge(response: { credential: string }): Promise<void> {
+    const certifie = await this.dialogue.confirmer({
+      titre: 'Création de votre compte',
+      message: 'Certifiez-vous avoir au moins 18 ans ? Les mineurs commandent par l’intermédiaire de leur représentant légal.',
+      icone: 'fa-user-check',
+      labelConfirmer: 'J’ai au moins 18 ans',
+      labelAnnuler: 'Annuler'
+    });
+    if (certifie) this.onGoogleCredential(response, true);
   }
 
   togglePassword(): void {

@@ -22,6 +22,7 @@ export class RegisterComponent {
   motDePasse: string = '';
   confirmation: string = '';
   accepteConditions: boolean = false;
+  certifieMajeur = false;
   showPassword: boolean = false;
   showConfirmation: boolean = false;
 
@@ -119,7 +120,7 @@ export class RegisterComponent {
 
   get formulaireValide(): boolean {
     return this.isNomValide && this.isEmailValide && this.isTelephoneValide
-      && this.isMotDePasseValide && this.passwordsMatch && this.accepteConditions;
+      && this.isMotDePasseValide && this.passwordsMatch && this.accepteConditions && this.certifieMajeur;
   }
 
   register(): void {
@@ -129,6 +130,8 @@ export class RegisterComponent {
     if (!this.formulaireValide) {
       if (!this.accepteConditions) {
         this.erreur = "Vous devez accepter les conditions d'utilisation.";
+      } else if (!this.certifieMajeur) {
+        this.erreur = 'La création d’un compte est réservée aux personnes d’au moins 18 ans.';
       }
       return;
     }
@@ -139,7 +142,8 @@ export class RegisterComponent {
         nom: this.nom.trim(),
         email: this.email.trim(),
         telephone: this.telephone.trim(),
-        motDePasse: this.motDePasse
+        motDePasse: this.motDePasse,
+        majeur: this.certifieMajeur
       })
       .subscribe({
         next: () => {

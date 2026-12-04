@@ -150,6 +150,7 @@ export class PanierComponent implements OnInit, OnDestroy {
       telephone:    ['', [Validators.required, Validators.pattern(/^[0-9]{8}$/)]],
       motDePasse:   ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
       confirmation: ['', [Validators.required]],
+      majeur:       [false, [Validators.requiredTrue]],
     }, { validators: this.motsDePasseIdentiquesValidator });
 
     this.formSubs.push(
@@ -543,7 +544,8 @@ export class PanierComponent implements OnInit, OnDestroy {
       prenom: v.prenom,
       email: v.email,
       telephone: v.telephone,
-      motDePasse: v.motDePasse
+      motDePasse: v.motDePasse,
+      majeur: v.majeur === true
     }).subscribe({
       next: () => {
         this.compteChargement = false;

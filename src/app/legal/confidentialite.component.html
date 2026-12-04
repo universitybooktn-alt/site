@@ -12,7 +12,7 @@
 
   <h2>1. Responsable du traitement</h2>
   <dl class="lg-fiche">
-    <div><dt>Responsable</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale> ({{ e.nomCommercial }})</dd></div>
+    <div><dt>Responsable</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale> ({{ e.nomCommercial }}), représenté pour la publication par {{ e.responsablePublication }}</dd></div>
     <div><dt>Adresse</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>
     <div><dt>Contact</dt><dd><a href="mailto:{{ e.email }}">{{ e.email }}</a> — {{ e.telephone }}</dd></div>
@@ -27,7 +27,7 @@
       <tr><td>Livraison</td><td>Adresse de livraison, délégation et gouvernorat, instructions saisies.</td></tr>
       <tr><td>Commandes et paiements</td><td>Articles, montants, mode et état du paiement, historique et factures, version et date d’acceptation des CGV. Pour un achat sans compte : les coordonnées saisies.</td></tr>
       <tr><td>Fidélité et achats en magasin</td><td>Carte de fidélité, points, crédit, tickets et factures liés à votre e-mail ou téléphone.</td></tr>
-      <tr><td>Vos contributions</td><td>Avis, documents que vous proposez (fichiers et descriptions), demandes d’assistance, favoris.</td></tr>
+      <tr><td>Vos contributions</td><td>Avis, documents que vous proposez (fichiers et descriptions), demandes d’assistance, favoris. Formulaire de contact : nom, e-mail, sujet et message, transmis par e-mail à l’entreprise.</td></tr>
       <tr><td>Données techniques</td><td>Journal d’activité du compte (connexions, commandes), codes de vérification temporaires, notifications. L’adresse IP est utilisée pour limiter les abus ; l’hébergeur peut la consigner dans ses journaux.</td></tr>
     </table>
   </div>
@@ -55,8 +55,8 @@
       <tr><th>Prestataire</th><th>Rôle et données transmises</th></tr>
       <tr><td>{{ e.prestatairePaiement }}</td><td>Paiement en ligne. Le site lui transmet le montant et le numéro de commande ; vous lui fournissez directement vos informations de paiement, qu’il traite selon sa propre politique.</td></tr>
       <tr><td>{{ e.transporteur }}</td><td>Livraison : nom, téléphone(s), adresse, gouvernorat, désignation des articles, montant à encaisser.</td></tr>
-      <tr><td>{{ e.hebergeur.nom }}</td><td>Hébergement du site et de son interface de programmation.</td></tr>
-      <tr><td>MongoDB</td><td>Base de données. <app-info-legale aValider="hébergeur et pays de la base de données"></app-info-legale></td></tr>
+      <tr><td>{{ e.hebergeur.nom }}</td><td>Hébergement : site diffusé par un réseau mondial ; fonctions serveur dans la {{ e.hebergeur.regionServeur }}.</td></tr>
+      <tr><td>{{ e.baseDeDonnees.fournisseur }}</td><td>Base de données, région <app-info-legale [valeur]="e.baseDeDonnees.region" [aConfirmer]="e.baseDeDonnees.regionConfirmee ? '' : 'dans le tableau de bord du fournisseur'"></app-info-legale></td></tr>
       <tr><td>Resend</td><td>Envoi des e-mails (confirmations, factures, codes).</td></tr>
       <tr><td>WinSMS</td><td>Envoi de codes de vérification par SMS : numéro de téléphone.</td></tr>
       <tr><td>Cloudflare (R2), Dropbox</td><td>Stockage d’images et de fichiers de documents.</td></tr>
@@ -65,7 +65,7 @@
   </div>
   <p>Les données peuvent aussi être communiquées aux autorités habilitées lorsque la loi l’exige.</p>
   <h3>Transferts hors de Tunisie</h3>
-  <p>Certains prestataires techniques sont établis à l’étranger. La loi organique n° 2004-63 soumet ces transferts à des conditions, dont l’autorisation de l’Instance nationale de protection des données à caractère personnel (articles 50 à 52). <app-info-legale aValider="pays de destination et autorisation de l’INPDP"></app-info-legale></p>
+  <p>Des données sont traitées hors de Tunisie, notamment aux États-Unis par l’hébergement et la base de données, et par les prestataires d’e-mails, de stockage et de connexion cités ci-dessus. La loi organique n° 2004-63 soumet le traitement à une déclaration auprès de l’Instance nationale de protection des données à caractère personnel (article 7) et les transferts vers l’étranger à son autorisation (articles 50 à 52). <app-info-legale [valeur]="e.referenceInpdp" libelle="références de la déclaration et de l’autorisation de l’INPDP"></app-info-legale></p>
 
   <h2>6. Sécurité</h2>
   <ul>
@@ -84,7 +84,9 @@
       <tr *ngFor="let c of conservation"><td>{{ c.donnees }}</td><td>{{ c.duree }}</td></tr>
     </table>
   </div>
-  <p>Le site n’efface pas encore automatiquement les données à ces échéances, et un compte supprimé par un administrateur est désactivé. <app-info-legale aValider="procédure d’effacement ou d’anonymisation à l’échéance, y compris dans les sauvegardes et chez l’hébergeur ; durée pour les avis et les reçus de virement"></app-info-legale></p>
+  <p>À l’expiration de ces durées, les données sont supprimées ou anonymisées de manière sécurisée, sauf obligation légale ou litige. L’anonymisation d’un compte conserve, sur les commandes, les informations nécessaires aux pièces comptables.</p>
+  <p *ngIf="politique.suppressionAutomatiqueActive">Un traitement automatique quotidien applique ces durées aux comptes inactifs, aux demandes d’assistance clôturées et aux journaux. Les paniers abandonnés sont effacés par votre navigateur. Les reçus de virement reçus par e-mail sont supprimés manuellement.</p>
+  <p *ngIf="!politique.suppressionAutomatiqueActive">Les paniers abandonnés sont effacés par votre navigateur. La suppression automatique des comptes inactifs, des demandes d’assistance et des journaux est prête mais sera activée après validation juridique ; les reçus de virement reçus par e-mail sont supprimés manuellement. <app-info-legale aValider="activation de la suppression automatique et durée légale de conservation des justificatifs"></app-info-legale></p>
   <p>Durées techniques appliquées automatiquement :</p>
   <ul>
     <li>codes de vérification : de 5 à 10 minutes de validité ;</li>
@@ -102,8 +104,8 @@
   </ul>
   <p>Pour les exercer, écrivez à <a href="mailto:{{ e.email }}">{{ e.email }}</a> en précisant votre demande et le compte ou la commande concernés. Vous pouvez aussi modifier vos informations dans « Mon profil ». En cas de refus ou de litige, vous pouvez saisir l’Instance nationale de protection des données à caractère personnel (INPDP).</p>
 
-  <h2>9. Mineurs</h2>
-  <p>Le traitement des données d’un enfant est soumis au consentement de son tuteur et à l’autorisation du juge de la famille (article 28). <app-info-legale aValider="âge minimal pour créer un compte et procédure applicable"></app-info-legale></p>
+  <h2>9. Âge minimal et mineurs</h2>
+  <p>La création autonome d’un compte est réservée aux personnes âgées d’au moins {{ politique.ageMinimal }} ans, qui le certifient à l’inscription. Les mineurs achètent par l’intermédiaire de leur représentant légal. Le traitement des données d’un enfant est soumis au consentement de son tuteur et à l’autorisation du juge de la famille (article 28 de la loi n° 2004-63).</p>
 
   <h2>10. Évolution de cette politique</h2>
   <p>Cette politique peut être mise à jour ; la date en tête de page indique la version en vigueur. Voir aussi les <a routerLink="/conditions-generales-de-vente">Conditions générales de vente</a> et les <a routerLink="/mentions-legales">Mentions légales</a>.</p>

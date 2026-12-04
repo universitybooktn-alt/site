@@ -214,6 +214,7 @@
       "passwordPlaceholder": "Min. 6 characters",
       "confirmPassword": "Confirm password",
       "confirmPasswordPlaceholder": "Repeat your password",
+      "adult": "I confirm I am at least 18 years old. Minors order through their legal representative.",
       "acceptTerms1": "I agree to the",
       "acceptTermsLink1": "terms of use",
       "acceptTerms2": "and the",

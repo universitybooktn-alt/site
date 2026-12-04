@@ -193,6 +193,17 @@
                 </div>
               </div>
 
+              <!-- Âge minimal -->
+              <div class="col-12">
+                <div class="d-flex align-items-start gap-2">
+                  <input type="checkbox" class="form-check-input ub-check mt-1" id="majeur"
+                         [(ngModel)]="certifieMajeur" name="certifieMajeur" required>
+                  <label class="form-check-label small" for="majeur" style="color:#5A626C;line-height:1.6;">
+                    {{ 'register.form.adult' | translate }}
+                  </label>
+                </div>
+              </div>
+
               <!-- Bouton inscription -->
               <div class="col-12 mt-2">
                 <button type="submit"

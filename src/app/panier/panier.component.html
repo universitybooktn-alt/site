@@ -419,6 +419,13 @@
                 <input formControlName="confirmation" type="password" maxlength="50" class="ck-input" [class.is-invalid]="compteFieldInvalid('confirmation') || motsDePasseDifferents">
                 <div *ngIf="motsDePasseDifferents" class="ck-error">Les mots de passe ne correspondent pas.</div>
               </div>
+              <div class="col-12">
+                <label class="ck-cgv-case">
+                  <input type="checkbox" formControlName="majeur">
+                  <span>Je certifie avoir au moins 18 ans. <span class="ck-required">*</span></span>
+                </label>
+                <div *ngIf="compteSubmitted && compteForm.get('majeur')?.invalid" class="ck-error">La création d’un compte est réservée aux personnes d’au moins 18 ans.</div>
+              </div>
             </div>
             <div class="d-flex gap-2 mt-3">
               <button type="button" class="btn btn-outline-dark-ub px-4 py-2 rounded-pill fw-semibold" (click)="toggleFormulaireCompte()">

@@ -10,6 +10,8 @@ export interface RegisterPayload {
   email: string;
   telephone?: string;
   motDePasse: string;
+  /** Certification d'avoir au moins 18 ans, exigée par le serveur. */
+  majeur: boolean;
 }
 
 export interface LoginPayload {
@@ -82,9 +84,9 @@ export class AuthService {
    * d'étape OTP supplémentaire, contrairement à login() : la réponse contient toujours
    * directement le jeton final.
    */
-  loginWithGoogle(credential: string): Observable<AuthResponse> {
+  loginWithGoogle(credential: string, majeur = false): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>(`${this.apiUrl}/google`, { credential })
+      .post<AuthResponse>(`${this.apiUrl}/google`, { credential, majeur })
       .pipe(tap(res => this.stocker(res)));
   }
 

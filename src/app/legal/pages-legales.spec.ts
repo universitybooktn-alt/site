@@ -23,7 +23,8 @@ describe('Pages légales', () => {
     expect(texte).toContain('1488077K');
     expect(texte).toContain(ENTREPRISE.email);
     expect(texte).toContain(ENTREPRISE.telephone);
-    expect(texte).toContain('[À COMPLÉTER : forme juridique]');
+    // Forme juridique annoncée mais pas encore confirmée par les documents officiels.
+    expect(texte).toContain('SARL [À CONFIRMER : sur les documents officiels]');
     expect(texte).toContain('[À COMPLÉTER : dénomination légale exacte]');
     expect(texte).toContain('Kamel Ben Chida');
     expect(TestBed.inject(Title).getTitle()).toBe('Mentions légales — University Book');
@@ -37,8 +38,12 @@ describe('Pages légales', () => {
     expect(page.textContent).toContain('9.000 TND');
     expect(page.textContent).toContain('2 à 5 jours ouvrables');
     // Le délai proposé de remboursement ne doit jamais effacer le plafond légal.
-    expect(page.textContent).toContain('7 jours ouvrables après la validation du retour');
+    expect(page.textContent).toContain('7 jours ouvrables après la validation de l’annulation ou du retour');
     expect(page.textContent).toContain('10 jours ouvrables à compter de la date de retour');
+    expect(page.textContent).toContain('2 jours ouvrables');
+    // Aucune exclusion générale du retour des documents numériques ou des photocopies.
+    expect(page.textContent).toContain('n’exclut pas de manière générale');
+    expect(page.textContent).not.toContain('rétractation n’est pas possible');
     // Conditions validées par le propriétaire : plus de bandeau.
     expect(page.textContent).not.toContain('en attente de validation');
   });

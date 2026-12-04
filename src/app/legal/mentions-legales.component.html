@@ -11,8 +11,9 @@
     <div><dt>Nom du site</dt><dd>{{ e.nomSite }}</dd></div>
     <div><dt>Nom commercial</dt><dd>{{ e.nomCommercial }}</dd></div>
     <div><dt>Dénomination légale</dt><dd><app-info-legale [valeur]="e.denominationLegale" libelle="dénomination légale exacte"></app-info-legale></dd></div>
-    <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique"></app-info-legale></dd></div>
+    <div><dt>Forme juridique</dt><dd><app-info-legale [valeur]="e.formeJuridique" libelle="forme juridique" [aConfirmer]="e.formeJuridiqueConfirmee ? '' : 'sur les documents officiels'"></app-info-legale></dd></div>
     <div><dt>Siège social</dt><dd><app-info-legale [valeur]="e.adresseSiege" libelle="adresse du siège social"></app-info-legale></dd></div>
+    <div><dt>Adresse de retrait et de retour</dt><dd><app-info-legale [valeur]="e.adresseRetrait" libelle="adresse de retrait en magasin et de retour"></app-info-legale></dd></div>
     <div><dt>Matricule fiscal</dt><dd>{{ e.matriculeFiscal }}</dd></div>
     <div><dt>Registre National des Entreprises</dt><dd><app-info-legale [valeur]="e.numeroRne" libelle="identifiant RNE, si nécessaire"></app-info-legale></dd></div>
     <div><dt>Pays</dt><dd>{{ e.pays }}</dd></div>
@@ -31,10 +32,11 @@
   <p>Responsable de la publication : <strong>{{ e.responsablePublication }}</strong>.</p>
 
   <h2>4. Hébergement</h2>
-  <p>Le site et son interface de programmation sont hébergés par <strong>{{ e.hebergeur.nom }}</strong> (<a [href]="e.hebergeur.site" target="_blank" rel="noopener">{{ e.hebergeur.site }}</a>).</p>
+  <p>Le site et son interface de programmation sont hébergés par <strong>{{ e.hebergeur.nom }}</strong> (<a [href]="e.hebergeur.site" target="_blank" rel="noopener">{{ e.hebergeur.site }}</a>) : le site est diffusé par son réseau mondial et les fonctions serveur s’exécutent dans la {{ e.hebergeur.regionServeur }}. La base de données est fournie par {{ e.baseDeDonnees.fournisseur }}.</p>
 
   <h2>5. Propriété intellectuelle</h2>
   <p>La structure du site, sa charte graphique, son logo, ses textes et ses développements sont protégés par la législation tunisienne relative à la propriété littéraire et artistique et à la propriété industrielle. Les livres, documents, images et marques présentés restent la propriété de leurs auteurs, éditeurs ou titulaires respectifs.</p>
+  <p>Les ouvrages et documents commercialisés, y compris sous forme de photocopie ou de fichier, sont soumis aux droits d’auteur et de reproduction de leurs titulaires.</p>
   <p>Toute reproduction, représentation ou diffusion d’un élément du site ou d’un document acheté, au-delà des usages autorisés par la loi, nécessite l’accord préalable de son titulaire. Si vous estimez qu’un contenu porte atteinte à vos droits, signalez-le à <a href="mailto:{{ e.email }}">{{ e.email }}</a>.</p>
 
   <h2>6. Responsabilité</h2>
